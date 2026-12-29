@@ -671,6 +671,57 @@ test("alle 196 individuele CE/SE-koppelingen volgen de officiële SLO-verdeling"
       P1: "CE", P2: "CE", P3: "CE", P4: "CE", P5: "SE", P6: "SE"
     }
   };
+  const officialTitles =   {
+      "havo": {
+          "M1": "Eiwitsynthese",
+          "M2": "Stofwisseling van de cel",
+          "M3": "Zelforganisatie van cellen",
+          "M4": "Moleculaire interactie",
+          "M5": "DNA-replicatie",
+          "M6": "Levenscyclus van de cel",
+          "M7": "Erfelijke eigenschap",
+          "M8": "Selectie",
+          "O1": "Stofwisseling van het organisme",
+          "O2": "Zelfregulatie van het organisme",
+          "O3": "Afweer van het organisme",
+          "O4": "Beweging van het organisme",
+          "O5": "Waarneming door het organisme",
+          "O6": "Zelforganisatie van het organisme",
+          "O7": "Gedrag en interactie",
+          "O8": "Seksualiteit",
+          "O9": "Voortplanting van het organisme",
+          "P1": "Regulatie van ecosystemen",
+          "P2": "Zelforganisatie van ecosystemen",
+          "P3": "Interactie in ecosystemen",
+          "P4": "Soortvorming",
+          "P5": "Biodiversiteit"
+      },
+      "vwo": {
+          "M1": "Eiwitsynthese",
+          "M2": "Stofwisseling van de cel",
+          "M3": "Zelforganisatie van cellen",
+          "M4": "Moleculaire en cellulaire interactie",
+          "M5": "DNA-replicatie",
+          "M6": "Levenscyclus van de cel",
+          "M7": "Reproductie van het organisme",
+          "M8": "Selectie",
+          "O1": "Stofwisseling van het organisme",
+          "O2": "Zelfregulatie van het organisme",
+          "O3": "Afweer van het organisme",
+          "O4": "Beweging van het organisme",
+          "O5": "Waarneming door het organisme",
+          "O6": "Zelforganisatie van het organisme",
+          "O7": "Gedrag en interactie",
+          "O8": "Seksualiteit",
+          "O9": "Reproductie van het organisme",
+          "P1": "Regulatie van ecosystemen",
+          "P2": "Zelforganisatie van ecosystemen",
+          "P3": "Interactie in ecosystemen",
+          "P4": "Soortvorming",
+          "P5": "Biodiversiteit",
+          "P6": "Ontstaan van het leven"
+      }
+  };
   const upper = data.contexts.filter(context => context.syllabusLinks.length > 0);
   let checked = 0;
   for (const context of upper) {
@@ -679,6 +730,8 @@ test("alle 196 individuele CE/SE-koppelingen volgen de officiële SLO-verdeling"
       assert.ok(expectedPart, context.id + ": onbekend subdomein " + link.track + " " + link.newCode);
       assert.equal(link.assessmentPart, expectedPart,
         context.id + ": onjuiste CE/SE-status voor " + link.track + " " + link.newCode);
+      assert.equal(link.title, officialTitles[link.track]?.[link.newCode],
+        context.id + ": syllabusnaam wijkt af van de officiële titel voor " + link.track + " " + link.newCode);
       checked += 1;
     }
   }
