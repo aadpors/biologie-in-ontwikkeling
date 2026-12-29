@@ -26,6 +26,21 @@ test("alle biologierelevante kerndoelen 29, 32 en 33 zijn inhoudelijk vertegenwo
   ]) {
     assert.ok(codes.has(code), "Ontbrekende inhoudelijke context voor " + code);
   }
+  const underbouwEntries = buildContextenbibliotheekEntries(data).filter(entry => entry.goalLinks.length);
+  const linksFor = (id, code) => underbouwEntries.find(entry => entry.id === id)
+    ?.goalLinks.some(goal => goal.code === code) || false;
+  const scienceNatureLinks = underbouwEntries
+    .filter(entry => entry.goalLinks.some(goal => goal.code === "29D"))
+    .map(entry => entry.id)
+    .sort();
+  assert.deepEqual(scienceNatureLinks, [
+    "antibioticaresistentie", "fossielen-en-veranderend-leven", "vaccinatie-afweer-geheugen"
+  ], "29D is gereserveerd voor contexten die de aard, grenzen of maatschappelijke waarde van wetenschap en technologie expliciet behandelen.");
+  assert.equal(linksFor("paddentrek-veilig-oversteken", "29E"), false,
+    "29E betreft gevaren voor mensen en passende voorzorg, niet alleen risico's voor trekkende dieren.");
+  for (const id of ["paling-trekvis-levenscyclus", "groene-daken-biodiversiteit", "amerikaanse-rivierkreeften-zeeland"]) {
+    assert.equal(linksFor(id, "33A"), false, id + ": koppel migratie of ecologische interactie niet automatisch aan fysieke veranderingen in systeem aarde.");
+  }
 });
 
 test("de eerste set bevat vijftien inhoudelijk verschillende onderbouwcontexten", () => {
