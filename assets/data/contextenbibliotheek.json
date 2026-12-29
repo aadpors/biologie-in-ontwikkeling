@@ -15188,6 +15188,279 @@
         "havo": null,
         "vwo": null
       }
+    },
+    {
+      "id": "sikkelcelziekte-hemoglobine-selectie",
+      "title": "Sikkelcelziekte: hoe kan één DNA-variant ziekte én selectief voordeel geven?",
+      "origin": "bioscope",
+      "originLabel": "BioScope-casus · bovenbouw havo/vwo · examenprogramma biologie 2028",
+      "levels": [
+        "havo",
+        "vwo"
+      ],
+      "useFor": [
+        "les",
+        "opdracht",
+        "toetsvraag"
+      ],
+      "contextAreas": [
+        "Gezondheid of gezondheidszorg",
+        "Wereldbeeld"
+      ],
+      "biologyConcepts": [
+        "HBB-gen",
+        "puntmutatie",
+        "allel",
+        "codon",
+        "translatie",
+        "aminozuursubstitutie",
+        "bètaglobine",
+        "hemoglobine A (HbA)",
+        "hemoglobine S (HbS)",
+        "erytrocyt",
+        "zuurstoftransport",
+        "genotype",
+        "heterozygoot",
+        "homozygoot",
+        "natuurlijke selectie",
+        "malaria"
+      ],
+      "centralQuestion": "Hoe kan één verandering in het HBB-gen een erfelijke bloedziekte veroorzaken en tegelijk in een malariaomgeving een evolutionair voordeel geven?",
+      "context": "Het HBB-gen bevat de informatie voor de bètaglobineketen van hemoglobine. In de variant die hemoglobine S (HbS) oplevert, verandert één nucleotide waardoor in de bètaglobineketen glutaminezuur wordt vervangen door valine. Bij een lage zuurstofspanning kunnen HbS-moleculen samenklonteren. Daardoor kunnen rode bloedcellen vervormen, minder soepel door kleine bloedvaten bewegen en sneller worden afgebroken. Bij het vereenvoudigde genotype-model HbAA, HbAS en HbSS laat HbSS zien hoe twee HbS-allelen kunnen leiden tot sikkelcelziekte; HbAS is meestal dragerschap zonder de ziekte. In gebieden waar malaria voorkomt, kan HbAS gedeeltelijke bescherming tegen ernstige malaria geven. Dat is geen volledige bescherming tegen malaria. De context verbindt DNA, eiwitsynthese, celvorm en zuurstoftransport met natuurlijke selectie. Andere hemoglobinevarianten en klinische verschillen blijven buiten het vereenvoudigde model.",
+      "lessonIdea": "Bouw met de klas een verklaringsketen van DNA-sequentie via mRNA en aminozuurvolgorde naar hemoglobine, rode bloedcel en zuurstoftransport. Gebruik daarnaast een fictieve genotypeverdeling uit twee omgevingen om te bespreken waarom een variant niet overal hetzelfde selectieve effect heeft.",
+      "assignmentIdea": "Laat leerlingen een fictieve gegevensset met HbAA-, HbAS- en HbSS-genotypen combineren met gegevens over rodebloedcelvorm, hemoglobinegedrag bij lage zuurstofspanning en malaria-uitkomsten. Ze verklaren het moleculaire effect, onderscheiden ziekte van dragerschap en beoordelen of de populatiegegevens een omgevingsafhankelijk selectief voordeel ondersteunen.",
+      "assessmentIdea": "Verklaar hoe de verandering in het HBB-gen via een aminozuursubstitutie de werking van rode bloedcellen kan beïnvloeden. Leg vervolgens uit waarom het HbS-allel in een malariaomgeving relatief vaak kan blijven voorkomen, zonder dragerschap gelijk te stellen aan volledige bescherming tegen malaria.",
+      "differentiation": {
+        "havo": "Werk met een overzichtelijke DNA-eiwit-cel-organisme-keten, een beperkt genotype-overzicht en gerichte gegevens. De nadruk ligt op het verklaren van de relatie tussen een genvariant, hemoglobine, rode bloedcellen en zuurstoftransport.",
+        "vwo": "Verdiep de moleculaire stap van nucleotideverandering naar aminozuursubstitutie, de polymerisatie van HbS bij lage zuurstofspanning en de wisselwerking tussen genotype, fenotype en omgevingsafhankelijke selectie. Leerlingen beoordelen ook de beperkingen van vereenvoudigde populatiegegevens."
+      },
+      "goalLinks": [],
+      "syllabusLinks": [
+        {
+          "track": "havo",
+          "assessmentPart": "SE",
+          "newCode": "M1",
+          "oldCode": "B1",
+          "title": "Eiwitsynthese",
+          "rationale": "De casus verbindt een verandering in de DNA-code van HBB met een aminozuursubstitutie in de bètaglobineketen en de vorming van een afwijkende eiwitvariant.",
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "havo",
+          "assessmentPart": "CE",
+          "newCode": "M7",
+          "oldCode": "E4",
+          "title": "Erfelijke eigenschap",
+          "rationale": "Leerlingen analyseren de overerving van HbA- en HbS-allelen en onderscheiden in een vereenvoudigde stamboom dragerschap van de ziekte.",
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "havo",
+          "assessmentPart": "CE",
+          "newCode": "M8",
+          "oldCode": "F1",
+          "title": "Selectie",
+          "rationale": "De context laat zien hoe een omgevingsafhankelijk voordeel van het HbAS-genotype de frequentie van een allel in een populatie kan beïnvloeden.",
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "havo",
+          "assessmentPart": "CE",
+          "newCode": "O1",
+          "oldCode": "B3",
+          "title": "Stofwisseling van het organisme",
+          "rationale": "De gevolgen voor hemoglobine en rode bloedcellen worden verbonden aan het transport van zuurstof naar organen en weefsels.",
+          "reference": "CvTE-syllabus biologie havo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "M1",
+          "oldCode": "B1",
+          "title": "Eiwitsynthese",
+          "rationale": "Leerlingen verklaren de stap van nucleotideverandering naar codon en aminozuursubstitutie in de bètaglobineketen.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "M7",
+          "oldCode": "E3.2",
+          "title": "Reproductie van het organisme",
+          "rationale": "De koppeling betreft specifiek het deelconcept M7.1 Erfelijke eigenschap: leerlingen analyseren de overerving van HbA- en HbS-allelen en onderscheiden dragerschap van de ziekte.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "M8",
+          "oldCode": "F1",
+          "title": "Selectie",
+          "rationale": "Leerlingen verklaren heterozygoot voordeel als omgevingsafhankelijke vorm van natuurlijke selectie en beoordelen wat fictieve populatiegegevens hierover laten zien.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        },
+        {
+          "track": "vwo",
+          "assessmentPart": "CE",
+          "newCode": "O1",
+          "oldCode": "B3",
+          "title": "Stofwisseling van het organisme",
+          "rationale": "De casus verbindt de eigenschappen van hemoglobine en rode bloedcellen met zuurstoftransport op organisatieniveau.",
+          "reference": "CvTE-syllabus biologie vwo 2028, versie 2 (april 2026)"
+        }
+      ],
+      "examSkills": [
+        {
+          "code": "A1",
+          "title": "Informatievaardigheden",
+          "rationale": "Selecteer en vergelijk fictieve moleculaire, celbiologische en populatiegegevens en beoordeel welke gegevens een conclusie ondersteunen."
+        },
+        {
+          "code": "A5",
+          "title": "Onderzoeken",
+          "rationale": "Beoordeel welke gegevens nodig zijn om het verband tussen genotype, rodebloedcelvorm en malaria-uitkomsten te onderzoeken."
+        },
+        {
+          "code": "A7",
+          "title": "Modelvorming",
+          "rationale": "Gebruik een model van DNA naar eiwit, cel en organisme en benoem waar het model biologische variatie vereenvoudigt."
+        },
+        {
+          "code": "A9",
+          "title": "Waarderen en oordelen",
+          "rationale": "Maak onderscheid tussen gegevens, een biologisch mechanisme en de reikwijdte van een conclusie over een populatie."
+        },
+        {
+          "code": "A13",
+          "title": "Evolutionair denken",
+          "rationale": "Verklaar hoe natuurlijke selectie onder specifieke omgevingsomstandigheden de frequentie van een erfelijke variant kan beïnvloeden."
+        },
+        {
+          "code": "A14",
+          "title": "Systeemdenken",
+          "rationale": "Verbind moleculaire verandering, eiwitstructuur, celwerking, zuurstoftransport en populatieverandering."
+        },
+        {
+          "code": "A15",
+          "track": "havo",
+          "title": "Contexten",
+          "rationale": "Gebruik biologische concepten in een toepasselijke havo-context over gezondheid, erfelijkheid en zuurstoftransport."
+        },
+        {
+          "code": "A16",
+          "track": "vwo",
+          "title": "Contexten",
+          "rationale": "Gebruik biologische concepten in een wetenschappelijke context waarin een moleculaire variant en populatiegegevens samen worden onderzocht."
+        },
+        {
+          "code": "A16",
+          "track": "havo",
+          "title": "Kennisontwikkeling en -toepassing",
+          "rationale": "Analyseer hoe biologisch onderzoek genotypegegevens en biologische mechanismen gebruikt om een verschijnsel te verklaren."
+        },
+        {
+          "code": "A15",
+          "track": "vwo",
+          "title": "Kennisontwikkeling en -toepassing",
+          "rationale": "Beoordeel hoe moleculair-biologische en populatiegegevens kennis over een erfelijke variant en natuurlijke selectie ondersteunen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NIH/NHLBI · Sickle Cell Disease: Causes and Risk Factors",
+          "url": "https://www.nhlbi.nih.gov/health/sickle-cell-disease/causes"
+        },
+        {
+          "label": "MedlinePlus Genetics · HBB-gen en hemoglobine S",
+          "url": "https://medlineplus.gov/genetics/gene/hbb/"
+        },
+        {
+          "label": "CDC · About Sickle Cell Disease (7 augustus 2026)",
+          "url": "https://www.cdc.gov/sickle-cell/about/"
+        },
+        {
+          "label": "NCBI GeneReviews · Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1377/"
+        },
+        {
+          "label": "CvTE · Syllabus biologie havo 2028 versie 2",
+          "url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-havo-2028-versie-2.pdf"
+        },
+        {
+          "label": "CvTE · Syllabus biologie vwo 2028 versie 2",
+          "url": "https://www.examenblad.nl/system/files/exam-document/2026-04/syllabus-biologie-vwo-2028-versie-2.pdf"
+        },
+        {
+          "label": "SLO · Examenprogramma biologie havo/vwo en CE/SE",
+          "url": "https://www.slo.nl/handreikingen/havo-vwo/handreiking-se-bio-hv/examenprogramma/"
+        }
+      ],
+      "sourceNote": "De casus en onderwijsactiviteiten zijn door BioScope opgesteld. De genotypeverdelingen, familiegegevens en populatiecijfers zijn fictief lesmateriaal en geen patiënt- of leerlinggegevens. De relatieve bescherming tegen ernstige malaria bij HbAS is contextafhankelijk en geen volledige bescherming tegen malaria. De docent bepaalt de didactische en pedagogische inkadering.",
+      "cohortGuidance": {
+        "havo-4": {
+          "label": "HAVO 4",
+          "expectedLevel": "start bovenbouw · begeleid toepassen",
+          "priorKnowledge": "Activeer de begrippen DNA, gen, eiwit, rode bloedcel en zuurstoftransport. Herhaal zo nodig de relatie tussen een gen en de bouw van een eiwit; veronderstel nog geen zelfstandige kennis van codons.",
+          "contentFocus": "Herken dat een verandering in het HBB-gen kan leiden tot een andere aminozuurvolgorde in bètaglobine. Verbind dit op hoofdlijnen met de vorm en werking van rode bloedcellen.",
+          "lessonApproach": "Start met de vraag ‘Hoe kan één verandering in het HBB-gen een erfelijke bloedziekte veroorzaken en tegelijk in een malariaomgeving een evolutionair voordeel geven?’ en laat leerlingen eerst de drie situaties HbAA, HbAS en HbSS ordenen. Modelleer daarna de eerste stappen van de DNA-eiwit-cel-keten met een deels ingevuld schema en licht vaktermen toe wanneer ze nodig zijn.",
+          "assignmentDemand": "Laat leerlingen in drie stappen werken: herken de HBB-genvariant, koppel die aan een verschil in bètaglobine en verbind dat met een kenmerk van de rode bloedcel. Gebruik een aangereikt schema en benoem het kernbegrip HBB-gen in de verklaring.",
+          "assessmentExpectation": "Verwacht een eenvoudige maar juiste verklaring van ‘Hoe kan één verandering in het HBB-gen een erfelijke bloedziekte veroorzaken en tegelijk in een malariaomgeving een evolutionair voordeel geven?’ waarin de leerling het HBB-gen, een veranderd eiwit en een gevolg voor rode bloedcellen met elkaar verbindt. De leerling gebruikt aangereikte informatie en hoeft de selectie op populatieniveau nog niet zelfstandig te modelleren.",
+          "participantRole": "Je werkt als analist in een diagnostisch laboratorium en vergelijkt fictieve gegevens over hemoglobinevarianten, rode bloedcellen en zuurstoftransport."
+        },
+        "havo-5": {
+          "label": "HAVO 5",
+          "expectedLevel": "eindexamenniveau havo · zelfstandig toepassen",
+          "priorKnowledge": "Veronderstel kennis van DNA, gen, eiwitsynthese, genotype, fenotype, rode bloedcellen en zuurstoftransport. Laat leerlingen deze begrippen zelfstandig inzetten en geef alleen waar nodig een korte diagnose.",
+          "contentFocus": "Verklaar hoe de HBB-genvariant leidt tot HbS en verbind genotypeverschillen met dragerschap, sikkelcelziekte en zuurstoftransport. Bespreek natuurlijke selectie in een concrete malariaomgeving.",
+          "lessonApproach": "Laat leerlingen de kernvraag zelfstandig ontleden: ‘Hoe kan één verandering in het HBB-gen een erfelijke bloedziekte veroorzaken en tegelijk in een malariaomgeving een evolutionair voordeel geven?’. Zij kiezen een oplossingsroute, selecteren gegevens uit de fictieve casus en geven aan waar een moleculaire verklaring overgaat in een evolutionaire verklaring.",
+          "assignmentDemand": "Laat leerlingen zelfstandig een genotype-overzicht en een populatiegrafiek combineren. Zij gebruiken het HBB-gen als startpunt, verklaren het verschil tussen HbAS en HbSS en onderbouwen waarom een selectief voordeel alleen in een specifieke omgeving verwacht wordt.",
+          "assessmentExpectation": "Verwacht een volledige contextgebonden verklaring van ‘Hoe kan één verandering in het HBB-gen een erfelijke bloedziekte veroorzaken en tegelijk in een malariaomgeving een evolutionair voordeel geven?’. De leerling verbindt het HBB-gen met de eiwitvariant, celwerking en een omgevingsafhankelijk selectief voordeel en maakt duidelijk dat dragerschap niet hetzelfde is als volledige bescherming tegen malaria.",
+          "participantRole": "Je werkt als analist in een diagnostisch laboratorium en vergelijkt fictieve gegevens over hemoglobinevarianten, rode bloedcellen en zuurstoftransport."
+        },
+        "vwo-4": {
+          "label": "VWO 4",
+          "expectedLevel": "start bovenbouw vwo · mechanistisch redeneren",
+          "priorKnowledge": "Activeer DNA, codons, transcriptie, translatie, eiwitstructuur, genotype en fenotype. Leg waar nodig de verbinding tussen moleculair en cellulair niveau voordat leerlingen het volledige mechanisme verklaren.",
+          "contentFocus": "Volg de verandering van nucleotide en codon naar aminozuursubstitutie in bètaglobine. Verbind HbS-polymerisatie bij lage zuurstofspanning met vervorming van erytrocyten.",
+          "lessonApproach": "Laat leerlingen de vraag ‘Hoe kan één verandering in het HBB-gen een erfelijke bloedziekte veroorzaken en tegelijk in een malariaomgeving een evolutionair voordeel geven?’ ontleden in een moleculaire, cellulaire en populatiebiologische verklaring. Zij bouwen een schema van HBB-gen via HbS naar de rode bloedcel en koppelen een gegeven aan iedere stap.",
+          "assignmentDemand": "Laat leerlingen een verklaringsmodel maken waarin het HBB-gen, codonverandering, aminozuursubstitutie, HbS en vervorming van erytrocyten expliciet worden verbonden. Vraag welk aanvullend gegeven nodig is om ook het populatie-effect te beoordelen.",
+          "assessmentExpectation": "Verwacht een mechanistische verklaring van ‘Hoe kan één verandering in het HBB-gen een erfelijke bloedziekte veroorzaken en tegelijk in een malariaomgeving een evolutionair voordeel geven?’ waarin de leerling het HBB-gen, de aminozuursubstitutie en HbS-polymerisatie correct verbindt met een verandering in de rode bloedcel en zuurstoftransport.",
+          "participantRole": "Je bent onderzoeker die een HBB-variant volgt van DNA-sequentie via eiwitstructuur en celvorm naar genotypeverschillen en malaria-uitkomsten in een populatie."
+        },
+        "vwo-5": {
+          "label": "VWO 5",
+          "expectedLevel": "gevorderd vwo · integreren en analyseren",
+          "priorKnowledge": "Ga ervan uit dat leerlingen eiwitsynthese, genotype-fenotype, zuurstoftransport en natuurlijke selectie kennen. Controleer of zij mechanismen op verschillende organisatieniveaus kunnen combineren.",
+          "contentFocus": "Analyseer fictieve genotypefrequenties en gegevens over malaria-uitkomsten. Verklaar het verschil tussen ziekte en dragerschap en beoordeel het omgevingsafhankelijke voordeel van HbAS.",
+          "lessonApproach": "Vergelijk de moleculaire verklaring met fictieve populatiegegevens bij de vraag ‘Hoe kan één verandering in het HBB-gen een erfelijke bloedziekte veroorzaken en tegelijk in een malariaomgeving een evolutionair voordeel geven?’. Laat leerlingen expliciet onderscheiden welke schakels experimenteel of statistisch worden ondersteund en waar interpretatie begint.",
+          "assignmentDemand": "Combineer een schema van het HBB-gen met een tabel over HbAA, HbAS en HbSS en een fictieve populatiegrafiek. Gebruik het HBB-gen als uitgangspunt, vergelijk verklaringen en weeg of de gegevens een heterozygoot voordeel ondersteunen.",
+          "assessmentExpectation": "Verwacht een geïntegreerde verklaring van ‘Hoe kan één verandering in het HBB-gen een erfelijke bloedziekte veroorzaken en tegelijk in een malariaomgeving een evolutionair voordeel geven?’ waarin de leerling het HBB-gen, de celbiologische gevolgen en de populatiegegevens samenbrengt. De leerling benoemt voorwaarden en beperkingen van de hypothese over selectief voordeel.",
+          "participantRole": "Je bent onderzoeker die een HBB-variant volgt van DNA-sequentie via eiwitstructuur en celvorm naar genotypeverschillen en malaria-uitkomsten in een populatie."
+        },
+        "vwo-6": {
+          "label": "VWO 6",
+          "expectedLevel": "eindexamenniveau vwo · diepgaand en geïntegreerd",
+          "priorKnowledge": "Laat leerlingen DNA, transcriptie en translatie, eiwitstructuur, zuurstoftransport, genotype-fenotype en natuurlijke selectie zelfstandig inzetten. Herhaal alleen wat nodig is voor toepassing op onbekende gegevens.",
+          "contentFocus": "Integreer de moleculaire oorzaak, HbS-polymerisatie, erytrocytenfunctie en heterozygoot voordeel. Beoordeel hoe sterk een populatiedataset een evolutionaire verklaring ondersteunt.",
+          "lessonApproach": "Start met onbekende moleculaire en populatiegegevens rond ‘Hoe kan één verandering in het HBB-gen een erfelijke bloedziekte veroorzaken en tegelijk in een malariaomgeving een evolutionair voordeel geven?’. Laat leerlingen de conceptuele lijn zelfstandig reconstrueren, alternatieve verklaringen wegen en aangeven welke aannames in het vereenvoudigde HbAA/HbAS/HbSS-model zitten.",
+          "assignmentDemand": "Laat leerlingen zelfstandig een meerstapsanalyse uitvoeren: gebruik het HBB-gen om de eiwitvariant te verklaren, verbind HbS aan celwerking en zuurstoftransport en beoordeel met populatiegegevens of heterozygoot voordeel de waargenomen allelfrequentie kan helpen verklaren.",
+          "assessmentExpectation": "Verwacht een nauwkeurige, kritische redenering over ‘Hoe kan één verandering in het HBB-gen een erfelijke bloedziekte veroorzaken en tegelijk in een malariaomgeving een evolutionair voordeel geven?’. De leerling integreert het HBB-gen, eiwitstructuur, celwerking en natuurlijke selectie, onderbouwt de belangrijke schakels met gegevens en benoemt onzekerheden of beperkingen van het model.",
+          "participantRole": "Je bent onderzoeker die een HBB-variant volgt van DNA-sequentie via eiwitstructuur en celvorm naar genotypeverschillen en malaria-uitkomsten in een populatie."
+        }
+      },
+      "learnerRole": "Je bent onderzoeker die een HBB-variant volgt van DNA-sequentie via eiwitstructuur en celvorm naar genotypeverschillen en malaria-uitkomsten in een populatie.",
+      "conceptualPath": "verandering in HBB-DNA → ander codon in mRNA → glutaminezuur wordt valine in bètaglobine → HbS kan bij lage zuurstofspanning polymeriseren → erytrocyt vervormt en wordt minder flexibel → zuurstoftransport kan verminderen; bij HbAS kan in een malariaomgeving een relatief voordeel optreden → natuurlijke selectie beïnvloedt allelfrequentie",
+      "transferTask": "Vergelijk het omgevingsafhankelijke voordeel van HbAS met antibioticaresistentie bij bacteriën. In beide gevallen kan een erfelijke variant onder bepaalde omstandigheden toenemen; welke selectieomgeving en welk biologisch mechanisme verschillen?",
+      "contextRoles": {
+        "havo": {
+          "type": "beroepscontext",
+          "role": "Je werkt als analist in een diagnostisch laboratorium en vergelijkt fictieve gegevens over hemoglobinevarianten, rode bloedcellen en zuurstoftransport."
+        },
+        "vwo": {
+          "type": "wetenschappelijke context",
+          "role": "Je bent onderzoeker die een HBB-variant volgt van DNA-sequentie via eiwitstructuur en celvorm naar genotypeverschillen en malaria-uitkomsten in een populatie."
+        }
+      }
     }
   ],
   "curriculumBasis": {
