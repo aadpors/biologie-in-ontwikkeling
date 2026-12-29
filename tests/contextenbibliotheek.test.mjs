@@ -658,6 +658,40 @@ test("de 2028 syllabi hebben volledige, niveaugebonden dekking van alle M-, O- e
   assert.deepEqual([...codesFor("vwo")].sort(), vwo.slice().sort(), "Vwo moet alle 23 syllabus-subdomeinen vertegenwoordigen.");
 });
 
+test("alle 196 individuele CE/SE-koppelingen volgen de officiële SLO-verdeling", () => {
+  const expected = {
+    havo: {
+      M1: "SE", M2: "CE", M3: "CE", M4: "SE", M5: "SE", M6: "SE", M7: "CE", M8: "CE",
+      O1: "CE", O2: "CE", O3: "CE", O4: "SE", O5: "SE", O6: "SE", O7: "SE", O8: "SE", O9: "SE",
+      P1: "CE", P2: "SE", P3: "CE", P4: "CE", P5: "SE"
+    },
+    vwo: {
+      M1: "CE", M2: "CE", M3: "CE", M4: "CE", M5: "SE", M6: "SE", M7: "CE", M8: "CE",
+      O1: "CE", O2: "CE", O3: "CE", O4: "SE", O5: "SE", O6: "SE", O7: "SE", O8: "SE", O9: "CE",
+      P1: "CE", P2: "CE", P3: "CE", P4: "CE", P5: "SE", P6: "SE"
+    }
+  };
+  const upper = data.contexts.filter(context => context.syllabusLinks.length > 0);
+  let checked = 0;
+  for (const context of upper) {
+    for (const link of context.syllabusLinks) {
+      const expectedPart = expected[link.track]?.[link.newCode];
+      assert.ok(expectedPart, context.id + ": onbekend subdomein " + link.track + " " + link.newCode);
+      assert.equal(link.assessmentPart, expectedPart,
+        context.id + ": onjuiste CE/SE-status voor " + link.track + " " + link.newCode);
+      checked += 1;
+    }
+  }
+  assert.equal(checked, 196);
+  for (const track of ["havo", "vwo"]) {
+    const actual = new Set(upper.flatMap(context =>
+      context.syllabusLinks.filter(link => link.track === track).map(link => link.newCode)
+    ));
+    assert.deepEqual([...actual].sort(), Object.keys(expected[track]).sort(),
+      track + ": alle toepasselijke syllabus-subdomeinen moeten vertegenwoordigd zijn.");
+  }
+});
+
 test("iedere bovenbouwcontext heeft minstens twee inhoudelijke of contextuele bronnen naast syllabus en SLO", () => {
   const upper = data.contexts.filter(context => context.syllabusLinks.length > 0);
   assert.equal(upper.length, 47);
