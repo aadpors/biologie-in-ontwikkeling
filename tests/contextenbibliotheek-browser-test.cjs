@@ -77,12 +77,14 @@ const mockModule = [
     await waitForCount(sportCeCount);
     assert.equal(sportCeCount, 6);
     const sportCeCards = await page.locator("#cb-context-results").innerText();
-    assert.match(sportCeCards, /Adrenaline|cel krijgt een bericht|Energie tijdens inspanning|Sporten op hoogte|zenuwprikkel/i);\n    assert.match(sportCeCards, /Bruin vet/i, "Bruin vet moet ook bij Sport + CE zichtbaar zijn.");
+    assert.match(sportCeCards, /Adrenaline|cel krijgt een bericht|Energie tijdens inspanning|Sporten op hoogte|zenuwprikkel/i);
+    assert.match(sportCeCards, /Bruin vet/i, "Bruin vet moet ook bij Sport + CE zichtbaar zijn.");
     await page.locator("#cb-filter-context-area").selectOption("Energie");
     await page.locator("#cb-filter-search").fill("");
     await waitForCount(5);
     const energyCards = await page.locator("#cb-context-results").innerText();
-    assert.match(energyCards, /De optimale kas|Energie tijdens inspanning|mitochondriale overerving|spierkracht/i);\n    assert.match(energyCards, /Bruin vet/i, "De thermogenesecasus moet in het contextgebied Energie worden gevonden.");
+    assert.match(energyCards, /De optimale kas|Energie tijdens inspanning|mitochondriale overerving|spierkracht/i);
+    assert.match(energyCards, /Bruin vet/i, "De thermogenesecasus moet in het contextgebied Energie worden gevonden.");
     await page.locator("#cb-filter-context-area").selectOption("");
     await page.locator("#cb-filter-syllabus-part").selectOption("");
     await page.locator("#cb-filter-search").fill("Bruin vet");
