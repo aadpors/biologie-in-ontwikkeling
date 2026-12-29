@@ -18,6 +18,8 @@ import {
   selectQuestionContextFragments,
   scopeQuestionContext,
   estimateNeuronReserve,
+  canReserveDailyNeuronBudget,
+  bindPrimarySyllabusSpecification,
   settleNeuronReservation,
   sha256,
   verifyQuestionImages,
@@ -108,6 +110,22 @@ const reviewTaxonomy = {
     }
   }
 };
+
+test("version 12 retries only v11 longlist-contract and primary mastery-binding failures", () => {
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 12);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([
+    "selection_trace_shortlist_candidate_not_in_longlist",
+    "selection_trace_final_not_in_longlist"
+  ], 11), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([
+    "primary_mastery_pair_not_bound_to_specification"
+  ], 11), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([
+    "selection_trace_final_not_in_longlist",
+    "clef_specification_confidence_low"
+  ], 11), false,
+  "Substantive low-confidence findings remain terminal.");
+});
 
 test("quota exhaustion uses a bounded quiet period rather than assuming UTC midnight", (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "bioscope-quota-retry-"));
@@ -208,9 +226,20 @@ test("daily Workers AI Free allocation exhaustion is detected as temporary quota
   assert.equal(isDailyFreeNeuronAllocationExhausted(""), false);
 });
 
-test("daily neuron budget is the full Free allowance and supports larger bounded batches", () => {
-  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 10000);
+test("daily review budget stops at 80% of the Workers AI Free allocation", () => {
+  assert.equal(REVIEW_LIMITS.providerDailyFreeAllocationNeurons, 10000);
+  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 8000);
   assert.equal(REVIEW_LIMITS.maxQuestionsPerRun, 16);
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7500 }, 500), true);
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7501 }, 500), false);
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7000,
+    measuredUsage: { estimatedNeurons: 7600 } }, 400), true);
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7000,
+    measuredUsage: { estimatedNeurons: 7601 } }, 400), false,
+    "The guard must use the higher of reserved and measured usage.");
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7900 }, 101), false);
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 0 }, 8001), false);
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: -1 }, 1), false);
 });
 
 test("model configuration separates the syllabus verifier from the private BiNaS verifier", () => {
@@ -937,6 +966,37 @@ test("neuron reservation budgets Gemma reasoning and Clef bounded decisions sepa
   const large = estimateNeuronReserve({ text: "x".repeat(30000), imageCount: 4 });
   assert.ok(large > small);
   assert.ok(large < 10000, "Een vraag met vier afbeeldingen moet ruim binnen de dagelijkse Free-toewijzing kunnen worden gereserveerd.");
+});
+
+test("primary official syllabus fields are rebound from the exact selected CE 2028 specification", () => {
+  const choices = buildSyllabusSpecificationChoices("havo", reviewTaxonomy);
+  const choice = choices.find(item => item.specification_ref === "P3.2, specificatie 1");
+  assert.ok(choice);
+  const input = {
+    status: "ready",
+    current: {
+      specification_ref: choice.specification_ref,
+      endterm_code: "M2",
+      endterm_label: "verkeerde eindterm",
+      concept_code: "verkeerd concept",
+      mastery_level: "verklaren",
+      mastery_verb: "Uitleggen"
+    }
+  };
+  const binding = bindPrimarySyllabusSpecification(input, choices);
+  assert.equal(binding.matched, true);
+  assert.deepEqual(binding.correctedFields, [
+    "endterm_code", "endterm_label", "concept_code", "mastery_level", "mastery_verb"
+  ]);
+  assert.equal(binding.result.current.endterm_code, choice.endterm_code);
+  assert.equal(binding.result.current.endterm_label, choice.endterm_label);
+  assert.equal(binding.result.current.concept_code, choice.concept_code);
+  assert.deepEqual(
+    { mastery_level: binding.result.current.mastery_level, mastery_verb: binding.result.current.mastery_verb },
+    choice.mastery_pair
+  );
+  assert.equal(input.current.endterm_code, "M2", "Binding must not mutate the raw model output.");
+  assert.equal(bindPrimarySyllabusSpecification(input, []).matched, false);
 });
 
 test("syllabus result is accepted only with exact 2028 code, concept and specific reference", () => {
@@ -1858,6 +1918,13 @@ test("review prompts state the same minimum evidence lengths as deterministic va
   assert.deepEqual(syllabusPrompts.primary.candidateLonglist, syllabusPrompts.reviewer.candidateLonglist);
   assert.ok(syllabusPrompts.primary.outputSchema.selection_trace.shortlist[0].rationale.includes("20 tekens"));
   assert.match(syllabusPrompts.system, /longlist.*shortlist/s);
+  assert.match(syllabusPrompts.system, /laat ze in de modeluitvoer null/);
+  assert.deepEqual(
+    syllabusPrompts.primary.validSpecificationChoices.map(choice => choice.specification_ref),
+    syllabusPrompts.primary.candidateLonglist.map(choice => choice.specification_ref)
+  );
+  assert.equal(syllabusPrompts.primary.outputSchema.current.mastery_level, null);
+  assert.equal(syllabusPrompts.primary.outputSchema.current.mastery_verb, null);
   assert.deepEqual(syllabusPrompts.primary.outputSchema.current.additional_matches, []);
   assert.match(syllabusPrompts.primary.outputSchema.current.additional_match_item_schema.evidence, /minstens 20 tekens/);
   assert.deepEqual(
