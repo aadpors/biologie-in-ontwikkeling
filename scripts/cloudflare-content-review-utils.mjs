@@ -1359,7 +1359,7 @@ export function buildSyllabusCandidateLonglist(level, taxonomy, evidenceText, li
   if (siblingSlots > 0) {
     const conceptGroups = new Map();
     for (const item of rankedByScore) {
-      const key = item.choice.endterm_code + "\\u0000" + item.choice.concept_code;
+      const key = JSON.stringify([item.choice.endterm_code, item.choice.concept_code]);
       if (!conceptGroups.has(key)) conceptGroups.set(key, []);
       conceptGroups.get(key).push(item);
     }
