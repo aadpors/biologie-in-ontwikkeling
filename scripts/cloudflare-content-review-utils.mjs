@@ -396,12 +396,7 @@ export function validateCloudflareModelSchema(modelName, schema) {
 export const CLOUDFLARE_QUOTA_RETRY_DELAY_MS = 90 * 60 * 1000;
 
 export const REVIEW_LIMITS = Object.freeze({
-  // Stop BioScope at 9,500 estimated Neurons, preserving a 5% margin below
-  // Cloudflare's documented 10,000-Neuron Workers AI Free daily allocation.
-  // Reservations are conservative; the measured-usage guard remains active as well.
-  // This is a hard local gate; never rely on provider-side rejection to avoid cost.
-  dailyEstimatedNeurons: 9500,
-  providerDailyFreeAllocationNeurons: 10000,
+  // Batch size is operational only; Cloudflare enforces its own account quota.
   maxQuestionsPerRun: 16,
   maxImagesPerQuestion: 8,
   // Gemma's reasoning tokens share this output ceiling with the final JSON.
@@ -970,18 +965,6 @@ export function estimateNeuronReserve({
     maxVerifierOutputTokens * verifierRates.output / 1_000_000
   );
   return Math.max(1, primary + verifier);
-}
-
-export function canReserveDailyNeuronBudget(usage, nextReservation, limit = REVIEW_LIMITS.dailyEstimatedNeurons) {
-  const reserved = Number(usage?.estimatedNeuronsReserved);
-  const measured = Number(usage?.measuredUsage?.estimatedNeurons ?? 0);
-  const next = Number(nextReservation);
-  const cap = Number(limit);
-  if (!Number.isSafeInteger(reserved) || reserved < 0 ||
-      !Number.isSafeInteger(measured) || measured < 0 ||
-      !Number.isSafeInteger(next) || next < 0 ||
-      !Number.isSafeInteger(cap) || cap < 1) return false;
-  return Math.max(reserved, measured) + next <= cap;
 }
 
 export function settleNeuronReservation(usage, reservedNeurons, measuredNeurons) {
