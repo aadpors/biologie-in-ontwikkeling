@@ -21,6 +21,7 @@ import {
   bindPrimarySyllabusSpecification,
   bindPrimaryReviewIdentity,
   CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA,
+  CLOUDFLARE_SYLLABUS_REVIEW_TOOL_NAME,
   settleNeuronReservation,
   parseJsonResponse,
   parseClefSyllabusDecision,
@@ -226,18 +227,25 @@ async function callModel(model, system, prompt, images, token, accountId) {
         : REVIEW_LIMITS.maxBinasVerifierOutputTokens,
       temperature: 0.1,
       ...cloudflareModelRequestOptions(model),
-      response_format: model === CLOUDFLARE_MODELS.primary &&
+      ...(model === CLOUDFLARE_MODELS.primary &&
           Array.isArray(prompt?.candidateLonglist) &&
           Array.isArray(prompt?.validSpecificationChoices)
         ? {
-            type: "json_schema",
-            json_schema: {
-              name: "bioscope_syllabus_review",
-              strict: true,
-              schema: CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA
+            tools: [{
+              type: "function",
+              function: {
+                name: CLOUDFLARE_SYLLABUS_REVIEW_TOOL_NAME,
+                description: "Lever de volledige, onderbouwde CE-2028-syllabusbeoordeling aan volgens het BioScope-schema.",
+                parameters: CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA,
+                strict: true
+              }
+            }],
+            tool_choice: {
+              type: "function",
+              function: { name: CLOUDFLARE_SYLLABUS_REVIEW_TOOL_NAME }
             }
           }
-        : { type: "json_object" }
+        : { response_format: { type: "json_object" } })
     };
   }
 
