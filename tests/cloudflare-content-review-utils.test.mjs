@@ -11,6 +11,8 @@ import {
   isDailyFreeNeuronAllocationExhausted,
   CLOUDFLARE_MODELS,
   CLOUDFLARE_REVIEW_PROMPT_VERSION,
+  CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA,
+  CLOUDFLARE_SYLLABUS_REVIEW_TOOL_NAME,
   isRetryableLegacySyllabusPromptMismatch,
   cloudflareModelRequestOptions,
   CLOUDFLARE_NEURON_RATES,
@@ -20,6 +22,7 @@ import {
   estimateNeuronReserve,
   canReserveDailyNeuronBudget,
   bindPrimarySyllabusSpecification,
+  bindPrimaryReviewIdentity,
   settleNeuronReservation,
   sha256,
   verifyQuestionImages,
@@ -112,7 +115,7 @@ const reviewTaxonomy = {
 };
 
 test("version 12 retries only v11 longlist-contract and primary mastery-binding failures", () => {
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 12);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 14);
   assert.equal(isRetryableLegacySyllabusPromptMismatch([
     "selection_trace_shortlist_candidate_not_in_longlist",
     "selection_trace_final_not_in_longlist"
@@ -297,6 +300,41 @@ function makeCloudflareChatSchema(modelName) {
                   }]
                 }]
               },
+              tools: {
+                type: "array",
+                items: {
+                  oneOf: [{
+                    properties: {
+                      type: { type: "string", enum: ["function"] },
+                      function: {
+                        type: "object",
+                        properties: {
+                          name: { type: "string" },
+                          description: { type: "string" },
+                          parameters: { type: "object" },
+                          strict: { anyOf: [{ type: "boolean" }, { type: "null" }] }
+                        },
+                        required: ["name"]
+                      }
+                    },
+                    required: ["type", "function"]
+                  }]
+                }
+              },
+              tool_choice: {
+                anyOf: [{
+                  oneOf: [{
+                    properties: {
+                      type: { type: "string", enum: ["function"] },
+                      function: { type: "object", properties: { name: { type: "string" } } }
+                    },
+                    required: ["type", "function"]
+                  }, {
+                    type: "string",
+                    enum: ["none", "auto", "required"]
+                  }]
+                }]
+              },
               temperature: { type: "number" },
               max_completion_tokens: { type: "integer" },
               chat_template_kwargs: {
@@ -318,7 +356,40 @@ function makeCloudflareChatSchema(modelName) {
           type: "object",
           contentType: "application/json",
           properties: {
-            choices: { type: "array" },
+            choices: {
+              type: "array",
+              items: {
+                anyOf: [{
+                  type: "object",
+                  properties: {
+                    message: {
+                      anyOf: [{
+                        type: "object",
+                        properties: {
+                          tool_calls: {
+                            type: "array",
+                            items: {
+                              oneOf: [{
+                                properties: {
+                                  type: { type: "string", enum: ["function"] },
+                                  function: {
+                                    type: "object",
+                                    properties: {
+                                      name: { type: "string" },
+                                      arguments: { type: "string" }
+                                    }
+                                  }
+                                }
+                              }]
+                            }
+                          }
+                        }
+                      }]
+                    }
+                  }
+                }]
+              }
+            },
             usage: {
               anyOf: [{
                 type: "object",
@@ -385,13 +456,14 @@ test("Gemma returns bounded JSON for independent Clef verification; Qwen remains
     reasoning_effort: "low",
     chat_template_kwargs: { enable_thinking: false }
   });
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 12);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 14);
   assert.throws(() => cloudflareModelRequestOptions("unknown-model"), /Onbekend Cloudflare-model/);
 });
 
 test("Workers AI schema preflight accepts Gemma chat reasoning, Qwen chat and Clef choice/noul decisions", () => {
   const primary = validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, makeCloudflareChatSchema(CLOUDFLARE_MODELS.primary));
   assert.equal(primary.messagesInput, true);
+  assert.equal(primary.functionCallingToolMode, true);
   assert.equal(primary.reasoningEnabled, true,
     "The model schema must continue to expose the control so the runner can explicitly disable hidden reasoning.");
   const binas = validateCloudflareModelSchema(CLOUDFLARE_MODELS.binasVerifier, makeCloudflareChatSchema(CLOUDFLARE_MODELS.binasVerifier));
@@ -406,6 +478,23 @@ test("Workers AI schema preflight accepts Gemma chat reasoning, Qwen chat and Cl
 
 test("Workers AI schema preflight blocks incomplete Gemma chat or Clef decision contracts", () => {
   const valid = makeCloudflareChatSchema(CLOUDFLARE_MODELS.primary);
+  const missingFunctionTool = structuredClone(valid);
+  delete missingFunctionTool.result.input.anyOf[0].oneOf[1].properties.tools;
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingFunctionTool),
+    /strict function calling/);
+
+  const missingStrictFunctionSchema = structuredClone(valid);
+  delete missingStrictFunctionSchema.result.input.anyOf[0].oneOf[1].properties.tools.items.oneOf[0]
+    .properties.function.properties.strict;
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingStrictFunctionSchema),
+    /strict function calling/);
+
+  const missingNamedToolChoice = structuredClone(valid);
+  missingNamedToolChoice.result.input.anyOf[0].oneOf[1].properties.tool_choice.anyOf[0].oneOf =
+    missingNamedToolChoice.result.input.anyOf[0].oneOf[1].properties.tool_choice.anyOf[0].oneOf
+      .filter(option => !option.properties?.type?.enum?.includes("function"));
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingNamedToolChoice),
+    /strict function calling/);
   const missingMessages = structuredClone(valid);
   missingMessages.result.input.anyOf[0].oneOf[1].required = ["prompt"];
   assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingMessages), /messages-invoer/);
@@ -453,6 +542,9 @@ function catalogueEntry(name) {
     task: { name: "Text Generation" },
     properties: [
       { property_id: "vision", value: "true" },
+      ...(name === CLOUDFLARE_MODELS.primary
+        ? [{ property_id: "function_calling", value: "true" }]
+        : []),
       { property_id: "context_window", value: "256000" },
       { property_id: "price", value: prices }
     ]
@@ -487,6 +579,14 @@ test("Workers AI catalogue preflight blocks Paid-only, non-vision and repriced m
     repriced, catalogueEntry(CLOUDFLARE_MODELS.verifier), catalogueEntry(CLOUDFLARE_MODELS.binasVerifier)
   ]), /tokenprijs gewijzigd/);
 
+  const noFunctionCalling = catalogueEntry(CLOUDFLARE_MODELS.primary);
+  noFunctionCalling.properties = noFunctionCalling.properties.filter(property =>
+    property.property_id !== "function_calling"
+  );
+  assert.throws(() => validateCloudflareModelCatalog([
+    noFunctionCalling, catalogueEntry(CLOUDFLARE_MODELS.verifier), catalogueEntry(CLOUDFLARE_MODELS.binasVerifier)
+  ]), /geen function calling/);
+
   const missingPrice = catalogueEntry(CLOUDFLARE_MODELS.verifier);
   missingPrice.properties = missingPrice.properties.filter(property => property.property_id !== "price");
   assert.throws(() => validateCloudflareModelCatalog([
@@ -504,12 +604,38 @@ test("Workers AI catalogue preflight rejects missing or duplicate model entries"
   ]), /ontbreekt of is dubbel/);
 });
 
-test("model response parser accepts raw and fenced JSON", () => {
+test("model response parser accepts raw, fenced JSON and the exact Gemma syllabus tool call", () => {
   assert.deepEqual(parseJsonResponse({ result: { response: '{"ok":true}' } }), { ok: true });
-  assert.deepEqual(parseJsonResponse({ result: { response: '```json\n{"ok":true}\n```' } }), { ok: true });
+  assert.deepEqual(parseJsonResponse({ result: { response: "```json\n{\"ok\":true}\n```" } }), { ok: true });
+  const result = { status: "ready", current: { additional_matches: [] } };
+  const payload = {
+    result: {
+      choices: [{
+        finish_reason: "tool_calls",
+        message: {
+          tool_calls: [{
+            id: "call_1",
+            type: "function",
+            function: {
+              name: CLOUDFLARE_SYLLABUS_REVIEW_TOOL_NAME,
+              arguments: JSON.stringify(result)
+            }
+          }]
+        }
+      }]
+    }
+  };
+  assert.deepEqual(parseJsonResponse(payload), result);
+  assert.equal(modelOutputDiagnostics(payload).outputField,
+    "choices[0].message.tool_calls[0].function.arguments");
+  const wrongTool = structuredClone(payload);
+  wrongTool.result.choices[0].message.tool_calls[0].function.name = "other_function";
+  assert.throws(() => parseJsonResponse(wrongTool), /Modeluitvoer ontbreekt/);
+  const multipleTools = structuredClone(payload);
+  multipleTools.result.choices[0].message.tool_calls.push(payload.result.choices[0].message.tool_calls[0]);
+  assert.throws(() => parseJsonResponse(multipleTools), /Modeluitvoer ontbreekt/);
   assert.throws(() => parseJsonResponse({ result: { response: "not json" } }), /geen geldig JSON/);
 });
-
 test("incomplete model JSON is retryable and logs safe output diagnostics without storing the output", () => {
   const payload = {
     result: {
@@ -1610,10 +1736,27 @@ test("Clef specification choice lists are built separately from the official hav
   });
   assert.deepEqual(
     prompts.primary.validSpecificationChoices.map(choice => choice.specification_ref),
-    prompts.primary.candidateLonglist.map(choice => choice.specification_ref),
-    "De primaire keuzeopties moeten exact de longlist volgen."
+    prompts.candidateLonglist.map(choice => choice.specification_ref),
+    "De samengestelde primaire keuzeopties moeten exact de runner-longlist volgen."
   );
   assert.equal(prompts.primary.validSpecificationChoices.length <= 30, true);
+  assert.equal(Object.hasOwn(prompts.primary, "candidateLonglist"), false,
+    "De ruwe tweede longlist wordt niet dubbel naar Gemma gestuurd.");
+  assert.ok(prompts.primary.validSpecificationChoices.every(choice =>
+    Number.isInteger(choice.retrieval?.rank) &&
+    Number.isFinite(choice.retrieval?.score) &&
+    Array.isArray(choice.retrieval?.matched_terms)
+  ), "Elke officiële keuze behoudt de oorspronkelijke retrieval-metadata.");
+  const choiceOnly = prompts.primary.validSpecificationChoices.map(({ retrieval, ...choice }) => choice);
+  const formerTwoListPayload = JSON.stringify({
+    validSpecificationChoices: choiceOnly,
+    candidateLonglist: prompts.candidateLonglist
+  });
+  const combinedPayload = JSON.stringify({
+    validSpecificationChoices: prompts.primary.validSpecificationChoices
+  });
+  assert.ok(Buffer.byteLength(combinedPayload) < Buffer.byteLength(formerTwoListPayload),
+    "De samengestelde lijst moet aantoonbaar minder requestbytes gebruiken dan de twee losse lijsten.");
   assert.equal(prompts.reviewer.specificationChoices.length, havo.length,
     "Clef moet de volledige officiële opties behouden om retrieval-missers onafhankelijk te signaleren.");
   assert.ok(prompts.primary.validMasteryPairs.some(pair =>
@@ -1659,6 +1802,12 @@ test("syllabus candidate longlist is deterministic, biology-aware and restricted
   const target = havoLonglist.find(item => item.specification_ref === "P1.3, specificatie 2");
   assert.ok(target, "P1.3, specificatie 2 moet in de longlist staan.");
   assert.ok(target.rank <= 5, "De rechtstreeks passende biotische/abiotische specificatie moet hoog eindigen.");
+  const sibling = havoLonglist.find(item => item.specification_ref === "P1.3, specificatie 1");
+  assert.ok(sibling,
+    "Een serieuze alternatieve specificatie binnen hetzelfde sterk passende concept moet zichtbaar blijven voor de primaire modelkeuze.");
+  assert.ok(sibling.retrieval_score < target.retrieval_score,
+    "De alternatieve specificatie behoudt haar eigen lagere ruwe retrievalscore; de score wordt niet kunstmatig opgehoogd.");
+  assert.ok(havoLonglist.length <= 30);
   assert.ok(target.matched_terms.includes("abiotisch"));
   assert.ok(target.matched_terms.includes("biotisch"));
   assert.equal(havoLonglist.every(item => item.matched_terms.every(term => !/^\\d+$/.test(term))), true);
@@ -1931,15 +2080,16 @@ test("review prompts state the same minimum evidence lengths as deterministic va
   const syllabusPrompts = reviewPrompts({ lane: "syllabus", question, group, taxonomy: reviewTaxonomy });
   assert.match(syllabusPrompts.primary.outputSchema.current.evidence, /minstens 20 tekens/);
   const expectedLonglistCount = buildSyllabusSpecificationChoices("havo", reviewTaxonomy).length;
-  assert.equal(syllabusPrompts.primary.candidateLonglist.length, expectedLonglistCount);
-  assert.equal(syllabusPrompts.reviewer.candidateLonglist.length, expectedLonglistCount);
-  assert.deepEqual(syllabusPrompts.primary.candidateLonglist, syllabusPrompts.reviewer.candidateLonglist);
+  assert.equal(syllabusPrompts.candidateLonglist.length, expectedLonglistCount);
+  assert.ok(syllabusPrompts.primary.validSpecificationChoices.every(choice => choice.retrieval));
+  assert.equal(Object.hasOwn(syllabusPrompts.primary, "candidateLonglist"), false);
+  assert.equal(Object.hasOwn(syllabusPrompts.reviewer, "candidateLonglist"), false);
   assert.ok(syllabusPrompts.primary.outputSchema.selection_trace.shortlist[0].rationale.includes("20 tekens"));
-  assert.match(syllabusPrompts.system, /candidateLonglist.*shortlist/s);
+  assert.match(syllabusPrompts.system, /validSpecificationChoices.*retrieval-rang.*score.*gematchte bewijstermen/s);
   assert.match(syllabusPrompts.system, /laat ze in de modeluitvoer null/);
   assert.deepEqual(
     syllabusPrompts.primary.validSpecificationChoices.map(choice => choice.specification_ref),
-    syllabusPrompts.primary.candidateLonglist.map(choice => choice.specification_ref)
+    syllabusPrompts.candidateLonglist.map(choice => choice.specification_ref)
   );
   assert.equal(syllabusPrompts.primary.outputSchema.current.mastery_level, null);
   assert.equal(syllabusPrompts.primary.outputSchema.current.mastery_verb, null);
@@ -2306,6 +2456,148 @@ test("Cloudflare distinguishes a paid-only model from a token permission error",
 });
 
 
+test("trusted source identity replaces model echoes without losing the audit values", () => {
+  const modelOutput = {
+    questionId: "havo-2024-t1-q99",
+    sourceFingerprint: "b".repeat(64),
+    status: "ready"
+  };
+  const bound = bindPrimaryReviewIdentity(modelOutput, question);
+  assert.equal(bound.matched, false);
+  assert.equal(bound.result.questionId, question.questionId);
+  assert.equal(bound.result.sourceFingerprint, question.sourceFingerprint);
+  assert.deepEqual(bound.modelEcho, {
+    questionId: "havo-2024-t1-q99",
+    sourceFingerprint: "b".repeat(64)
+  });
+  assert.equal(modelOutput.questionId, "havo-2024-t1-q99",
+    "The source model output remains unmodified for audit.");
+
+  const matching = bindPrimaryReviewIdentity({
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    status: "ready"
+  }, question);
+  assert.equal(matching.matched, true);
+  const omitted = bindPrimaryReviewIdentity({ status: "ready" }, question);
+  assert.equal(omitted.matched, true,
+    "The strict response schema intentionally omits question identity; an absent echo is not a mismatch.");
+  assert.throws(() => bindPrimaryReviewIdentity(modelOutput, {
+    questionId: question.questionId,
+    sourceFingerprint: "not-a-fingerprint"
+  }), /vraagidentiteit ontbreekt of is ongeldig/);
+});
+
+test("Clef keeps every official choice while primary retrieval metadata stays in one combined Gemma list", () => {
+  const prompts = reviewPrompts({
+    lane: "syllabus",
+    question: {
+      questionId: question.questionId,
+      sourceFingerprint: question.sourceFingerprint,
+      question: { prompt: "Beoordeel hoe voedselproductie en ecosysteemgevolgen samenhangen." }
+    },
+    group: {
+      exam: { level: "havo", year: 2024, period: 1 },
+      context: { title: "Duurzame voedselproductie", description: "Effecten op ecosystemen." }
+    },
+    taxonomy: reviewTaxonomy,
+    binasIndex: { tables: [] }
+  });
+  assert.equal(Object.hasOwn(prompts.reviewer.state, "candidateLonglist"), false);
+  assert.equal(prompts.reviewer.specificationChoices.length,
+    buildSyllabusSpecificationChoices("havo", reviewTaxonomy).length,
+    "Clef retains every official havo CE-2028 specification choice.");
+  assert.equal(Object.keys(prompts.reviewer.questions.primary_specification.criteria).length,
+    prompts.reviewer.specificationChoices.length,
+    "The complete official option set is still used for independent selection.");
+  assert.equal(typeof prompts.reviewer.state.officialSyllabusRelevantText, "string",
+    "Clef retains its official syllabus evidence text.");
+  assert.ok(Array.isArray(prompts.candidateLonglist),
+    "The primary longlist remains available to the runner for post-hoc miss detection.");
+  assert.ok(prompts.primary.validSpecificationChoices.every(choice => choice.retrieval?.rank),
+    "Gemma receives each retrieval annotation together with its official choice rather than a second metadata list.");
+});
+
+test("strict CE-2028 response schema requires additional_matches and nested evidence fields", () => {
+  const current = CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA.properties.current;
+  const additional = current.properties.additional_matches;
+  assert.equal(CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA.additionalProperties, false);
+  assert.ok(current.required.includes("additional_matches"));
+  assert.equal(additional.type, "array");
+  assert.equal(Object.hasOwn(additional, "maxItems"), false,
+    "The tool schema avoids array-length constraints; deterministic validators enforce the four-match limit.");
+  assert.ok(additional.items.required.includes("specification_ref"));
+  assert.ok(additional.items.required.includes("evidence"));
+  assert.ok(CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA.required.includes("uncertainties"));
+  assert.equal(Object.hasOwn(CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA.properties, "questionId"), false,
+    "The model must not generate operational source identity fields.");
+});
+
+test("strict Gemma tool parameters use only closed objects with every field required", () => {
+  const visit = (node, location = "root") => {
+    if (!node || typeof node !== "object") return;
+    if (node.type === "object") {
+      assert.equal(node.additionalProperties, false, location + " must reject undeclared fields.");
+      const propertyNames = Object.keys(node.properties || {}).sort();
+      assert.deepEqual([...(node.required || [])].sort(), propertyNames,
+        location + " must require every declared field for strict tool calling.");
+      for (const unsupported of ["minLength", "maxLength", "minItems", "maxItems"]) {
+        assert.equal(Object.hasOwn(node, unsupported), false,
+          location + " keeps " + unsupported + " in deterministic validation rather than the tool schema.");
+      }
+      for (const [name, property] of Object.entries(node.properties || {})) {
+        visit(property, location + "." + name);
+      }
+    }
+    if (node.type === "array") visit(node.items, location + "[]");
+    for (const [index, option] of (node.anyOf || []).entries()) {
+      visit(option, location + ".anyOf[" + index + "]");
+    }
+  };
+  visit(CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA);
+});
+
+test("additional CE-2028 matches must include a meaningful standalone-match role", () => {
+  const withSkill = structuredClone(taxonomy);
+  withSkill.levels.havo["2028"].endterms.push({
+    code: "A5", label: "A5 · Onderzoeken", concepts: ["Onderzoeken"]
+  });
+  const result = {
+    status: "ready",
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    current: {
+      endterm_code: "P3",
+      endterm_label: "P3 · Interactie in ecosystemen",
+      concept_code: "P3.2 Duurzame ontwikkeling",
+      rationale: "De vraag vraagt om een inhoudelijke afweging van duurzame productie.",
+      specification_ref: "P3.2, specificatie 1",
+      mastery_level: "beargumenteren",
+      mastery_verb: "Beoordelen",
+      evidence: "Vraag en correctievoorschrift vragen expliciet om een duurzaamheidsargument.",
+      additional_matches: [{
+        endterm_code: "A5",
+        endterm_label: "A5 · Onderzoeken",
+        concept_code: "Onderzoeken",
+        rationale: "De vraag vraagt daarnaast zelfstandig om een onderzoeksmatige keuze.",
+        specification_ref: "A5",
+        mastery_level: "vaardigheid",
+        mastery_verb: "n.v.t.",
+        evidence: "De leerling moet een onderzoeksvraag en aanpak selecteren.",
+        role: "kort"
+      }]
+    },
+    uncertainties: []
+  };
+  const specificationText = havoP3SpecificationText +
+    "\\nSubdomein A5. Onderzoeken\\nSpecificatie\\nDe kandidaat kan in contexten een onderzoek uitvoeren.";
+  const options = { question, taxonomy: withSkill, level: "havo", specificationText };
+  const rejected = validateSyllabusResult(result, options);
+  assert.ok(rejected.errors.includes("additional_1_role_too_short"));
+  result.current.additional_matches[0].role = "Zelfstandige aanvullende vaardigheidstoets";
+  assert.equal(validateSyllabusResult(result, options).valid, true);
+});
+
 test("only pure malformed model-output errors are eligible for automatic requeue", () => {
   const truncated = ["Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"];
   const empty = ["Modeluitvoer ontbreekt; uitvoerveld=geen; finish_reason=unknown"];
@@ -2320,7 +2612,7 @@ test("only pure malformed model-output errors are eligible for automatic requeue
   assert.equal(isRetryableModelOutputFailure(["source_image_sha256_mismatch"]), false);
 });
 
-test("legacy retries stop at v11 except for the exact v12 contract fixes", () => {
+test("prompt v14 retries only repaired v12/v13 output-contract failures", () => {
   const issues = [
     "primary_invalid_mastery_level",
     "primary_specification_ref_not_found_in_official_syllabus_text",
@@ -2328,13 +2620,27 @@ test("legacy retries stop at v11 except for the exact v12 contract fixes", () =>
     "primary_invalid_skill_specification_ref",
     "primary_invalid_skill_mastery_fields"
   ];
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 12);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 14);
   for (let version = 1; version <= 10; version += 1) {
     assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, version), true);
     assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], version), true);
   }
   assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 11), false);
-  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 12), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, 12), false,
+    "Een wijziging aan de specificatie-inhoud of mastery-binding wordt niet als uitvoerfout heropend.");
+  for (const version of [12, 13]) {
+    for (const issue of ["question_id_mismatch", "source_fingerprint_mismatch", "additional_matches_not_array"]) {
+      assert.equal(isRetryableLegacySyllabusPromptMismatch([issue], version), true,
+        version + " " + issue + " is expliciet door prompt v14 gerepareerd.");
+    }
+    assert.equal(isRetryableLegacySyllabusPromptMismatch(["source_fingerprint_mismatch", "clef_specification_confidence_low"], version), false,
+      "Een herstelbare metadatafout mag geen inhoudelijke Clef-onzekerheid meenemen.");
+    assert.equal(isRetryableLegacySyllabusPromptMismatch(["independent_model_review_failed_or_disagreed"], version), false);
+    assert.equal(isRetryableLegacySyllabusPromptMismatch(["clef_specification_confidence_low"], version), false);
+    assert.equal(isRetryableLegacySyllabusPromptMismatch(["clef_specification_disagrees"], version), false);
+  }
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["additional_matches_not_array"], 14), false,
+    "De huidige promptversie wordt niet opnieuw geprobeerd zonder nieuwe promptwijziging.");
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], 11), false);
   assert.equal(isRetryableLegacySyllabusPromptMismatch([
     "selection_trace_shortlist_candidate_not_in_longlist",
@@ -2358,7 +2664,7 @@ test("legacy retries stop at v11 except for the exact v12 contract fixes", () =>
     "syllabus_uncertainties_missing", "official_answer_alignment_uncertain"
   ], 10), false);
 });
-test("prior review terminality permits one retry for prompt 11 contract fixes but preserves substantive uncertainty", () => {
+test("prior review terminality retries only repaired v11-v13 contracts", () => {
   const legacyIssues = [
     "primary_invalid_mastery_level",
     "primary_specification_ref_not_found_in_official_syllabus_text",
@@ -2368,6 +2674,27 @@ test("prior review terminality permits one retry for prompt 11 contract fixes bu
   assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 10, errors: legacyIssues }), false);
   assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 11, errors: legacyIssues }), true);
   assert.equal(isPriorReviewTerminal({ status: "control_required", reviewPromptVersion: 12, errors: legacyIssues }), true);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 12,
+    errors: ["source_fingerprint_mismatch"]
+  }), false);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 13,
+    errors: ["additional_matches_not_array"]
+  }), false);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 13,
+    errors: ["source_fingerprint_mismatch", "clef_specification_confidence_low"]
+  }), true,
+  "Een inhoudelijke onzekerheid blijft terminaal, ook als er daarnaast een metadatafout staat.");
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 14,
+    errors: ["additional_matches_not_array"]
+  }), true);
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
     reviewPromptVersion: 11,
@@ -2385,6 +2712,11 @@ test("prior review terminality permits one retry for prompt 11 contract fixes bu
   }), true);
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
+    reviewPromptVersion: 12,
+    errors: ["independent_model_review_failed_or_disagreed", "clef_specification_confidence_low"]
+  }), true, "Een v12-inhoudelijk onzekere beoordeling blijft terminal onder prompt v13.");
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
     reviewPromptVersion: 10,
     errors: ["clef_specification_confidence_low"]
   }), true);
@@ -2394,6 +2726,25 @@ test("prior review terminality permits one retry for prompt 11 contract fixes bu
     errors: ["syllabus_uncertainties_missing", "official_answer_alignment_uncertain"]
   }), true);
 });
+test("prompt v14 syllabus contract retries do not reopen BiNaS control records", () => {
+  const priorBinas = {
+    lane: "binas",
+    status: "control_required",
+    reviewPromptVersion: 13,
+    errors: ["source_fingerprint_mismatch"]
+  };
+  assert.equal(isPriorReviewTerminal(priorBinas, "binas"), true);
+  assert.equal(isPriorReviewTerminal({
+    ...priorBinas,
+    errors: ["additional_matches_not_array"]
+  }, "binas"), true);
+  assert.equal(isPriorReviewTerminal({
+    ...priorBinas,
+    lane: "syllabus"
+  }, "syllabus"), false,
+  "The same fingerprint-only issue is retryable only in the repaired syllabus lane.");
+});
+
 test("historical output errors retry only when the current prompt fixes their contract", () => {
   assert.equal(isPriorReviewTerminal({
     status: "control_required",

@@ -19,6 +19,9 @@ import {
   estimateNeuronReserve,
   canReserveDailyNeuronBudget,
   bindPrimarySyllabusSpecification,
+  bindPrimaryReviewIdentity,
+  CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA,
+  CLOUDFLARE_SYLLABUS_REVIEW_TOOL_NAME,
   settleNeuronReservation,
   parseJsonResponse,
   parseClefSyllabusDecision,
@@ -224,7 +227,24 @@ async function callModel(model, system, prompt, images, token, accountId) {
         : REVIEW_LIMITS.maxBinasVerifierOutputTokens,
       temperature: 0.1,
       ...cloudflareModelRequestOptions(model),
-      response_format: { type: "json_object" }
+      ...(model === CLOUDFLARE_MODELS.primary &&
+          Array.isArray(prompt?.validSpecificationChoices)
+        ? {
+            tools: [{
+              type: "function",
+              function: {
+                name: CLOUDFLARE_SYLLABUS_REVIEW_TOOL_NAME,
+                description: "Lever de volledige, onderbouwde CE-2028-syllabusbeoordeling aan volgens het BioScope-schema.",
+                parameters: CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA,
+                strict: true
+              }
+            }],
+            tool_choice: {
+              type: "function",
+              function: { name: CLOUDFLARE_SYLLABUS_REVIEW_TOOL_NAME }
+            }
+          }
+        : { response_format: { type: "json_object" } })
     };
   }
 
@@ -710,7 +730,7 @@ async function main() {
         primary: null,
         reviewer: null,
         selectionTrace: selectedLane === "syllabus" ? {
-          longlist: prompts.primary.candidateLonglist,
+          longlist: prompts.candidateLonglist,
           primaryShortlist: [],
           primaryFinal: null,
           independentShortlist: [],
@@ -763,14 +783,24 @@ async function main() {
         resultRecord.primaryUsage = first.usage;
         resultRecord.primary = parseModelOutput(first.payload, CLOUDFLARE_MODELS.primary, "primary");
         if (selectedLane === "syllabus") {
+          // Question identity is operational metadata from the verified bundle,
+          // not a model judgement. Preserve any echoed values for audit, then
+          // bind the trusted identity before validation and independent review.
+          const identityBinding = bindPrimaryReviewIdentity(resultRecord.primary, question);
           const claims = resultRecord.primary?.current || {};
           resultRecord.primaryModelClaims = {
+            questionId_echo: identityBinding.modelEcho.questionId,
+            sourceFingerprint_echo: identityBinding.modelEcho.sourceFingerprint,
             endterm_code: claims.endterm_code ?? null,
             endterm_label: claims.endterm_label ?? null,
             concept_code: claims.concept_code ?? null,
             mastery_level: claims.mastery_level ?? null,
             mastery_verb: claims.mastery_verb ?? null
           };
+          if (!identityBinding.matched) {
+            resultRecord.warnings.push("primary_identity_fields_bound_from_verified_source");
+          }
+          resultRecord.primary = identityBinding.result;
           const binding = bindPrimarySyllabusSpecification(
             resultRecord.primary,
             prompts.primary.validSpecificationChoices
@@ -794,7 +824,7 @@ async function main() {
               specificationText: taxonomy.rubriceringGuidance2028.specificationTextByLevel[group.exam.level].content,
               level: group.exam.level,
               allowMissingUncertainties: true,
-              candidateLonglist: prompts.primary.candidateLonglist,
+              candidateLonglist: prompts.candidateLonglist,
               requireSelectionTrace: true
             })
           : validateBinasResult(resultRecord.primary, { question, binasIndex });

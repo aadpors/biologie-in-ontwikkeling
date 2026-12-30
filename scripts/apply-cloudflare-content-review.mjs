@@ -82,13 +82,14 @@ function choosePreparedHints(binasRecord, existingOverride, proposedHints) {
   };
 }
 
-export function isPriorReviewTerminal(prior) {
+export function isPriorReviewTerminal(prior, lane = prior?.lane || "syllabus") {
   if (!prior || typeof prior !== "object") return false;
   if (["machine_verified", "machine_verified_no_binas_needed", "candidate_requires_private_binas_page"].includes(prior.status)) {
     return true;
   }
   if (prior.status === "control_required") {
-    if (isRetryableLegacySyllabusPromptMismatch(prior.errors, prior.reviewPromptVersion)) return false;
+    if (lane === "syllabus" &&
+        isRetryableLegacySyllabusPromptMismatch(prior.errors, prior.reviewPromptVersion)) return false;
     return !isRetryableModelOutputFailure(prior.errors);
   }
   return false;
@@ -239,7 +240,7 @@ function main() {
 
     const prior = ledger.questions?.[questionId]?.[review.lane];
     if (prior?.sourceFingerprint === item.sourceFingerprint &&
-        isPriorReviewTerminal(prior) &&
+        isPriorReviewTerminal(prior, review.lane) &&
         !(
           review.lane === "syllabus" &&
           isRetryableLegacySyllabusPromptMismatch(prior.errors, prior.reviewPromptVersion)
