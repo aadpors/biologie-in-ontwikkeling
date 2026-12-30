@@ -396,10 +396,11 @@ export function validateCloudflareModelSchema(modelName, schema) {
 export const CLOUDFLARE_QUOTA_RETRY_DELAY_MS = 90 * 60 * 1000;
 
 export const REVIEW_LIMITS = Object.freeze({
-  // Stop BioScope at 8,000 estimated Neurons, preserving a 20% margin below
+  // Stop BioScope at 9,500 estimated Neurons, preserving a 5% margin below
   // Cloudflare's documented 10,000-Neuron Workers AI Free daily allocation.
+  // Reservations are conservative; the measured-usage guard remains active as well.
   // This is a hard local gate; never rely on provider-side rejection to avoid cost.
-  dailyEstimatedNeurons: 8000,
+  dailyEstimatedNeurons: 9500,
   providerDailyFreeAllocationNeurons: 10000,
   maxQuestionsPerRun: 16,
   maxImagesPerQuestion: 8,
