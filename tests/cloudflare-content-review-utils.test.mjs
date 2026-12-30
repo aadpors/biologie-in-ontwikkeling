@@ -2502,7 +2502,8 @@ test("strict CE-2028 response schema requires additional_matches and nested evid
   assert.equal(CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA.additionalProperties, false);
   assert.ok(current.required.includes("additional_matches"));
   assert.equal(additional.type, "array");
-  assert.equal(additional.maxItems, 4);
+  assert.equal(Object.hasOwn(additional, "maxItems"), false,
+    "The tool schema avoids array-length constraints; deterministic validators enforce the four-match limit.");
   assert.ok(additional.items.required.includes("specification_ref"));
   assert.ok(additional.items.required.includes("evidence"));
   assert.ok(CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA.required.includes("uncertainties"));
@@ -2518,6 +2519,10 @@ test("strict Gemma tool parameters use only closed objects with every field requ
       const propertyNames = Object.keys(node.properties || {}).sort();
       assert.deepEqual([...(node.required || [])].sort(), propertyNames,
         location + " must require every declared field for strict tool calling.");
+      for (const unsupported of ["minLength", "maxLength", "minItems", "maxItems"]) {
+        assert.equal(Object.hasOwn(node, unsupported), false,
+          location + " keeps " + unsupported + " in deterministic validation rather than the tool schema.");
+      }
       for (const [name, property] of Object.entries(node.properties || {})) {
         visit(property, location + "." + name);
       }
