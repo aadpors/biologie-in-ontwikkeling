@@ -2334,7 +2334,7 @@ test("prompt v13 expands retrieval without reopening unresolved v12 reviews", ()
     "primary_invalid_skill_specification_ref",
     "primary_invalid_skill_mastery_fields"
   ];
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 12);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 13);
   for (let version = 1; version <= 10; version += 1) {
     assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, version), true);
     assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], version), true);
