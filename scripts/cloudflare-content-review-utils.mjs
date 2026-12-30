@@ -4,7 +4,7 @@ export const CLOUDFLARE_MODELS = Object.freeze({
   binasVerifier: "@cf/qwen/qwen3.8-27b"
 });
 
-export const CLOUDFLARE_REVIEW_PROMPT_VERSION = 12;
+export const CLOUDFLARE_REVIEW_PROMPT_VERSION = 13;
 
 export function isDailyFreeNeuronAllocationExhausted(message) {
   return /used up your daily free allocation of [\d,]+ neurons|daily free allocation (?:of [\d,]+ neurons )?exhausted/i
@@ -44,10 +44,11 @@ export function isRetryableLegacySyllabusPromptMismatch(issues, reviewPromptVers
       !Array.isArray(issues) || issues.length === 0 ||
       !issues.every(issue => typeof issue === "string")) return false;
 
-  // Prompt v12 fixes exactly three v11 contract failures: primary choices
-  // outside the retrieved list and mastery fields that must be code-bound.
-  // Do not reopen v11 Clef disagreements, malformed additional matches,
-  // missing uncertainties, low confidence or other substantive findings.
+  // Prompt v12 fixed three v11 contract failures. Prompt v13 changes only
+  // candidate retrieval coverage; it does not repair substantive v12 Clef
+  // uncertainty, model disagreement or malformed primary output. Keep every
+  // unresolved v12 review terminal instead of spending quota on a blind retry.
+  if (version === 12) return false;
   if (version === 11) {
     return issues.every(issue => RETRYABLE_V11_TO_V12_SYLLABUS_ISSUES.has(issue));
   }
@@ -1342,9 +1343,50 @@ export function buildSyllabusCandidateLonglist(level, taxonomy, evidenceText, li
     return { index, score, matchedTerms, choice };
   });
   const safeLimit = Math.max(5, Math.min(30, Number.isInteger(limit) ? limit : 30));
-  return ranked
+  const rankedByScore = ranked.sort((a, b) => b.score - a.score || a.index - b.index);
+
+  // Protect the strongest global matches, but reserve a small part of the
+  // shortlist for the next-best official specification within a strongly
+  // matching endterm/concept. This prevents one high-scoring sibling row from
+  // crowding out every alternative from that same concept. Raw IDF scores are
+  // retained unchanged; only candidate coverage and ordering are affected.
+  const siblingSlots = Math.min(10, Math.max(0, Math.floor((safeLimit - 10) / 2)));
+  const baseCount = safeLimit - siblingSlots;
+  const selected = new Map(
+    rankedByScore.slice(0, baseCount).map(item => [item.choice.specification_ref, item])
+  );
+
+  if (siblingSlots > 0) {
+    const conceptGroups = new Map();
+    for (const item of rankedByScore) {
+      const key = item.choice.endterm_code + "\\u0000" + item.choice.concept_code;
+      if (!conceptGroups.has(key)) conceptGroups.set(key, []);
+      conceptGroups.get(key).push(item);
+    }
+    const siblingCandidates = [...conceptGroups.values()]
+      .filter(group => group.length > 1)
+      .sort((a, b) => b[0].score - a[0].score || a[0].index - b[0].index);
+
+    let addedSiblings = 0;
+    for (const group of siblingCandidates) {
+      const sibling = group[1];
+      if (selected.has(sibling.choice.specification_ref)) continue;
+      selected.set(sibling.choice.specification_ref, sibling);
+      addedSiblings += 1;
+      if (addedSiblings >= siblingSlots) break;
+    }
+  }
+
+  // Fill any unused reserved positions with the next global candidates.
+  for (const item of rankedByScore) {
+    if (selected.size >= safeLimit) break;
+    if (!selected.has(item.choice.specification_ref)) {
+      selected.set(item.choice.specification_ref, item);
+    }
+  }
+
+  return [...selected.values()]
     .sort((a, b) => b.score - a.score || a.index - b.index)
-    .slice(0, safeLimit)
     .map((item, index) => ({
       rank: index + 1,
       specification_ref: item.choice.specification_ref,
