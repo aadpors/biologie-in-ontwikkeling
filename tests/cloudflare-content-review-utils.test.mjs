@@ -2359,6 +2359,9 @@ test("trusted source identity replaces model echoes without losing the audit val
     status: "ready"
   }, question);
   assert.equal(matching.matched, true);
+  const omitted = bindPrimaryReviewIdentity({ status: "ready" }, question);
+  assert.equal(omitted.matched, true,
+    "The strict response schema intentionally omits question identity; an absent echo is not a mismatch.");
   assert.throws(() => bindPrimaryReviewIdentity(modelOutput, {
     questionId: question.questionId,
     sourceFingerprint: "not-a-fingerprint"
