@@ -2536,6 +2536,25 @@ test("prior review terminality retries only repaired v11-v13 contracts", () => {
     errors: ["syllabus_uncertainties_missing", "official_answer_alignment_uncertain"]
   }), true);
 });
+test("prompt v14 syllabus contract retries do not reopen BiNaS control records", () => {
+  const priorBinas = {
+    lane: "binas",
+    status: "control_required",
+    reviewPromptVersion: 13,
+    errors: ["source_fingerprint_mismatch"]
+  };
+  assert.equal(isPriorReviewTerminal(priorBinas, "binas"), true);
+  assert.equal(isPriorReviewTerminal({
+    ...priorBinas,
+    errors: ["additional_matches_not_array"]
+  }, "binas"), true);
+  assert.equal(isPriorReviewTerminal({
+    ...priorBinas,
+    lane: "syllabus"
+  }, "syllabus"), false,
+  "The same fingerprint-only issue is retryable only in the repaired syllabus lane.");
+});
+
 test("historical output errors retry only when the current prompt fixes their contract", () => {
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
