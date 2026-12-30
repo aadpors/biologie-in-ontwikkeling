@@ -19,6 +19,8 @@ import {
   estimateNeuronReserve,
   canReserveDailyNeuronBudget,
   bindPrimarySyllabusSpecification,
+  bindPrimaryReviewIdentity,
+  CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA,
   settleNeuronReservation,
   parseJsonResponse,
   parseClefSyllabusDecision,
@@ -224,7 +226,18 @@ async function callModel(model, system, prompt, images, token, accountId) {
         : REVIEW_LIMITS.maxBinasVerifierOutputTokens,
       temperature: 0.1,
       ...cloudflareModelRequestOptions(model),
-      response_format: { type: "json_object" }
+      response_format: model === CLOUDFLARE_MODELS.primary &&
+          Array.isArray(prompt?.candidateLonglist) &&
+          Array.isArray(prompt?.validSpecificationChoices)
+        ? {
+            type: "json_schema",
+            json_schema: {
+              name: "bioscope_syllabus_review",
+              strict: true,
+              schema: CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA
+            }
+          }
+        : { type: "json_object" }
     };
   }
 
@@ -763,14 +776,24 @@ async function main() {
         resultRecord.primaryUsage = first.usage;
         resultRecord.primary = parseModelOutput(first.payload, CLOUDFLARE_MODELS.primary, "primary");
         if (selectedLane === "syllabus") {
+          // Question identity is operational metadata from the verified bundle,
+          // not a model judgement. Preserve any echoed values for audit, then
+          // bind the trusted identity before validation and independent review.
+          const identityBinding = bindPrimaryReviewIdentity(resultRecord.primary, question);
           const claims = resultRecord.primary?.current || {};
           resultRecord.primaryModelClaims = {
+            questionId_echo: identityBinding.modelEcho.questionId,
+            sourceFingerprint_echo: identityBinding.modelEcho.sourceFingerprint,
             endterm_code: claims.endterm_code ?? null,
             endterm_label: claims.endterm_label ?? null,
             concept_code: claims.concept_code ?? null,
             mastery_level: claims.mastery_level ?? null,
             mastery_verb: claims.mastery_verb ?? null
           };
+          if (!identityBinding.matched) {
+            resultRecord.warnings.push("primary_identity_fields_bound_from_verified_source");
+          }
+          resultRecord.primary = identityBinding.result;
           const binding = bindPrimarySyllabusSpecification(
             resultRecord.primary,
             prompts.primary.validSpecificationChoices
