@@ -229,19 +229,19 @@ test("daily Workers AI Free allocation exhaustion is detected as temporary quota
   assert.equal(isDailyFreeNeuronAllocationExhausted(""), false);
 });
 
-test("daily review budget stops at 80% of the Workers AI Free allocation", () => {
+test("daily review budget stops at 95% of the Workers AI Free allocation", () => {
   assert.equal(REVIEW_LIMITS.providerDailyFreeAllocationNeurons, 10000);
-  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 8000);
+  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 9500);
   assert.equal(REVIEW_LIMITS.maxQuestionsPerRun, 16);
-  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7500 }, 500), true);
-  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7501 }, 500), false);
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 9000 }, 500), true);
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 9001 }, 500), false);
   assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7000,
-    measuredUsage: { estimatedNeurons: 7600 } }, 400), true);
+    measuredUsage: { estimatedNeurons: 9100 } }, 400), true);
   assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7000,
-    measuredUsage: { estimatedNeurons: 7601 } }, 400), false,
+    measuredUsage: { estimatedNeurons: 9101 } }, 400), false,
     "The guard must use the higher of reserved and measured usage.");
-  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7900 }, 101), false);
-  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 0 }, 8001), false);
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 9400 }, 101), false);
+  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 0 }, 9501), false);
   assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: -1 }, 1), false);
 });
 
@@ -687,10 +687,10 @@ test("Gemma reasoning-token usage is reported separately from the JSON output bu
   assert.equal(diagnostics.likelyTruncated, true);
 });
 
-test("daily review budget preserves a margin below the Cloudflare Workers AI Free allowance", () => {
+test("daily review budget preserves a 5% margin below the Cloudflare Workers AI Free allowance", () => {
   assert.equal(REVIEW_LIMITS.maxOutputTokens, 8192);
   assert.equal(REVIEW_LIMITS.providerDailyFreeAllocationNeurons, 10000);
-  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 8000);
+  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 9500);
 });
 
 test("measured model usage releases the unused part of a conservative reservation", () => {
