@@ -5,6 +5,7 @@ export const CLOUDFLARE_MODELS = Object.freeze({
 });
 
 export const CLOUDFLARE_REVIEW_PROMPT_VERSION = 14;
+export const CLOUDFLARE_SYLLABUS_REVIEW_TOOL_NAME = "submit_syllabus_review";
 
 export const CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA = Object.freeze({
   type: "object",
@@ -193,6 +194,10 @@ export function validateCloudflareModelCatalog(models) {
     if (!isTrue(properties.get("vision"))) {
       throw new Error("Cloudflare Workers AI-model ondersteunt geen beeldinvoer: " + name);
     }
+    const functionCalling = isTrue(properties.get("function_calling"));
+    if (role === "primary" && !functionCalling) {
+      throw new Error("Gemma-primary ondersteunt volgens de actuele modelcatalogus geen function calling: " + name);
+    }
     if (model.task?.name !== "Text Generation") {
       throw new Error("Cloudflare Workers AI-model heeft geen taak Text Generation: " + name);
     }
@@ -223,7 +228,7 @@ export function validateCloudflareModelCatalog(models) {
     }
 
     return {
-      role, name, vision: true, workersPaidRequired: false,
+      role, name, vision: true, functionCalling, workersPaidRequired: false,
       neuronRates: { input: actualInputRate, output: actualOutputRate }
     };
   });
@@ -325,16 +330,35 @@ export function validateCloudflareModelSchema(modelName, schema) {
   if (!supportsJsonObject) {
     throw new Error("Cloudflare-primary ondersteunt niet aantoonbaar response_format=json_object.");
   }
-  const jsonSchemaVariant = responseFormat?.oneOf?.find(option =>
-    option.properties?.type?.enum?.includes("json_schema")
+  const toolsSchema = inputProperties.tools;
+  const functionToolVariant = toolsSchema?.items?.oneOf?.find(option =>
+    option.properties?.type?.enum?.includes("function")
   );
-  const jsonSchemaProperties = jsonSchemaVariant?.properties?.json_schema?.properties || {};
-  const supportsStrictJsonSchema =
-    jsonSchemaProperties.name?.type === "string" &&
-    jsonSchemaProperties.schema?.type === "object" &&
-    jsonSchemaProperties.strict?.anyOf?.some(option => option.type === "boolean");
-  if (!supportsStrictJsonSchema) {
-    throw new Error("Cloudflare-primary ondersteunt niet aantoonbaar strict response_format=json_schema.");
+  const functionProperties = functionToolVariant?.properties?.function?.properties || {};
+  const hasStrictFunctionSchema =
+    functionProperties.name?.type === "string" &&
+    functionProperties.parameters?.type === "object" &&
+    functionProperties.strict?.anyOf?.some(option => option.type === "boolean");
+  const toolChoiceVariants = (inputProperties.tool_choice?.anyOf || [])
+    .flatMap(option => option.oneOf || [option]);
+  const hasNamedFunctionToolChoice = toolChoiceVariants.some(option =>
+    option.properties?.type?.enum?.includes("function") &&
+    option.properties?.function?.properties?.name?.type === "string"
+  );
+  const outputChoiceItem = jsonOutput?.properties?.choices?.items;
+  const outputChoice = (outputChoiceItem?.anyOf || [outputChoiceItem])
+    .find(option => option?.type === "object") || {};
+  const outputMessage = (outputChoice.properties?.message?.anyOf || [])
+    .find(option => option?.properties?.tool_calls)?.properties || {};
+  const outputFunctionVariants = outputMessage.tool_calls?.items?.oneOf || [];
+  const hasFunctionToolOutput = outputFunctionVariants.some(option =>
+    option.properties?.type?.enum?.includes("function") &&
+    option.properties?.function?.properties?.name?.type === "string" &&
+    option.properties?.function?.properties?.arguments?.type === "string"
+  );
+  if (toolsSchema?.type !== "array" || !hasStrictFunctionSchema ||
+      !hasNamedFunctionToolChoice || !hasFunctionToolOutput) {
+    throw new Error("Cloudflare-Gemma ondersteunt niet aantoonbaar strict function calling met benoemde toolkeuze en tool-call-uitvoer.");
   }
 
   if (inputProperties.chat_template_kwargs?.type !== "object" ||
@@ -360,8 +384,8 @@ export function validateCloudflareModelSchema(modelName, schema) {
     name: modelName,
     messagesInput: true,
     imageUrlInput: true,
-    jsonResponseMode: true,
-    jsonSchemaResponseMode: true,
+    jsonResponseMode: Boolean(supportsJsonObject),
+    functionCallingToolMode: true,
     completionTokenLimit: true,
     usageMetadata: true,
     reasoningEnabled: true,
@@ -484,10 +508,20 @@ import { createHash } from "node:crypto";
 
 export function extractResponseText(payload) {
   const result = payload?.result;
+  const choice = result?.choices?.[0] || payload?.choices?.[0] || null;
+  const toolCalls = choice?.message?.tool_calls;
+  if (Array.isArray(toolCalls)) {
+    if (toolCalls.length !== 1 ||
+        toolCalls[0]?.type !== "function" ||
+        toolCalls[0]?.function?.name !== CLOUDFLARE_SYLLABUS_REVIEW_TOOL_NAME ||
+        typeof toolCalls[0]?.function?.arguments !== "string") {
+      throw new Error("Cloudflare Gemma gaf niet exact één geldige BioScope-syllabusfunctieaanroep terug.");
+    }
+    return toolCalls[0].function.arguments;
+  }
   if (typeof result?.response === "string") return result.response;
-  if (typeof result?.choices?.[0]?.message?.content === "string") return result.choices[0].message.content;
-  if (typeof payload?.choices?.[0]?.message?.content === "string") return payload.choices[0].message.content;
-  throw new Error("Cloudflare AI response bevat geen herkenbare tekstuitvoer.");
+  if (typeof choice?.message?.content === "string") return choice.message.content;
+  throw new Error("Cloudflare AI response bevat geen herkenbare tekst- of functie-uitvoer.");
 }
 
 export function modelOutputDiagnostics(payload) {
@@ -495,7 +529,13 @@ export function modelOutputDiagnostics(payload) {
   const choice = result?.choices?.[0] || payload?.choices?.[0] || null;
   let outputField = null;
   let raw = "";
-  if (typeof result?.response === "string") {
+  const choiceMessage = choice?.message || null;
+  const toolCalls = choiceMessage?.tool_calls;
+  if (Array.isArray(toolCalls) && toolCalls.length === 1 &&
+      typeof toolCalls[0]?.function?.arguments === "string") {
+    outputField = "choices[0].message.tool_calls[0].function.arguments";
+    raw = toolCalls[0].function.arguments;
+  } else if (typeof result?.response === "string") {
     outputField = "result.response";
     raw = result.response;
   } else if (typeof result?.choices?.[0]?.message?.content === "string") {
