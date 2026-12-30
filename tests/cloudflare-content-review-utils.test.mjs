@@ -20,7 +20,6 @@ import {
   selectQuestionContextFragments,
   scopeQuestionContext,
   estimateNeuronReserve,
-  canReserveDailyNeuronBudget,
   bindPrimarySyllabusSpecification,
   bindPrimaryReviewIdentity,
   settleNeuronReservation,
@@ -229,20 +228,14 @@ test("daily Workers AI Free allocation exhaustion is detected as temporary quota
   assert.equal(isDailyFreeNeuronAllocationExhausted(""), false);
 });
 
-test("daily review budget stops at 95% of the Workers AI Free allocation", () => {
-  assert.equal(REVIEW_LIMITS.providerDailyFreeAllocationNeurons, 10000);
-  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 9500);
+test("review batch size is independent of Cloudflare's provider-enforced Neuron quota", () => {
   assert.equal(REVIEW_LIMITS.maxQuestionsPerRun, 16);
-  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 9000 }, 500), true);
-  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 9001 }, 500), false);
-  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7000,
-    measuredUsage: { estimatedNeurons: 9100 } }, 400), true);
-  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 7000,
-    measuredUsage: { estimatedNeurons: 9101 } }, 400), false,
-    "The guard must use the higher of reserved and measured usage.");
-  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 9400 }, 101), false);
-  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: 0 }, 9501), false);
-  assert.equal(canReserveDailyNeuronBudget({ estimatedNeuronsReserved: -1 }, 1), false);
+  const estimate = estimateNeuronReserve({
+    text: "Lange auditprompt voor het schatten van verbruik.",
+    imageCount: 2
+  });
+  assert.ok(Number.isSafeInteger(estimate) && estimate > 0,
+    "Neuron estimates remain available for audit without setting a local stop threshold.");
 });
 
 test("model configuration separates the syllabus verifier from the private BiNaS verifier", () => {
@@ -687,10 +680,8 @@ test("Gemma reasoning-token usage is reported separately from the JSON output bu
   assert.equal(diagnostics.likelyTruncated, true);
 });
 
-test("daily review budget preserves a 5% margin below the Cloudflare Workers AI Free allowance", () => {
+test("model output length remains bounded independently of provider quota enforcement", () => {
   assert.equal(REVIEW_LIMITS.maxOutputTokens, 8192);
-  assert.equal(REVIEW_LIMITS.providerDailyFreeAllocationNeurons, 10000);
-  assert.equal(REVIEW_LIMITS.dailyEstimatedNeurons, 9500);
 });
 
 test("measured model usage releases the unused part of a conservative reservation", () => {

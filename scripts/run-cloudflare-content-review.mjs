@@ -17,7 +17,6 @@ import {
   collectQuestionImages,
   scopeQuestionContext,
   estimateNeuronReserve,
-  canReserveDailyNeuronBudget,
   bindPrimarySyllabusSpecification,
   bindPrimaryReviewIdentity,
   CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA,
@@ -706,15 +705,9 @@ async function main() {
         examPdfPages, images: images.images
       });
       const promptText = JSON.stringify(prompts.primary) + JSON.stringify(prompts.system);
+      // Local Neuron estimates are audit metadata only. Cloudflare enforces
+      // the actual Workers AI Free allocation and is the only quota authority.
       const reserve = estimateNeuronReserve({ text: promptText, imageCount: images.images.length });
-      if (!canReserveDailyNeuronBudget(usage, reserve)) {
-        output.stoppedReason = "internal_daily_neuron_budget_reached";
-        console.log("Interne dagelijkse Neuron-stopgrens bereikt; geen nieuwe modelaanroep voor " +
-          question.questionId + ". Gereserveerd=" + usage.estimatedNeuronsReserved +
-          ", volgende reservering=" + reserve +
-          ", interne grens=" + REVIEW_LIMITS.dailyEstimatedNeurons + ".");
-        break;
-      }
       usage.estimatedNeuronsReserved += reserve;
       usage.lastUpdatedAt = new Date().toISOString();
       persistUsage(usagePath, usage);
@@ -770,14 +763,10 @@ async function main() {
         primaryMeasuredUsage = first.usage;
         usage.lastUpdatedAt = new Date().toISOString();
         if (first.usage.estimatedNeurons > reserve) {
-          usage.estimatedNeuronsReserved += first.usage.estimatedNeurons - reserve;
-          resultRecord.reservedNeurons = first.usage.estimatedNeurons;
-          resultRecord.status = "deferred";
-          resultRecord.errors.push("measured_primary_usage_exceeded_full_pair_reserve");
-          output.stoppedReason = "internal_neuron_estimate_exceeded";
-          persistUsage(usagePath, usage);
-          output.results.push(resultRecord);
-          break;
+          // A conservative estimate is not a provider quota. Record the variance
+          // and continue to independent verification; Cloudflare rejects requests
+          // itself when the account allocation or model capacity is exhausted.
+          resultRecord.warnings.push("primary_usage_exceeded_estimated_reservation");
         }
         persistUsage(usagePath, usage);
         resultRecord.primaryUsage = first.usage;
