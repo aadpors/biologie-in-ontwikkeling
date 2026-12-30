@@ -321,6 +321,12 @@ export function validateCloudflareModelSchema(modelName, schema) {
     throw new Error("Cloudflare-primary ondersteunt niet aantoonbaar de gebruikte image_url- en tekstonderdelen.");
   }
 
+  const jsonOutput = (modelSchema?.output?.oneOf || []).find(option =>
+    option?.type === "object" &&
+    option?.contentType === "application/json" &&
+    option.properties &&
+    Object.hasOwn(option.properties, "choices")
+  );
   const responseFormat = inputProperties.response_format?.anyOf?.find(option =>
     Array.isArray(option?.oneOf)
   );
@@ -367,12 +373,7 @@ export function validateCloudflareModelSchema(modelName, schema) {
     throw new Error("Cloudflare-primary ondersteunt enable_thinking en clear_thinking niet aantoonbaar.");
   }
 
-  const jsonOutput = (modelSchema?.output?.oneOf || []).find(option =>
-    option?.type === "object" &&
-    option?.contentType === "application/json" &&
-    option.properties &&
-    Object.hasOwn(option.properties, "choices")
-  );
+
   const usageSchema = jsonOutput?.properties?.usage?.anyOf?.find(option => option.type === "object");
   if (!usageSchema ||
       !Object.hasOwn(usageSchema.properties || {}, "prompt_tokens") ||
