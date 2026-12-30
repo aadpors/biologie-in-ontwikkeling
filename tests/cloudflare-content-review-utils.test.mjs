@@ -606,7 +606,7 @@ test("Workers AI catalogue preflight rejects missing or duplicate model entries"
 
 test("model response parser accepts raw, fenced JSON and the exact Gemma syllabus tool call", () => {
   assert.deepEqual(parseJsonResponse({ result: { response: '{"ok":true}' } }), { ok: true });
-  assert.deepEqual(parseJsonResponse({ result: { response: "```json\\n{\"ok\":true}\\n```" } }), { ok: true });
+  assert.deepEqual(parseJsonResponse({ result: { response: "```json\n{\"ok\":true}\n```" } }), { ok: true });
   const result = { status: "ready", current: { additional_matches: [] } };
   const payload = {
     result: {
