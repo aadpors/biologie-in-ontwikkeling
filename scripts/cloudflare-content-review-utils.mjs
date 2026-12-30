@@ -18,14 +18,12 @@ export const CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA = Object.freeze({
       properties: {
         shortlist: {
           type: "array",
-          minItems: 2,
-          maxItems: 5,
           items: {
             type: "object",
             additionalProperties: false,
             properties: {
               specification_ref: { type: "string" },
-              rationale: { type: "string", minLength: 20 }
+              rationale: { type: "string" }
             },
             required: ["specification_ref", "rationale"]
           }
@@ -40,14 +38,13 @@ export const CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA = Object.freeze({
         endterm_code: { anyOf: [{ type: "string" }, { type: "null" }] },
         endterm_label: { anyOf: [{ type: "string" }, { type: "null" }] },
         concept_code: { anyOf: [{ type: "string" }, { type: "null" }] },
-        rationale: { type: "string", minLength: 20 },
+        rationale: { type: "string" },
         specification_ref: { type: "string" },
         mastery_level: { anyOf: [{ type: "string" }, { type: "null" }] },
         mastery_verb: { anyOf: [{ type: "string" }, { type: "null" }] },
-        evidence: { type: "string", minLength: 20 },
+        evidence: { type: "string" },
         additional_matches: {
           type: "array",
-          maxItems: 4,
           items: {
             type: "object",
             additionalProperties: false,
@@ -55,12 +52,12 @@ export const CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA = Object.freeze({
               endterm_code: { type: "string" },
               endterm_label: { type: "string" },
               concept_code: { type: "string" },
-              rationale: { type: "string", minLength: 20 },
+              rationale: { type: "string" },
               specification_ref: { type: "string" },
               mastery_level: { type: "string" },
               mastery_verb: { type: "string" },
-              evidence: { type: "string", minLength: 20 },
-              role: { type: "string", minLength: 10 }
+              evidence: { type: "string" },
+              role: { type: "string" }
             },
             required: [
               "endterm_code", "endterm_label", "concept_code", "rationale",
@@ -76,7 +73,6 @@ export const CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA = Object.freeze({
     },
     uncertainties: {
       type: "array",
-      maxItems: 10,
       items: { type: "string" }
     }
   },
@@ -1135,6 +1131,9 @@ export function validateSyllabusResult(result, {
         seen.add(extra.code);
         if (extra.label !== match.endterm_label) errors.push("additional_endterm_label_mismatch");
         if (level === "vwo" && ["A15", "A16"].includes(extra.code)) errors.push("vwo_a15_a16_source_inconsistency");
+        if (String(match.role || "").trim().length < 10) {
+          errors.push("additional_" + (index + 1) + "_role_too_short");
+        }
         validateSpecificationAndMastery(match, extra, "additional_" + (index + 1));
       }
     }
