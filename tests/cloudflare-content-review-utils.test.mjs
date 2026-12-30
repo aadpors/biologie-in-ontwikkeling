@@ -1747,6 +1747,16 @@ test("Clef specification choice lists are built separately from the official hav
     Number.isFinite(choice.retrieval?.score) &&
     Array.isArray(choice.retrieval?.matched_terms)
   ), "Elke officiële keuze behoudt de oorspronkelijke retrieval-metadata.");
+  const choiceOnly = prompts.primary.validSpecificationChoices.map(({ retrieval, ...choice }) => choice);
+  const formerTwoListPayload = JSON.stringify({
+    validSpecificationChoices: choiceOnly,
+    candidateLonglist: prompts.candidateLonglist
+  });
+  const combinedPayload = JSON.stringify({
+    validSpecificationChoices: prompts.primary.validSpecificationChoices
+  });
+  assert.ok(Buffer.byteLength(combinedPayload) < Buffer.byteLength(formerTwoListPayload),
+    "De samengestelde lijst moet aantoonbaar minder requestbytes gebruiken dan de twee losse lijsten.");
   assert.equal(prompts.reviewer.specificationChoices.length, havo.length,
     "Clef moet de volledige officiële opties behouden om retrieval-missers onafhankelijk te signaleren.");
   assert.ok(prompts.primary.validMasteryPairs.some(pair =>
