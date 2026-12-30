@@ -228,7 +228,6 @@ async function callModel(model, system, prompt, images, token, accountId) {
       temperature: 0.1,
       ...cloudflareModelRequestOptions(model),
       ...(model === CLOUDFLARE_MODELS.primary &&
-          Array.isArray(prompt?.candidateLonglist) &&
           Array.isArray(prompt?.validSpecificationChoices)
         ? {
             tools: [{
@@ -731,7 +730,7 @@ async function main() {
         primary: null,
         reviewer: null,
         selectionTrace: selectedLane === "syllabus" ? {
-          longlist: prompts.primary.candidateLonglist,
+          longlist: prompts.candidateLonglist,
           primaryShortlist: [],
           primaryFinal: null,
           independentShortlist: [],
@@ -825,7 +824,7 @@ async function main() {
               specificationText: taxonomy.rubriceringGuidance2028.specificationTextByLevel[group.exam.level].content,
               level: group.exam.level,
               allowMissingUncertainties: true,
-              candidateLonglist: prompts.primary.candidateLonglist,
+              candidateLonglist: prompts.candidateLonglist,
               requireSelectionTrace: true
             })
           : validateBinasResult(resultRecord.primary, { question, binasIndex });
