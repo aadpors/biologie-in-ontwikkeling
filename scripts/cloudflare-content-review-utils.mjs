@@ -118,7 +118,7 @@ export function isRetryableLegacySyllabusPromptMismatch(issues, reviewPromptVers
       !Array.isArray(issues) || issues.length === 0 ||
       !issues.every(issue => typeof issue === "string")) return false;
 
-  // Prompt v14 adds strict JSON Schema output and binds operational identity
+  // Prompt v14 adds strict Gemma function-call output and binds operational identity
   // from the fingerprint-verified source object. Reopen only the three v12/v13
   // contract-only failures these changes directly fix; all content disagreements
   // and low-confidence Clef findings remain terminal.
