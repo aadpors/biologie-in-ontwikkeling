@@ -2362,7 +2362,7 @@ test("trusted source identity replaces model echoes without losing the audit val
   assert.throws(() => bindPrimaryReviewIdentity(modelOutput, {
     questionId: question.questionId,
     sourceFingerprint: "not-a-fingerprint"
-  }), /identiteit ontbreekt of ongeldig/);
+  }), /vraagidentiteit ontbreekt of is ongeldig/);
 });
 
 test("Clef keeps the complete official choice set without receiving the redundant primary longlist", () => {
