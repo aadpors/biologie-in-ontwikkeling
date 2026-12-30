@@ -12,6 +12,7 @@ import {
   CLOUDFLARE_MODELS,
   CLOUDFLARE_REVIEW_PROMPT_VERSION,
   CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA,
+  CLOUDFLARE_SYLLABUS_REVIEW_TOOL_NAME,
   isRetryableLegacySyllabusPromptMismatch,
   cloudflareModelRequestOptions,
   CLOUDFLARE_NEURON_RATES,
@@ -296,21 +297,41 @@ function makeCloudflareChatSchema(modelName) {
                   oneOf: [{
                     properties: { type: { type: "string", enum: ["json_object"] } },
                     required: ["type"]
-                  }, {
+                  }]
+                }]
+              },
+              tools: {
+                type: "array",
+                items: {
+                  oneOf: [{
                     properties: {
-                      type: { type: "string", enum: ["json_schema"] },
-                      json_schema: {
+                      type: { type: "string", enum: ["function"] },
+                      function: {
                         type: "object",
                         properties: {
                           name: { type: "string" },
                           description: { type: "string" },
-                          schema: { type: "object" },
+                          parameters: { type: "object" },
                           strict: { anyOf: [{ type: "boolean" }, { type: "null" }] }
                         },
                         required: ["name"]
                       }
                     },
-                    required: ["type", "json_schema"]
+                    required: ["type", "function"]
+                  }]
+                }
+              },
+              tool_choice: {
+                anyOf: [{
+                  oneOf: [{
+                    properties: {
+                      type: { type: "string", enum: ["function"] },
+                      function: { type: "object", properties: { name: { type: "string" } } }
+                    },
+                    required: ["type", "function"]
+                  }, {
+                    type: "string",
+                    enum: ["none", "auto", "required"]
                   }]
                 }]
               },
@@ -335,7 +356,40 @@ function makeCloudflareChatSchema(modelName) {
           type: "object",
           contentType: "application/json",
           properties: {
-            choices: { type: "array" },
+            choices: {
+              type: "array",
+              items: {
+                anyOf: [{
+                  type: "object",
+                  properties: {
+                    message: {
+                      anyOf: [{
+                        type: "object",
+                        properties: {
+                          tool_calls: {
+                            type: "array",
+                            items: {
+                              oneOf: [{
+                                properties: {
+                                  type: { type: "string", enum: ["function"] },
+                                  function: {
+                                    type: "object",
+                                    properties: {
+                                      name: { type: "string" },
+                                      arguments: { type: "string" }
+                                    }
+                                  }
+                                }
+                              }]
+                            }
+                          }
+                        }
+                      }]
+                    }
+                  }
+                }]
+              }
+            },
             usage: {
               anyOf: [{
                 type: "object",
@@ -409,7 +463,7 @@ test("Gemma returns bounded JSON for independent Clef verification; Qwen remains
 test("Workers AI schema preflight accepts Gemma chat reasoning, Qwen chat and Clef choice/noul decisions", () => {
   const primary = validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, makeCloudflareChatSchema(CLOUDFLARE_MODELS.primary));
   assert.equal(primary.messagesInput, true);
-  assert.equal(primary.jsonSchemaResponseMode, true);
+  assert.equal(primary.functionCallingToolMode, true);
   assert.equal(primary.reasoningEnabled, true,
     "The model schema must continue to expose the control so the runner can explicitly disable hidden reasoning.");
   const binas = validateCloudflareModelSchema(CLOUDFLARE_MODELS.binasVerifier, makeCloudflareChatSchema(CLOUDFLARE_MODELS.binasVerifier));
@@ -424,12 +478,23 @@ test("Workers AI schema preflight accepts Gemma chat reasoning, Qwen chat and Cl
 
 test("Workers AI schema preflight blocks incomplete Gemma chat or Clef decision contracts", () => {
   const valid = makeCloudflareChatSchema(CLOUDFLARE_MODELS.primary);
-  const missingJsonSchema = structuredClone(valid);
-  missingJsonSchema.result.input.anyOf[0].oneOf[1].properties.response_format.anyOf[0].oneOf =
-    missingJsonSchema.result.input.anyOf[0].oneOf[1].properties.response_format.anyOf[0].oneOf
-      .filter(option => !option.properties?.type?.enum?.includes("json_schema"));
-  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingJsonSchema),
-    /strict response_format=json_schema/);
+  const missingFunctionTool = structuredClone(valid);
+  delete missingFunctionTool.result.input.anyOf[0].oneOf[1].properties.tools;
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingFunctionTool),
+    /strict function calling/);
+
+  const missingStrictFunctionSchema = structuredClone(valid);
+  delete missingStrictFunctionSchema.result.input.anyOf[0].oneOf[1].properties.tools.items.oneOf[0]
+    .properties.function.properties.strict;
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingStrictFunctionSchema),
+    /strict function calling/);
+
+  const missingNamedToolChoice = structuredClone(valid);
+  missingNamedToolChoice.result.input.anyOf[0].oneOf[1].properties.tool_choice.anyOf[0].oneOf =
+    missingNamedToolChoice.result.input.anyOf[0].oneOf[1].properties.tool_choice.anyOf[0].oneOf
+      .filter(option => !option.properties?.type?.enum?.includes("function"));
+  assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingNamedToolChoice),
+    /strict function calling/);
   const missingMessages = structuredClone(valid);
   missingMessages.result.input.anyOf[0].oneOf[1].required = ["prompt"];
   assert.throws(() => validateCloudflareModelSchema(CLOUDFLARE_MODELS.primary, missingMessages), /messages-invoer/);
@@ -477,6 +542,9 @@ function catalogueEntry(name) {
     task: { name: "Text Generation" },
     properties: [
       { property_id: "vision", value: "true" },
+      ...(name === CLOUDFLARE_MODELS.primary
+        ? [{ property_id: "function_calling", value: "true" }]
+        : []),
       { property_id: "context_window", value: "256000" },
       { property_id: "price", value: prices }
     ]
@@ -510,6 +578,14 @@ test("Workers AI catalogue preflight blocks Paid-only, non-vision and repriced m
   assert.throws(() => validateCloudflareModelCatalog([
     repriced, catalogueEntry(CLOUDFLARE_MODELS.verifier), catalogueEntry(CLOUDFLARE_MODELS.binasVerifier)
   ]), /tokenprijs gewijzigd/);
+
+  const noFunctionCalling = catalogueEntry(CLOUDFLARE_MODELS.primary);
+  noFunctionCalling.properties = noFunctionCalling.properties.filter(property =>
+    property.property_id !== "function_calling"
+  );
+  assert.throws(() => validateCloudflareModelCatalog([
+    noFunctionCalling, catalogueEntry(CLOUDFLARE_MODELS.verifier), catalogueEntry(CLOUDFLARE_MODELS.binasVerifier)
+  ]), /geen function calling/);
 
   const missingPrice = catalogueEntry(CLOUDFLARE_MODELS.verifier);
   missingPrice.properties = missingPrice.properties.filter(property => property.property_id !== "price");
