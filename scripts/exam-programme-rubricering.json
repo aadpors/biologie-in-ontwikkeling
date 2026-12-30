@@ -20394,7 +20394,7 @@
       "detailed_2028_review": {
         "status": "control_required",
         "method": "gemma_clef_independent_review",
-        "reviewPromptVersion": 12,
+        "reviewPromptVersion": 14,
         "sourceFingerprint": "2f33cbfd21c748b9188b68e2a2a837c29f26b477883dcd2d9fd63d542ed26c10",
         "bundleSha256": "d8f9beae5141103b1e103b632b85b0f43c331c160fccfaff024c1b6eae7c0121",
         "models": {
@@ -20402,7 +20402,7 @@
           "verifier": "@cf/cloudflare/clef-2",
           "binasVerifier": "@cf/qwen/qwen3.8-27b"
         },
-        "reviewedAt": "2026-12-30T08:44:54.045Z",
+        "reviewedAt": "2026-12-30T22:32:03.505Z",
         "verifierVerdict": null,
         "reviewerModel": "@cf/cloudflare/clef-2",
         "reviewerRationale": "",
@@ -20641,94 +20641,6 @@
             },
             {
               "rank": 21,
-              "specification_ref": "M2.3, specificatie 5",
-              "endterm_code": "M2",
-              "endterm_label": "M2 · Stofwisseling van de cel",
-              "concept_code": "M2.3 Assimilatie en dissimilatie",
-              "retrieval_score": 4.382,
-              "matched_terms": [
-                "planten"
-              ]
-            },
-            {
-              "rank": 22,
-              "specification_ref": "M3.1, specificatie 2",
-              "endterm_code": "M3",
-              "endterm_label": "M3 · Zelforganisatie van cellen",
-              "concept_code": "M3.1 Genexpressie",
-              "retrieval_score": 4.382,
-              "matched_terms": [
-                "gemaakt"
-              ]
-            },
-            {
-              "rank": 23,
-              "specification_ref": "A4",
-              "endterm_code": "A4",
-              "endterm_label": "A4 · Studie en beroep",
-              "concept_code": "Studie en beroep",
-              "retrieval_score": 3.8795,
-              "matched_terms": [
-                "gebruikt"
-              ]
-            },
-            {
-              "rank": 24,
-              "specification_ref": "A6",
-              "endterm_code": "A6",
-              "endterm_label": "A6 · Ontwerpen",
-              "concept_code": "Ontwerpen",
-              "retrieval_score": 3.8795,
-              "matched_terms": [
-                "per"
-              ]
-            },
-            {
-              "rank": 25,
-              "specification_ref": "A11",
-              "endterm_code": "A11",
-              "endterm_label": "A11 · Vorm-functie denken",
-              "concept_code": "Vorm-functie denken",
-              "retrieval_score": 3.8795,
-              "matched_terms": [
-                "nodig"
-              ]
-            },
-            {
-              "rank": 26,
-              "specification_ref": "A13",
-              "endterm_code": "A13",
-              "endterm_label": "A13 · Evolutionair denken",
-              "concept_code": "Evolutionair denken",
-              "retrieval_score": 3.8795,
-              "matched_terms": [
-                "bepaalde"
-              ]
-            },
-            {
-              "rank": 27,
-              "specification_ref": "M3.2, specificatie 5",
-              "endterm_code": "M3",
-              "endterm_label": "M3 · Zelforganisatie van cellen",
-              "concept_code": "M3.2 Celdifferentiatie",
-              "retrieval_score": 3.8795,
-              "matched_terms": [
-                "gebruikt"
-              ]
-            },
-            {
-              "rank": 28,
-              "specification_ref": "M8.1, specificatie 2",
-              "endterm_code": "M8",
-              "endterm_label": "M8 · Selectie",
-              "concept_code": "M8.1 DNA",
-              "retrieval_score": 3.8795,
-              "matched_terms": [
-                "komen"
-              ]
-            },
-            {
-              "rank": 29,
               "specification_ref": "O1.3, specificatie 3",
               "endterm_code": "O1",
               "endterm_label": "O1 · Stofwisseling van het organisme",
@@ -20739,29 +20651,101 @@
               ]
             },
             {
-              "rank": 30,
-              "specification_ref": "O2.3, specificatie 2",
+              "rank": 22,
+              "specification_ref": "M8.2, specificatie 2",
+              "endterm_code": "M8",
+              "endterm_label": "M8 · Selectie",
+              "concept_code": "M8.2 Mutatie",
+              "retrieval_score": 3.3081,
+              "matched_terms": [
+                "factor"
+              ]
+            },
+            {
+              "rank": 23,
+              "specification_ref": "M3.2, specificatie 3",
+              "endterm_code": "M3",
+              "endterm_label": "M3 · Zelforganisatie van cellen",
+              "concept_code": "M3.2 Celdifferentiatie",
+              "retrieval_score": 3.1155,
+              "matched_terms": [
+                "specifieke"
+              ]
+            },
+            {
+              "rank": 24,
+              "specification_ref": "O3.1, specificatie 2",
+              "endterm_code": "O3",
+              "endterm_label": "O3 · Afweer van het organisme",
+              "concept_code": "O3.1 Afweer",
+              "retrieval_score": 3.1155,
+              "matched_terms": [
+                "specifieke"
+              ]
+            },
+            {
+              "rank": 25,
+              "specification_ref": "M3.1, specificatie 1",
+              "endterm_code": "M3",
+              "endterm_label": "M3 · Zelforganisatie van cellen",
+              "concept_code": "M3.1 Genexpressie",
+              "retrieval_score": 0,
+              "matched_terms": []
+            },
+            {
+              "rank": 26,
+              "specification_ref": "M8.1, specificatie 1",
+              "endterm_code": "M8",
+              "endterm_label": "M8 · Selectie",
+              "concept_code": "M8.1 DNA",
+              "retrieval_score": 0,
+              "matched_terms": []
+            },
+            {
+              "rank": 27,
+              "specification_ref": "O2.3, specificatie 1",
               "endterm_code": "O2",
               "endterm_label": "O2 · Zelfregulatie van het organisme",
               "concept_code": "O2.3 Neurale regulatie",
-              "retrieval_score": 3.8795,
-              "matched_terms": [
-                "komt"
-              ]
+              "retrieval_score": 0,
+              "matched_terms": []
+            },
+            {
+              "rank": 28,
+              "specification_ref": "P1.3, specificatie 1",
+              "endterm_code": "P1",
+              "endterm_label": "P1 · Regulatie van ecosystemen",
+              "concept_code": "P1.3 Dynamiek en evenwicht",
+              "retrieval_score": 0,
+              "matched_terms": []
+            },
+            {
+              "rank": 29,
+              "specification_ref": "P3.2, specificatie 1",
+              "endterm_code": "P3",
+              "endterm_label": "P3 · Interactie in ecosystemen",
+              "concept_code": "P3.2 Duurzame ontwikkeling",
+              "retrieval_score": 0,
+              "matched_terms": []
+            },
+            {
+              "rank": 30,
+              "specification_ref": "P4.4, specificatie 1",
+              "endterm_code": "P4",
+              "endterm_label": "P4 · Soortvorming",
+              "concept_code": "P4.4 Soortvorming",
+              "retrieval_score": 0,
+              "matched_terms": []
             }
           ],
           "primaryShortlist": [
             {
               "specification_ref": "P1.3, specificatie 2",
-              "rationale": "De vraag gaat over de dynamiek (algenbloei) door abiotische factoren (nitraat/fosfaat) in een ecosysteem."
+              "rationale": "De vraag gaat over de invloed van abiotische factoren (nitraat/fosfaat) op de dynamiek (algenbloei) in een ecosysteem."
             },
             {
               "specification_ref": "A8",
-              "rationale": "De context bevat grafieken en meetgegevens die geanalyseerd moeten worden om de term te vinden."
-            },
-            {
-              "specification_ref": "P3.2, specificatie 4",
-              "rationale": "De vraag raakt aan de impact van stoffen op de omgeving, wat gerelateerd is aan duurzame ontwikkeling."
+              "rationale": "De vraag vereist het interpreteren van meetgegevens uit een grafiek om een biologisch proces te koppelen."
             }
           ],
           "primaryFinal": {
@@ -20777,7 +20761,8 @@
           "comparison": null
         },
         "issues": [
-          "source_fingerprint_mismatch"
+          "additional_1_invalid_skill_mastery_fields",
+          "additional_1_mastery_pair_not_bound_to_specification"
         ]
       }
     },
@@ -27280,21 +27265,261 @@
       "detailed_2028_review": {
         "status": "control_required",
         "method": "gemma_clef_independent_review",
-        "reviewPromptVersion": 12,
+        "reviewPromptVersion": 14,
         "sourceFingerprint": "d4aaf17b19e2b4aaf67c01b455649ee0a632cdba736c80a1a15431b32a6b7a2f",
-        "bundleSha256": "cc25d7ec4fc2f058d47858aced602d01624f5e06677529cbc10cab08785317ed",
+        "bundleSha256": "62706d5bc82ae8c1a130a3e4057e32bd61e81b1c39ef1992b5808e617b0f22d7",
         "models": {
           "primary": "@cf/google/gemma-4-26b-a4b-it",
           "verifier": "@cf/cloudflare/clef-2",
           "binasVerifier": "@cf/qwen/qwen3.8-27b"
         },
-        "reviewedAt": "2026-12-30T08:44:54.045Z",
-        "verifierVerdict": null,
+        "reviewedAt": "2026-12-30T22:32:03.505Z",
+        "verifierVerdict": "reject",
         "reviewerModel": "@cf/cloudflare/clef-2",
-        "reviewerRationale": "",
-        "reviewerConfidence": null,
-        "reviewerChecks": null,
-        "reviewerDiagnostics": null,
+        "reviewerRationale": "Onafhankelijke Clef-beoordeling; veldvergelijking en betrouwbaarheidswaarden zijn vastgelegd.",
+        "reviewerConfidence": {
+          "primary_specification": 0.2109,
+          "mastery_pair": 0.2109,
+          "source_sufficient": 0.7233,
+          "answer_alignment": 0.6402,
+          "additional_match": 0.3048
+        },
+        "reviewerChecks": {
+          "source_content": false,
+          "taxonomy_or_table_index": false,
+          "official_answer_alignment": false,
+          "policy_and_uncertainty": false
+        },
+        "reviewerDiagnostics": {
+          "primaryCandidate": {
+            "status": "ready",
+            "selection_trace": {
+              "shortlist": [
+                {
+                  "specification_ref": "P1.2, specificatie 3",
+                  "rationale": "De vraag vraagt om een verklaring voor de invloed van bodemverbetering op de CO2-opname (kringloop)."
+                },
+                {
+                  "specification_ref": "M2.3, specificatie 4",
+                  "rationale": "De vraag raakt aan fotosynthese (CO2-opname), maar de focus ligt op de ecologische impact."
+                },
+                {
+                  "specification_ref": "M2.3, specificatie 5",
+                  "rationale": "De vraag gaat over de aanmaak van biomassa (bouwstoffen) door planten via assimilatie."
+                }
+              ]
+            },
+            "current": {
+              "endterm_code": "P1",
+              "endterm_label": "P1 · Regulatie van ecosystemen",
+              "concept_code": "P1.2 Kringloop",
+              "rationale": "De kandidaat moet een oorzaak-gevolgrelatie uitleggen waarbij bodemverbetering leidt tot meer plantengroei en daarmee een verandering in de koolstofkringloop (meer CO2-opname).",
+              "specification_ref": "P1.2, specificatie 3",
+              "mastery_level": "beargumenteren",
+              "mastery_verb": "(Be)argumenteren",
+              "evidence": "De vraag vraagt: 'Leg uit dat regenwormen door het verbeteren van de bodem een bijdrage kunnen leveren aan het tegengaan van het versterkt broeikaseffect.' Dit betreft de invloed op de koolstofkringloop.",
+              "additional_matches": []
+            },
+            "uncertainties": [],
+            "questionId": "havo-2022-t3-q34",
+            "sourceFingerprint": "d4aaf17b19e2b4aaf67c01b455649ee0a632cdba736c80a1a15431b32a6b7a2f"
+          },
+          "confidence": {
+            "primary_specification": 0.2109,
+            "mastery_pair": 0.2109,
+            "source_sufficient": 0.7233,
+            "answer_alignment": 0.6402,
+            "additional_match": 0.3048
+          },
+          "decisionEvidence": {
+            "primary_specification": {
+              "type": "choice",
+              "choice": "spec_p1.2_specificatie_3_99",
+              "probabilities": {
+                "spec_a1_0": 0.0007,
+                "spec_a2_1": 0.0036,
+                "spec_a3_2": 0.001,
+                "spec_a4_3": 0.0006,
+                "spec_a5_4": 0.0028,
+                "spec_a6_5": 0.0016,
+                "spec_a7_6": 0.0016,
+                "spec_a8_7": 0.0007,
+                "spec_a9_8": 0.0129,
+                "spec_a11_9": 0.0087,
+                "spec_a12_10": 0.091,
+                "spec_a13_11": 0.0009,
+                "spec_a14_12": 0.0156,
+                "spec_a15_13": 0.0229,
+                "spec_a16_14": 0.0055,
+                "spec_m2.1_specificatie_1_15": 0.0011,
+                "spec_m2.1_specificatie_2_16": 0.0009,
+                "spec_m2.1_specificatie_3_17": 0.001,
+                "spec_m2.1_specificatie_4_18": 0.0009,
+                "spec_m2.2_specificatie_1_19": 0.0009,
+                "spec_m2.2_specificatie_2_20": 0.001,
+                "spec_m2.2_specificatie_3_21": 0.0013,
+                "spec_m2.3_specificatie_1_22": 0.0073,
+                "spec_m2.3_specificatie_2_23": 0.0013,
+                "spec_m2.3_specificatie_3_24": 0.0025,
+                "spec_m2.3_specificatie_4_25": 0.0993,
+                "spec_m2.3_specificatie_5_26": 0.0534,
+                "spec_m2.3_specificatie_6_27": 0.004,
+                "spec_m2.3_specificatie_7_28": 0.0026,
+                "spec_m2.3_specificatie_8_29": 0.0013,
+                "spec_m2.3_specificatie_9_30": 0.0013,
+                "spec_m2.3_specificatie_10_31": 0.0045,
+                "spec_m3.1_specificatie_1_32": 0.0007,
+                "spec_m3.1_specificatie_2_33": 0.0007,
+                "spec_m3.1_specificatie_3_34": 0.0008,
+                "spec_m3.1_specificatie_4_35": 0.0009,
+                "spec_m3.2_specificatie_1_36": 0.0009,
+                "spec_m3.2_specificatie_2_37": 0.0008,
+                "spec_m3.2_specificatie_3_38": 0.001,
+                "spec_m3.2_specificatie_4_39": 0.0008,
+                "spec_m3.2_specificatie_5_40": 0.0013,
+                "spec_m7.1_specificatie_1_41": 0.0016,
+                "spec_m7.1_specificatie_2_42": 0.0008,
+                "spec_m7.1_specificatie_3_43": 0.0011,
+                "spec_m7.1_specificatie_4_44": 0.0009,
+                "spec_m7.1_specificatie_5_45": 0.0016,
+                "spec_m8.1_specificatie_1_46": 0.0006,
+                "spec_m8.1_specificatie_2_47": 0.0007,
+                "spec_m8.1_specificatie_3_48": 0.0009,
+                "spec_m8.2_specificatie_1_49": 0.0007,
+                "spec_m8.2_specificatie_2_50": 0.0011,
+                "spec_m8.2_specificatie_3_51": 0.0024,
+                "spec_m8.2_specificatie_4_52": 0.0008,
+                "spec_m8.3_specificatie_1_53": 0.001,
+                "spec_m8.4_specificatie_1_54": 0.0007,
+                "spec_m8.4_specificatie_2_55": 0.0011,
+                "spec_o1.1_specificatie_1_56": 0.0012,
+                "spec_o1.1_specificatie_2_57": 0.0007,
+                "spec_o1.1_specificatie_3_58": 0.0018,
+                "spec_o1.1_specificatie_4_59": 0.0009,
+                "spec_o1.2_specificatie_1_60": 0.0292,
+                "spec_o1.3_specificatie_1_61": 0.001,
+                "spec_o1.3_specificatie_2_62": 0.0009,
+                "spec_o1.3_specificatie_3_63": 0.0012,
+                "spec_o1.3_specificatie_4_64": 0.0012,
+                "spec_o1.4_specificatie_1_65": 0.0011,
+                "spec_o1.4_specificatie_2_66": 0.0016,
+                "spec_o1.4_specificatie_3_67": 0.0037,
+                "spec_o1.4_specificatie_4_68": 0.0053,
+                "spec_o1.5_specificatie_1_69": 0.001,
+                "spec_o1.5_specificatie_2_70": 0.0022,
+                "spec_o1.5_specificatie_3_71": 0.001,
+                "spec_o1.6_specificatie_1_72": 0.0008,
+                "spec_o1.6_specificatie_2_73": 0.0009,
+                "spec_o1.6_specificatie_3_74": 0.001,
+                "spec_o1.6_specificatie_4_75": 0.0011,
+                "spec_o1.6_specificatie_5_76": 0.0013,
+                "spec_o2.1_specificatie_1_77": 0.0008,
+                "spec_o2.1_specificatie_2_78": 0.0009,
+                "spec_o2.1_specificatie_3_79": 0.001,
+                "spec_o2.1_specificatie_4_80": 0.0008,
+                "spec_o2.2_specificatie_1_81": 0.001,
+                "spec_o2.2_specificatie_2_82": 0.0013,
+                "spec_o2.2_specificatie_3_83": 0.001,
+                "spec_o2.3_specificatie_1_84": 0.0008,
+                "spec_o2.3_specificatie_2_85": 0.0009,
+                "spec_o2.3_specificatie_3_86": 0.001,
+                "spec_o2.3_specificatie_4_87": 0.0015,
+                "spec_o3.1_specificatie_1_88": 0.0007,
+                "spec_o3.1_specificatie_2_89": 0.0009,
+                "spec_o3.1_specificatie_3_90": 0.0018,
+                "spec_o3.1_specificatie_4_91": 0.0014,
+                "spec_o3.1_specificatie_5_92": 0.0039,
+                "spec_p1.1_specificatie_1_93": 0.0226,
+                "spec_p1.1_specificatie_2_94": 0.0118,
+                "spec_p1.1_specificatie_3_95": 0.0058,
+                "spec_p1.1_specificatie_4_96": 0.0083,
+                "spec_p1.2_specificatie_1_97": 0.0712,
+                "spec_p1.2_specificatie_2_98": 0.0351,
+                "spec_p1.2_specificatie_3_99": 0.2109,
+                "spec_p1.3_specificatie_1_100": 0.0014,
+                "spec_p1.3_specificatie_2_101": 0.0078,
+                "spec_p1.3_specificatie_3_102": 0.0014,
+                "spec_p1.3_specificatie_4_103": 0.0105,
+                "spec_p3.1_specificatie_1_104": 0.0027,
+                "spec_p3.1_specificatie_2_105": 0.0022,
+                "spec_p3.1_specificatie_3_106": 0.0012,
+                "spec_p3.2_specificatie_1_107": 0.0054,
+                "spec_p3.2_specificatie_2_108": 0.015,
+                "spec_p3.2_specificatie_3_109": 0.1173,
+                "spec_p3.2_specificatie_4_110": 0.0061,
+                "spec_p4.1_specificatie_1_111": 0.0008,
+                "spec_p4.1_specificatie_2_112": 0.0009,
+                "spec_p4.2_specificatie_1_113": 0.0008,
+                "spec_p4.3_specificatie_1_114": 0.0009,
+                "spec_p4.3_specificatie_2_115": 0.0008,
+                "spec_p4.4_specificatie_1_116": 0.0008,
+                "spec_p4.4_specificatie_2_117": 0.0009
+              },
+              "confidence": 0.0811
+            },
+            "mastery_pair": {
+              "source": "official_specification_choice",
+              "specification_ref": "P1.2, specificatie 3",
+              "mastery_pair": {
+                "mastery_level": "beargumenteren",
+                "mastery_verb": "(Be)argumenteren"
+              }
+            },
+            "source_sufficient": {
+              "type": "noul",
+              "noul": 0.7233
+            },
+            "answer_alignment": {
+              "type": "noul",
+              "noul": 0.6402
+            },
+            "additional_match": {
+              "type": "noul",
+              "noul": 0.3048
+            }
+          },
+          "selectionTrace": {
+            "shortlist": [
+              {
+                "specification_ref": "P1.2, specificatie 3",
+                "endterm_code": "P1",
+                "concept_code": "P1.2 Kringloop",
+                "probability": 0.2109
+              },
+              {
+                "specification_ref": "P3.2, specificatie 3",
+                "endterm_code": "P3",
+                "concept_code": "P3.2 Duurzame ontwikkeling",
+                "probability": 0.1173
+              },
+              {
+                "specification_ref": "M2.3, specificatie 4",
+                "endterm_code": "M2",
+                "concept_code": "M2.3 Assimilatie en dissimilatie",
+                "probability": 0.0993
+              },
+              {
+                "specification_ref": "A12",
+                "endterm_code": "A12",
+                "concept_code": "Ecologisch denken",
+                "probability": 0.091
+              },
+              {
+                "specification_ref": "P1.2, specificatie 1",
+                "endterm_code": "P1",
+                "concept_code": "P1.2 Kringloop",
+                "probability": 0.0712
+              }
+            ],
+            "final_specification_ref": "P1.2, specificatie 3"
+          },
+          "issues": [
+            "clef_specification_confidence_low",
+            "clef_source_sufficiency_low",
+            "clef_answer_alignment_low",
+            "clef_additional_match_uncertain_or_present"
+          ]
+        },
         "selectionTrace": {
           "longlist": [
             {
@@ -27541,17 +27766,6 @@
             },
             {
               "rank": 21,
-              "specification_ref": "O1.6, specificatie 1",
-              "endterm_code": "O1",
-              "endterm_label": "O1 · Stofwisseling van het organisme",
-              "concept_code": "O1.6 Transport",
-              "retrieval_score": 5.2015,
-              "matched_terms": [
-                "transport"
-              ]
-            },
-            {
-              "rank": 22,
               "specification_ref": "O1.6, specificatie 2",
               "endterm_code": "O1",
               "endterm_label": "O1 · Stofwisseling van het organisme",
@@ -27562,106 +27776,109 @@
               ]
             },
             {
-              "rank": 23,
-              "specification_ref": "O1.6, specificatie 3",
-              "endterm_code": "O1",
-              "endterm_label": "O1 · Stofwisseling van het organisme",
-              "concept_code": "O1.6 Transport",
-              "retrieval_score": 5.2015,
-              "matched_terms": [
-                "transport"
-              ]
-            },
-            {
-              "rank": 24,
-              "specification_ref": "O1.6, specificatie 4",
-              "endterm_code": "O1",
-              "endterm_label": "O1 · Stofwisseling van het organisme",
-              "concept_code": "O1.6 Transport",
-              "retrieval_score": 5.2015,
-              "matched_terms": [
-                "transport"
-              ]
-            },
-            {
-              "rank": 25,
-              "specification_ref": "O1.6, specificatie 5",
-              "endterm_code": "O1",
-              "endterm_label": "O1 · Stofwisseling van het organisme",
-              "concept_code": "O1.6 Transport",
-              "retrieval_score": 5.2015,
-              "matched_terms": [
-                "transport"
-              ]
-            },
-            {
-              "rank": 26,
-              "specification_ref": "M7.1, specificatie 2",
-              "endterm_code": "M7",
-              "endterm_label": "M7 · Erfelijke eigenschap",
-              "concept_code": "M7.1 Erfelijke eigenschap",
-              "retrieval_score": 4.382,
-              "matched_terms": [
-                "verdeeld"
-              ]
-            },
-            {
-              "rank": 27,
-              "specification_ref": "O1.1, specificatie 1",
-              "endterm_code": "O1",
-              "endterm_label": "O1 · Stofwisseling van het organisme",
-              "concept_code": "O1.1 Orgaan",
-              "retrieval_score": 4.382,
-              "matched_terms": [
-                "groepen"
-              ]
-            },
-            {
-              "rank": 28,
-              "specification_ref": "O3.1, specificatie 2",
-              "endterm_code": "O3",
-              "endterm_label": "O3 · Afweer van het organisme",
-              "concept_code": "O3.1 Afweer",
-              "retrieval_score": 4.382,
-              "matched_terms": [
-                "niet"
-              ]
-            },
-            {
-              "rank": 29,
-              "specification_ref": "A7",
-              "endterm_code": "A7",
-              "endterm_label": "A7 · Modelvorming",
-              "concept_code": "Modelvorming",
-              "retrieval_score": 3.5513,
-              "matched_terms": [
-                "gebruik"
-              ]
-            },
-            {
-              "rank": 30,
-              "specification_ref": "A14",
-              "endterm_code": "A14",
-              "endterm_label": "A14 · Systeemdenken",
-              "concept_code": "Systeemdenken",
+              "rank": 22,
+              "specification_ref": "M2.3, specificatie 4",
+              "endterm_code": "M2",
+              "endterm_label": "M2 · Stofwisseling van de cel",
+              "concept_code": "M2.3 Assimilatie en dissimilatie",
               "retrieval_score": 3.5513,
               "matched_terms": [
                 "fotosynthese"
               ]
+            },
+            {
+              "rank": 23,
+              "specification_ref": "M8.2, specificatie 1",
+              "endterm_code": "M8",
+              "endterm_label": "M8 · Selectie",
+              "concept_code": "M8.2 Mutatie",
+              "retrieval_score": 3.5513,
+              "matched_terms": [
+                "typen"
+              ]
+            },
+            {
+              "rank": 24,
+              "specification_ref": "P1.2, specificatie 2",
+              "endterm_code": "P1",
+              "endterm_label": "P1 · Regulatie van ecosystemen",
+              "concept_code": "P1.2 Kringloop",
+              "retrieval_score": 3.3081,
+              "matched_terms": [
+                "invloed"
+              ]
+            },
+            {
+              "rank": 25,
+              "specification_ref": "O1.4, specificatie 3",
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.4 Vertering",
+              "retrieval_score": 2.9565,
+              "matched_terms": [
+                "beinvloeden"
+              ]
+            },
+            {
+              "rank": 26,
+              "specification_ref": "O1.3, specificatie 3",
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.3 Ademhaling",
+              "retrieval_score": 2.4252,
+              "matched_terms": [
+                "tot"
+              ]
+            },
+            {
+              "rank": 27,
+              "specification_ref": "M2.1, specificatie 1",
+              "endterm_code": "M2",
+              "endterm_label": "M2 · Stofwisseling van de cel",
+              "concept_code": "M2.1 Homeostase",
+              "retrieval_score": 0,
+              "matched_terms": []
+            },
+            {
+              "rank": 28,
+              "specification_ref": "M3.2, specificatie 1",
+              "endterm_code": "M3",
+              "endterm_label": "M3 · Zelforganisatie van cellen",
+              "concept_code": "M3.2 Celdifferentiatie",
+              "retrieval_score": 0,
+              "matched_terms": []
+            },
+            {
+              "rank": 29,
+              "specification_ref": "M8.1, specificatie 1",
+              "endterm_code": "M8",
+              "endterm_label": "M8 · Selectie",
+              "concept_code": "M8.1 DNA",
+              "retrieval_score": 0,
+              "matched_terms": []
+            },
+            {
+              "rank": 30,
+              "specification_ref": "P4.1, specificatie 2",
+              "endterm_code": "P4",
+              "endterm_label": "P4 · Soortvorming",
+              "concept_code": "P4.1 Populatie",
+              "retrieval_score": 0,
+              "matched_terms": []
             }
           ],
           "primaryShortlist": [
             {
               "specification_ref": "P1.2, specificatie 3",
-              "rationale": "De vraag vraagt naar de invloed van bodemverbetering op de CO2-opname (kringloop)."
+              "rationale": "De vraag vraagt om een verklaring voor de invloed van bodemverbetering op de CO2-opname (kringloop)."
+            },
+            {
+              "specification_ref": "M2.3, specificatie 4",
+              "rationale": "De vraag raakt aan fotosynthese (CO2-opname), maar de focus ligt op de ecologische impact."
             },
             {
               "specification_ref": "M2.3, specificatie 5",
-              "rationale": "De vraag betreft de aanmaak van bouwstoffen/brandstoffen via fotosynthese (assimilatie)."
-            },
-            {
-              "specification_ref": "A5",
-              "rationale": "De context bevat uitgebreide onderzoeksgegevens, maar de vraag zelf is een verklaring."
+              "rationale": "De vraag gaat over de aanmaak van biomassa (bouwstoffen) door planten via assimilatie."
             }
           ],
           "primaryFinal": {
@@ -27672,12 +27889,67 @@
             "mastery_level": "beargumenteren",
             "mastery_verb": "(Be)argumenteren"
           },
-          "independentShortlist": [],
-          "independentFinal": null,
-          "comparison": null
+          "independentShortlist": [
+            {
+              "specification_ref": "P1.2, specificatie 3",
+              "endterm_code": "P1",
+              "concept_code": "P1.2 Kringloop",
+              "probability": 0.2109
+            },
+            {
+              "specification_ref": "P3.2, specificatie 3",
+              "endterm_code": "P3",
+              "concept_code": "P3.2 Duurzame ontwikkeling",
+              "probability": 0.1173
+            },
+            {
+              "specification_ref": "M2.3, specificatie 4",
+              "endterm_code": "M2",
+              "concept_code": "M2.3 Assimilatie en dissimilatie",
+              "probability": 0.0993
+            },
+            {
+              "specification_ref": "A12",
+              "endterm_code": "A12",
+              "concept_code": "Ecologisch denken",
+              "probability": 0.091
+            },
+            {
+              "specification_ref": "P1.2, specificatie 1",
+              "endterm_code": "P1",
+              "concept_code": "P1.2 Kringloop",
+              "probability": 0.0712
+            }
+          ],
+          "independentFinal": {
+            "endterm_code": "P1",
+            "endterm_label": "P1 · Regulatie van ecosystemen",
+            "concept_code": "P1.2 Kringloop",
+            "specification_ref": "P1.2, specificatie 3",
+            "mastery_level": "beargumenteren",
+            "mastery_verb": "(Be)argumenteren"
+          },
+          "comparison": {
+            "finalAgreement": true,
+            "primaryFinalInLonglist": true,
+            "primaryFinalLonglistRank": 14,
+            "primaryFinalLonglistScore": 7.3385,
+            "independentFinalInLonglist": true,
+            "independentFinalLonglistRank": 14,
+            "primaryFinalInIndependentShortlist": true,
+            "independentFinalInPrimaryShortlist": true,
+            "shortlistOverlap": [
+              "P1.2, specificatie 3",
+              "M2.3, specificatie 4"
+            ]
+          }
         },
         "issues": [
-          "additional_matches_not_array"
+          "independent_model_review_failed_or_disagreed",
+          "clef_specification_confidence_low",
+          "clef_source_sufficiency_low",
+          "clef_answer_alignment_low",
+          "clef_additional_match_uncertain_or_present"
         ]
       }
     },
@@ -28443,7 +28715,7 @@
         "concept_code": "O1.6 Transport",
         "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de samenstelling, productie, afvoer en transportfunctie van bloed. De vraag vraagt om bloedplaatjes; dat sluit aan bij O1.6 Transport.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -28473,7 +28745,706 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "gemma_clef_independent_review",
+        "reviewPromptVersion": 14,
+        "sourceFingerprint": "7f371e83185362b55f1a120d829aced2307b3fcc18458733cd14b378974c22bb",
+        "bundleSha256": "c31e2302b56324e06705adb585cc8f5e5f60ae0c2b532686868cc5cd6530a766",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/cloudflare/clef-2",
+          "binasVerifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-30T22:32:03.505Z",
+        "verifierVerdict": "reject",
+        "reviewerModel": "@cf/cloudflare/clef-2",
+        "reviewerRationale": "Onafhankelijke Clef-beoordeling; veldvergelijking en betrouwbaarheidswaarden zijn vastgelegd.",
+        "reviewerConfidence": {
+          "primary_specification": 0.7927,
+          "mastery_pair": 0.7927,
+          "source_sufficient": 0.9725,
+          "answer_alignment": 0.9118,
+          "additional_match": 0.0437
+        },
+        "reviewerChecks": {
+          "source_content": true,
+          "taxonomy_or_table_index": false,
+          "official_answer_alignment": true,
+          "policy_and_uncertainty": true
+        },
+        "reviewerDiagnostics": {
+          "primaryCandidate": {
+            "status": "ready",
+            "selection_trace": {
+              "shortlist": [
+                {
+                  "specification_ref": "O3.1, specificatie 1",
+                  "rationale": "De vraag gaat over de functie van de milt (orgaan) en bloedplaatjes (cellen) in de afweer/stollingscontext."
+                },
+                {
+                  "specification_ref": "O1.6, specificatie 3",
+                  "rationale": "De vraag vraagt naar een bestanddeel van het bloed (bloedplaatjes) in relatie tot de milt."
+                }
+              ]
+            },
+            "current": {
+              "endterm_code": "O3",
+              "endterm_label": "O3 · Afweer van het organisme",
+              "concept_code": "O3.1 Afweer",
+              "rationale": "De vraag vraagt om het benoemen van de bloedplaatjes, die een rol spelen bij de bloedstolling (een functie van bloedbestanddelen) en de milt als orgaan betrokken is bij de verwerking hiervan.",
+              "specification_ref": "O3.1, specificatie 1",
+              "mastery_level": "benoemen",
+              "mastery_verb": "Beschrijven",
+              "evidence": "De vraag vraagt: 'Noteer om welke bloeddeeltjes het hier gaat.' Het antwoord is 'bloedplaatjes'. De context beschrijft de milt als orgaan en de rol van bloedstolling.",
+              "additional_matches": [
+                {
+                  "endterm_code": "O1",
+                  "endterm_label": "O1 · Stofwisseling van het organisme",
+                  "concept_code": "O1.6 Transport",
+                  "rationale": "De vraag betreft een specifiek bestanddeel van het bloed (bloedplaatjes) binnen de context van de bloedsomloop/milt.",
+                  "specification_ref": "O1.6, specificatie 3",
+                  "mastery_level": "benoemen",
+                  "mastery_verb": "Beschrijven",
+                  "evidence": "Het antwoord 'bloedplaatjes' is een benoeming van een bestanddeel van het bloed.",
+                  "role": "Zelfstandige toetsing van de kennis over bloedbestanddelen."
+                }
+              ]
+            },
+            "uncertainties": [],
+            "questionId": "havo-2022-t3-q36",
+            "sourceFingerprint": "7f371e83185362b55f1a120d829aced2307b3fcc18458733cd14b378974c22bb"
+          },
+          "confidence": {
+            "primary_specification": 0.7927,
+            "mastery_pair": 0.7927,
+            "source_sufficient": 0.9725,
+            "answer_alignment": 0.9118,
+            "additional_match": 0.0437
+          },
+          "decisionEvidence": {
+            "primary_specification": {
+              "type": "choice",
+              "choice": "spec_o1.6_specificatie_3_74",
+              "probabilities": {
+                "spec_a1_0": 0.0008,
+                "spec_a2_1": 0.0006,
+                "spec_a3_2": 0.0002,
+                "spec_a4_3": 0.0002,
+                "spec_a5_4": 0.0005,
+                "spec_a6_5": 0.0008,
+                "spec_a7_6": 0.0009,
+                "spec_a8_7": 0.0008,
+                "spec_a9_8": 0.0005,
+                "spec_a11_9": 0.0077,
+                "spec_a12_10": 0.0004,
+                "spec_a13_11": 0.0004,
+                "spec_a14_12": 0.0236,
+                "spec_a15_13": 0.0034,
+                "spec_a16_14": 0.0015,
+                "spec_m2.1_specificatie_1_15": 0.0006,
+                "spec_m2.1_specificatie_2_16": 0.0006,
+                "spec_m2.1_specificatie_3_17": 0.0033,
+                "spec_m2.1_specificatie_4_18": 0.001,
+                "spec_m2.2_specificatie_1_19": 0.0005,
+                "spec_m2.2_specificatie_2_20": 0.0006,
+                "spec_m2.2_specificatie_3_21": 0.001,
+                "spec_m2.3_specificatie_1_22": 0.0005,
+                "spec_m2.3_specificatie_2_23": 0.0005,
+                "spec_m2.3_specificatie_3_24": 0.0006,
+                "spec_m2.3_specificatie_4_25": 0.0004,
+                "spec_m2.3_specificatie_5_26": 0.0005,
+                "spec_m2.3_specificatie_6_27": 0.0004,
+                "spec_m2.3_specificatie_7_28": 0.0003,
+                "spec_m2.3_specificatie_8_29": 0.0004,
+                "spec_m2.3_specificatie_9_30": 0.0005,
+                "spec_m2.3_specificatie_10_31": 0.0003,
+                "spec_m3.1_specificatie_1_32": 0.0004,
+                "spec_m3.1_specificatie_2_33": 0.0006,
+                "spec_m3.1_specificatie_3_34": 0.0018,
+                "spec_m3.1_specificatie_4_35": 0.0004,
+                "spec_m3.2_specificatie_1_36": 0.0011,
+                "spec_m3.2_specificatie_2_37": 0.0057,
+                "spec_m3.2_specificatie_3_38": 0.001,
+                "spec_m3.2_specificatie_4_39": 0.0006,
+                "spec_m3.2_specificatie_5_40": 0.0007,
+                "spec_m7.1_specificatie_1_41": 0.0004,
+                "spec_m7.1_specificatie_2_42": 0.0004,
+                "spec_m7.1_specificatie_3_43": 0.0006,
+                "spec_m7.1_specificatie_4_44": 0.0006,
+                "spec_m7.1_specificatie_5_45": 0.0006,
+                "spec_m8.1_specificatie_1_46": 0.0004,
+                "spec_m8.1_specificatie_2_47": 0.0004,
+                "spec_m8.1_specificatie_3_48": 0.0004,
+                "spec_m8.2_specificatie_1_49": 0.0004,
+                "spec_m8.2_specificatie_2_50": 0.0006,
+                "spec_m8.2_specificatie_3_51": 0.0008,
+                "spec_m8.2_specificatie_4_52": 0.0005,
+                "spec_m8.3_specificatie_1_53": 0.0005,
+                "spec_m8.4_specificatie_1_54": 0.0003,
+                "spec_m8.4_specificatie_2_55": 0.0005,
+                "spec_o1.1_specificatie_1_56": 0.0068,
+                "spec_o1.1_specificatie_2_57": 0.0007,
+                "spec_o1.1_specificatie_3_58": 0.0102,
+                "spec_o1.1_specificatie_4_59": 0.039,
+                "spec_o1.2_specificatie_1_60": 0.0005,
+                "spec_o1.3_specificatie_1_61": 0.0007,
+                "spec_o1.3_specificatie_2_62": 0.0008,
+                "spec_o1.3_specificatie_3_63": 0.0006,
+                "spec_o1.3_specificatie_4_64": 0.0013,
+                "spec_o1.4_specificatie_1_65": 0.0008,
+                "spec_o1.4_specificatie_2_66": 0.0009,
+                "spec_o1.4_specificatie_3_67": 0.001,
+                "spec_o1.4_specificatie_4_68": 0.0013,
+                "spec_o1.5_specificatie_1_69": 0.0009,
+                "spec_o1.5_specificatie_2_70": 0.0011,
+                "spec_o1.5_specificatie_3_71": 0.0012,
+                "spec_o1.6_specificatie_1_72": 0.0241,
+                "spec_o1.6_specificatie_2_73": 0.0137,
+                "spec_o1.6_specificatie_3_74": 0.7927,
+                "spec_o1.6_specificatie_4_75": 0.0014,
+                "spec_o1.6_specificatie_5_76": 0.0016,
+                "spec_o2.1_specificatie_1_77": 0.0015,
+                "spec_o2.1_specificatie_2_78": 0.0006,
+                "spec_o2.1_specificatie_3_79": 0.0007,
+                "spec_o2.1_specificatie_4_80": 0.0006,
+                "spec_o2.2_specificatie_1_81": 0.0005,
+                "spec_o2.2_specificatie_2_82": 0.0006,
+                "spec_o2.2_specificatie_3_83": 0.0007,
+                "spec_o2.3_specificatie_1_84": 0.0006,
+                "spec_o2.3_specificatie_2_85": 0.0005,
+                "spec_o2.3_specificatie_3_86": 0.0006,
+                "spec_o2.3_specificatie_4_87": 0.0012,
+                "spec_o3.1_specificatie_1_88": 0.0036,
+                "spec_o3.1_specificatie_2_89": 0.0018,
+                "spec_o3.1_specificatie_3_90": 0.0011,
+                "spec_o3.1_specificatie_4_91": 0.001,
+                "spec_o3.1_specificatie_5_92": 0.0004,
+                "spec_p1.1_specificatie_1_93": 0.0003,
+                "spec_p1.1_specificatie_2_94": 0.0003,
+                "spec_p1.1_specificatie_3_95": 0.0004,
+                "spec_p1.1_specificatie_4_96": 0.0004,
+                "spec_p1.2_specificatie_1_97": 0.0004,
+                "spec_p1.2_specificatie_2_98": 0.0004,
+                "spec_p1.2_specificatie_3_99": 0.0004,
+                "spec_p1.3_specificatie_1_100": 0.0003,
+                "spec_p1.3_specificatie_2_101": 0.0003,
+                "spec_p1.3_specificatie_3_102": 0.0004,
+                "spec_p1.3_specificatie_4_103": 0.0004,
+                "spec_p3.1_specificatie_1_104": 0.0003,
+                "spec_p3.1_specificatie_2_105": 0.0003,
+                "spec_p3.1_specificatie_3_106": 0.0003,
+                "spec_p3.2_specificatie_1_107": 0.0003,
+                "spec_p3.2_specificatie_2_108": 0.0004,
+                "spec_p3.2_specificatie_3_109": 0.0006,
+                "spec_p3.2_specificatie_4_110": 0.0003,
+                "spec_p4.1_specificatie_1_111": 0.0003,
+                "spec_p4.1_specificatie_2_112": 0.0003,
+                "spec_p4.2_specificatie_1_113": 0.0003,
+                "spec_p4.3_specificatie_1_114": 0.0004,
+                "spec_p4.3_specificatie_2_115": 0.0003,
+                "spec_p4.4_specificatie_1_116": 0.0003,
+                "spec_p4.4_specificatie_2_117": 0.0003
+              },
+              "confidence": 0.6285
+            },
+            "mastery_pair": {
+              "source": "official_specification_choice",
+              "specification_ref": "O1.6, specificatie 3",
+              "mastery_pair": {
+                "mastery_level": "benoemen",
+                "mastery_verb": "Beschrijven"
+              }
+            },
+            "source_sufficient": {
+              "type": "noul",
+              "noul": 0.9725
+            },
+            "answer_alignment": {
+              "type": "noul",
+              "noul": 0.9118
+            },
+            "additional_match": {
+              "type": "noul",
+              "noul": 0.0437
+            }
+          },
+          "selectionTrace": {
+            "shortlist": [
+              {
+                "specification_ref": "O1.6, specificatie 3",
+                "endterm_code": "O1",
+                "concept_code": "O1.6 Transport",
+                "probability": 0.7927
+              },
+              {
+                "specification_ref": "O1.1, specificatie 4",
+                "endterm_code": "O1",
+                "concept_code": "O1.1 Orgaan",
+                "probability": 0.039
+              },
+              {
+                "specification_ref": "O1.6, specificatie 1",
+                "endterm_code": "O1",
+                "concept_code": "O1.6 Transport",
+                "probability": 0.0241
+              },
+              {
+                "specification_ref": "A14",
+                "endterm_code": "A14",
+                "concept_code": "Systeemdenken",
+                "probability": 0.0236
+              },
+              {
+                "specification_ref": "O1.6, specificatie 2",
+                "endterm_code": "O1",
+                "concept_code": "O1.6 Transport",
+                "probability": 0.0137
+              }
+            ],
+            "final_specification_ref": "O1.6, specificatie 3"
+          },
+          "issues": [
+            "clef_specification_confidence_low",
+            "clef_specification_disagrees",
+            "clef_endterm_or_concept_disagrees",
+            "clef_additional_matches_not_independently_represented"
+          ]
+        },
+        "selectionTrace": {
+          "longlist": [
+            {
+              "rank": 1,
+              "specification_ref": "O3.1, specificatie 1",
+              "endterm_code": "O3",
+              "endterm_label": "O3 · Afweer van het organisme",
+              "concept_code": "O3.1 Afweer",
+              "retrieval_score": 21.0979,
+              "matched_terms": [
+                "betrokken",
+                "cel",
+                "orgaan",
+                "organisme"
+              ]
+            },
+            {
+              "rank": 2,
+              "specification_ref": "A9",
+              "endterm_code": "A9",
+              "endterm_label": "A9 · Waarderen en oordelen",
+              "concept_code": "Waarderen en oordelen",
+              "retrieval_score": 20.9051,
+              "matched_terms": [
+                "betreffende",
+                "daarin",
+                "geven",
+                "wel"
+              ]
+            },
+            {
+              "rank": 3,
+              "specification_ref": "A11",
+              "endterm_code": "A11",
+              "endterm_label": "A11 · Vorm-functie denken",
+              "concept_code": "Vorm-functie denken",
+              "retrieval_score": 19.783,
+              "matched_terms": [
+                "cel",
+                "daar",
+                "orgaan"
+              ]
+            },
+            {
+              "rank": 4,
+              "specification_ref": "A6",
+              "endterm_code": "A6",
+              "endterm_label": "A6 · Ontwerpen",
+              "concept_code": "Ontwerpen",
+              "retrieval_score": 15.6923,
+              "matched_terms": [
+                "aantal",
+                "geven",
+                "relevante"
+              ]
+            },
+            {
+              "rank": 5,
+              "specification_ref": "O1.1, specificatie 1",
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.1 Orgaan",
+              "retrieval_score": 12.3338,
+              "matched_terms": [
+                "cel",
+                "orgaan",
+                "organisme"
+              ]
+            },
+            {
+              "rank": 6,
+              "specification_ref": "O1.6, specificatie 3",
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.6 Transport",
+              "retrieval_score": 12.2699,
+              "matched_terms": [
+                "bloed",
+                "organisme"
+              ]
+            },
+            {
+              "rank": 7,
+              "specification_ref": "O3.1, specificatie 2",
+              "endterm_code": "O3",
+              "endterm_label": "O3 · Afweer van het organisme",
+              "concept_code": "O3.1 Afweer",
+              "retrieval_score": 12.2699,
+              "matched_terms": [
+                "niet",
+                "organisme"
+              ]
+            },
+            {
+              "rank": 8,
+              "specification_ref": "O1.1, specificatie 3",
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.1 Orgaan",
+              "retrieval_score": 12.2478,
+              "matched_terms": [
+                "elkaar",
+                "orgaan",
+                "organisme"
+              ]
+            },
+            {
+              "rank": 9,
+              "specification_ref": "P1.3, specificatie 1",
+              "endterm_code": "P1",
+              "endterm_label": "P1 · Regulatie van ecosystemen",
+              "concept_code": "P1.3 Dynamiek en evenwicht",
+              "retrieval_score": 8.7641,
+              "matched_terms": [
+                "deel"
+              ]
+            },
+            {
+              "rank": 10,
+              "specification_ref": "O1.1, specificatie 2",
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.1 Orgaan",
+              "retrieval_score": 8.3683,
+              "matched_terms": [
+                "orgaan",
+                "organisme"
+              ]
+            },
+            {
+              "rank": 11,
+              "specification_ref": "O1.1, specificatie 4",
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.1 Orgaan",
+              "retrieval_score": 8.3683,
+              "matched_terms": [
+                "orgaan",
+                "organisme"
+              ]
+            },
+            {
+              "rank": 12,
+              "specification_ref": "M2.2, specificatie 1",
+              "endterm_code": "M2",
+              "endterm_label": "M2 · Stofwisseling van de cel",
+              "concept_code": "M2.2 Transport",
+              "retrieval_score": 8.3476,
+              "matched_terms": [
+                "andere",
+                "cel"
+              ]
+            },
+            {
+              "rank": 13,
+              "specification_ref": "M2.3, specificatie 4",
+              "endterm_code": "M2",
+              "endterm_label": "M2 · Stofwisseling van de cel",
+              "concept_code": "M2.3 Assimilatie en dissimilatie",
+              "retrieval_score": 8.3476,
+              "matched_terms": [
+                "bladgroenkorrels",
+                "cel"
+              ]
+            },
+            {
+              "rank": 14,
+              "specification_ref": "M2.1, specificatie 3",
+              "endterm_code": "M2",
+              "endterm_label": "M2 · Stofwisseling van de cel",
+              "concept_code": "M2.1 Homeostase",
+              "retrieval_score": 7.845,
+              "matched_terms": [
+                "cel",
+                "functies"
+              ]
+            },
+            {
+              "rank": 15,
+              "specification_ref": "M2.3, specificatie 3",
+              "endterm_code": "M2",
+              "endterm_label": "M2 · Stofwisseling van de cel",
+              "concept_code": "M2.3 Assimilatie en dissimilatie",
+              "retrieval_score": 7.845,
+              "matched_terms": [
+                "cel",
+                "elkaar"
+              ]
+            },
+            {
+              "rank": 16,
+              "specification_ref": "M3.1, specificatie 3",
+              "endterm_code": "M3",
+              "endterm_label": "M3 · Zelforganisatie van cellen",
+              "concept_code": "M3.1 Genexpressie",
+              "retrieval_score": 7.845,
+              "matched_terms": [
+                "cel",
+                "functies"
+              ]
+            },
+            {
+              "rank": 17,
+              "specification_ref": "M8.4, specificatie 2",
+              "endterm_code": "M8",
+              "endterm_label": "M8 · Selectie",
+              "concept_code": "M8.4 Variatie",
+              "retrieval_score": 7.0534,
+              "matched_terms": [
+                "orgaan"
+              ]
+            },
+            {
+              "rank": 18,
+              "specification_ref": "M2.3, specificatie 10",
+              "endterm_code": "M2",
+              "endterm_label": "M2 · Stofwisseling van de cel",
+              "concept_code": "M2.3 Assimilatie en dissimilatie",
+              "retrieval_score": 5.2804,
+              "matched_terms": [
+                "cel",
+                "organisme"
+              ]
+            },
+            {
+              "rank": 19,
+              "specification_ref": "M3.2, specificatie 1",
+              "endterm_code": "M3",
+              "endterm_label": "M3 · Zelforganisatie van cellen",
+              "concept_code": "M3.2 Celdifferentiatie",
+              "retrieval_score": 5.2804,
+              "matched_terms": [
+                "cel",
+                "organisme"
+              ]
+            },
+            {
+              "rank": 20,
+              "specification_ref": "O3.1, specificatie 4",
+              "endterm_code": "O3",
+              "endterm_label": "O3 · Afweer van het organisme",
+              "concept_code": "O3.1 Afweer",
+              "retrieval_score": 5.2804,
+              "matched_terms": [
+                "cel",
+                "organisme"
+              ]
+            },
+            {
+              "rank": 21,
+              "specification_ref": "M2.1, specificatie 1",
+              "endterm_code": "M2",
+              "endterm_label": "M2 · Stofwisseling van de cel",
+              "concept_code": "M2.1 Homeostase",
+              "retrieval_score": 3.9655,
+              "matched_terms": [
+                "cel"
+              ]
+            },
+            {
+              "rank": 22,
+              "specification_ref": "M2.2, specificatie 2",
+              "endterm_code": "M2",
+              "endterm_label": "M2 · Stofwisseling van de cel",
+              "concept_code": "M2.2 Transport",
+              "retrieval_score": 3.9655,
+              "matched_terms": [
+                "cel"
+              ]
+            },
+            {
+              "rank": 23,
+              "specification_ref": "M3.1, specificatie 1",
+              "endterm_code": "M3",
+              "endterm_label": "M3 · Zelforganisatie van cellen",
+              "concept_code": "M3.1 Genexpressie",
+              "retrieval_score": 3.9655,
+              "matched_terms": [
+                "cel"
+              ]
+            },
+            {
+              "rank": 24,
+              "specification_ref": "M3.2, specificatie 2",
+              "endterm_code": "M3",
+              "endterm_label": "M3 · Zelforganisatie van cellen",
+              "concept_code": "M3.2 Celdifferentiatie",
+              "retrieval_score": 3.9655,
+              "matched_terms": [
+                "cel"
+              ]
+            },
+            {
+              "rank": 25,
+              "specification_ref": "O1.3, specificatie 2",
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.3 Ademhaling",
+              "retrieval_score": 1.3148,
+              "matched_terms": [
+                "organisme"
+              ]
+            },
+            {
+              "rank": 26,
+              "specification_ref": "O1.4, specificatie 2",
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.4 Vertering",
+              "retrieval_score": 1.3148,
+              "matched_terms": [
+                "organisme"
+              ]
+            },
+            {
+              "rank": 27,
+              "specification_ref": "O1.6, specificatie 1",
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.6 Transport",
+              "retrieval_score": 1.3148,
+              "matched_terms": [
+                "organisme"
+              ]
+            },
+            {
+              "rank": 28,
+              "specification_ref": "M8.1, specificatie 1",
+              "endterm_code": "M8",
+              "endterm_label": "M8 · Selectie",
+              "concept_code": "M8.1 DNA",
+              "retrieval_score": 0,
+              "matched_terms": []
+            },
+            {
+              "rank": 29,
+              "specification_ref": "M8.4, specificatie 1",
+              "endterm_code": "M8",
+              "endterm_label": "M8 · Selectie",
+              "concept_code": "M8.4 Variatie",
+              "retrieval_score": 0,
+              "matched_terms": []
+            },
+            {
+              "rank": 30,
+              "specification_ref": "P1.3, specificatie 2",
+              "endterm_code": "P1",
+              "endterm_label": "P1 · Regulatie van ecosystemen",
+              "concept_code": "P1.3 Dynamiek en evenwicht",
+              "retrieval_score": 0,
+              "matched_terms": []
+            }
+          ],
+          "primaryShortlist": [
+            {
+              "specification_ref": "O3.1, specificatie 1",
+              "rationale": "De vraag gaat over de functie van de milt (orgaan) en bloedplaatjes (cellen) in de afweer/stollingscontext."
+            },
+            {
+              "specification_ref": "O1.6, specificatie 3",
+              "rationale": "De vraag vraagt naar een bestanddeel van het bloed (bloedplaatjes) in relatie tot de milt."
+            }
+          ],
+          "primaryFinal": {
+            "endterm_code": "O3",
+            "endterm_label": "O3 · Afweer van het organisme",
+            "concept_code": "O3.1 Afweer",
+            "specification_ref": "O3.1, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "Beschrijven"
+          },
+          "independentShortlist": [
+            {
+              "specification_ref": "O1.6, specificatie 3",
+              "endterm_code": "O1",
+              "concept_code": "O1.6 Transport",
+              "probability": 0.7927
+            },
+            {
+              "specification_ref": "O1.1, specificatie 4",
+              "endterm_code": "O1",
+              "concept_code": "O1.1 Orgaan",
+              "probability": 0.039
+            },
+            {
+              "specification_ref": "O1.6, specificatie 1",
+              "endterm_code": "O1",
+              "concept_code": "O1.6 Transport",
+              "probability": 0.0241
+            },
+            {
+              "specification_ref": "A14",
+              "endterm_code": "A14",
+              "concept_code": "Systeemdenken",
+              "probability": 0.0236
+            },
+            {
+              "specification_ref": "O1.6, specificatie 2",
+              "endterm_code": "O1",
+              "concept_code": "O1.6 Transport",
+              "probability": 0.0137
+            }
+          ],
+          "independentFinal": {
+            "endterm_code": "O1",
+            "endterm_label": "O1 · Stofwisseling van het organisme",
+            "concept_code": "O1.6 Transport",
+            "specification_ref": "O1.6, specificatie 3",
+            "mastery_level": "benoemen",
+            "mastery_verb": "Beschrijven"
+          },
+          "comparison": {
+            "finalAgreement": false,
+            "primaryFinalInLonglist": true,
+            "primaryFinalLonglistRank": 1,
+            "primaryFinalLonglistScore": 21.0979,
+            "independentFinalInLonglist": true,
+            "independentFinalLonglistRank": 6,
+            "primaryFinalInIndependentShortlist": false,
+            "independentFinalInPrimaryShortlist": true,
+            "shortlistOverlap": [
+              "O1.6, specificatie 3"
+            ]
+          }
+        },
+        "issues": [
+          "independent_model_review_failed_or_disagreed",
+          "clef_specification_confidence_low",
+          "clef_specification_disagrees",
+          "clef_endterm_or_concept_disagrees",
+          "clef_additional_matches_not_independently_represented"
+        ]
+      }
     },
     {
       "id": "ha22t3-q37",
@@ -28489,7 +29460,7 @@
         "concept_code": "O1.6 Transport",
         "rationale": "Het correctievoorschrift en de bijbehorende opgave toetsen de samenstelling, productie, afvoer en transportfunctie van bloed. De vraag vraagt om Uit het antwoord moet blijken dat oude rode bloedcellen (doordat ze stugger zijn) in de rode pulpa achter; dat sluit aan bij O1.6 Transport.",
         "previous_framework_id": "havo-current-ce-2024",
-        "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+        "revalidation_status": "detail_review_pending_control_required"
       },
       "from2029": {
         "status": "mapped",
@@ -28520,7 +29491,696 @@
         }
       },
       "reviewed": true,
-      "review_status": "ai_reviewed"
+      "review_status": "ai_reviewed",
+      "detailed_2028_review": {
+        "status": "control_required",
+        "method": "gemma_clef_independent_review",
+        "reviewPromptVersion": 14,
+        "sourceFingerprint": "07b0455a23c67fffae97fc26093a98e62137113ab471bb2a78a9decee262fefa",
+        "bundleSha256": "7631a30b1a508a33118e984dfcdae9e59a22cfcbf2034accd9fe147aea984140",
+        "models": {
+          "primary": "@cf/google/gemma-4-26b-a4b-it",
+          "verifier": "@cf/cloudflare/clef-2",
+          "binasVerifier": "@cf/qwen/qwen3.8-27b"
+        },
+        "reviewedAt": "2026-12-30T22:32:03.505Z",
+        "verifierVerdict": "reject",
+        "reviewerModel": "@cf/cloudflare/clef-2",
+        "reviewerRationale": "Onafhankelijke Clef-beoordeling; veldvergelijking en betrouwbaarheidswaarden zijn vastgelegd.",
+        "reviewerConfidence": {
+          "primary_specification": 0.4672,
+          "mastery_pair": 0.4672,
+          "source_sufficient": 0.8856,
+          "answer_alignment": 0.7534,
+          "additional_match": 0.1056
+        },
+        "reviewerChecks": {
+          "source_content": true,
+          "taxonomy_or_table_index": false,
+          "official_answer_alignment": false,
+          "policy_and_uncertainty": true
+        },
+        "reviewerDiagnostics": {
+          "primaryCandidate": {
+            "status": "ready",
+            "selection_trace": {
+              "shortlist": [
+                {
+                  "specification_ref": "A11",
+                  "rationale": "De vraag vraagt om de relatie tussen de vorm (stugger celmembraan/spleetjes) en de functie (verwijderen oude rode bloedcellen) toe te lichten."
+                },
+                {
+                  "specification_ref": "O1.1, specificatie 1",
+                  "rationale": "De milt is een orgaan en de vraag gaat over de werking van een onderdeel (sinus) binnen dit orgaan."
+                },
+                {
+                  "specification_ref": "O1.6, specificatie 1",
+                  "rationale": "De vraag raakt aan de bouw en werking van de bloedsomloop/bloedvaten (sinussen) in de milt."
+                }
+              ]
+            },
+            "current": {
+              "endterm_code": "A11",
+              "endterm_label": "A11 · Vorm-functie denken",
+              "concept_code": "Vorm-functie denken",
+              "rationale": "De kandidaat moet de relatie tussen de vorm (stugger celmembraan van oude rode bloedcellen versus de nauwe spleten in de sinuswand) en de functie (het filteren/verwijderen van deze cellen) toelichten.",
+              "specification_ref": "A11",
+              "mastery_level": "vaardigheid",
+              "mastery_verb": "n.v.t.",
+              "evidence": "De vraag vraagt: 'Licht aan de hand van afbeelding 2a toe, dat door deze eigenschap [stugger celmembraan] oude rode bloedcellen uit het bloed worden verwijderd.' Dit is een directe vraag naar de relatie tussen vorm/eigenschap en functie.",
+              "additional_matches": []
+            },
+            "uncertainties": [],
+            "questionId": "havo-2022-t3-q37",
+            "sourceFingerprint": "07b0455a23c67fffae97fc26093a98e62137113ab471bb2a78a9decee262fefa"
+          },
+          "confidence": {
+            "primary_specification": 0.4672,
+            "mastery_pair": 0.4672,
+            "source_sufficient": 0.8856,
+            "answer_alignment": 0.7534,
+            "additional_match": 0.1056
+          },
+          "decisionEvidence": {
+            "primary_specification": {
+              "type": "choice",
+              "choice": "spec_a11_9",
+              "probabilities": {
+                "spec_a1_0": 0.0044,
+                "spec_a2_1": 0.0069,
+                "spec_a3_2": 0.0018,
+                "spec_a4_3": 0.0014,
+                "spec_a5_4": 0.0026,
+                "spec_a6_5": 0.003,
+                "spec_a7_6": 0.0069,
+                "spec_a8_7": 0.0043,
+                "spec_a9_8": 0.002,
+                "spec_a11_9": 0.4672,
+                "spec_a12_10": 0.0017,
+                "spec_a13_11": 0.0018,
+                "spec_a14_12": 0.0334,
+                "spec_a15_13": 0.0049,
+                "spec_a16_14": 0.0045,
+                "spec_m2.1_specificatie_1_15": 0.0017,
+                "spec_m2.1_specificatie_2_16": 0.0015,
+                "spec_m2.1_specificatie_3_17": 0.0048,
+                "spec_m2.1_specificatie_4_18": 0.0041,
+                "spec_m2.2_specificatie_1_19": 0.0058,
+                "spec_m2.2_specificatie_2_20": 0.0021,
+                "spec_m2.2_specificatie_3_21": 0.0078,
+                "spec_m2.3_specificatie_1_22": 0.0022,
+                "spec_m2.3_specificatie_2_23": 0.0015,
+                "spec_m2.3_specificatie_3_24": 0.0015,
+                "spec_m2.3_specificatie_4_25": 0.0014,
+                "spec_m2.3_specificatie_5_26": 0.0015,
+                "spec_m2.3_specificatie_6_27": 0.0015,
+                "spec_m2.3_specificatie_7_28": 0.0014,
+                "spec_m2.3_specificatie_8_29": 0.0015,
+                "spec_m2.3_specificatie_9_30": 0.0015,
+                "spec_m2.3_specificatie_10_31": 0.0016,
+                "spec_m3.1_specificatie_1_32": 0.0013,
+                "spec_m3.1_specificatie_2_33": 0.0015,
+                "spec_m3.1_specificatie_3_34": 0.0018,
+                "spec_m3.1_specificatie_4_35": 0.0021,
+                "spec_m3.2_specificatie_1_36": 0.0015,
+                "spec_m3.2_specificatie_2_37": 0.0045,
+                "spec_m3.2_specificatie_3_38": 0.0016,
+                "spec_m3.2_specificatie_4_39": 0.0016,
+                "spec_m3.2_specificatie_5_40": 0.0015,
+                "spec_m7.1_specificatie_1_41": 0.0019,
+                "spec_m7.1_specificatie_2_42": 0.0015,
+                "spec_m7.1_specificatie_3_43": 0.0015,
+                "spec_m7.1_specificatie_4_44": 0.0018,
+                "spec_m7.1_specificatie_5_45": 0.0016,
+                "spec_m8.1_specificatie_1_46": 0.0013,
+                "spec_m8.1_specificatie_2_47": 0.0014,
+                "spec_m8.1_specificatie_3_48": 0.0014,
+                "spec_m8.2_specificatie_1_49": 0.0013,
+                "spec_m8.2_specificatie_2_50": 0.0014,
+                "spec_m8.2_specificatie_3_51": 0.0026,
+                "spec_m8.2_specificatie_4_52": 0.0016,
+                "spec_m8.3_specificatie_1_53": 0.0016,
+                "spec_m8.4_specificatie_1_54": 0.0013,
+                "spec_m8.4_specificatie_2_55": 0.0022,
+                "spec_o1.1_specificatie_1_56": 0.0264,
+                "spec_o1.1_specificatie_2_57": 0.002,
+                "spec_o1.1_specificatie_3_58": 0.0068,
+                "spec_o1.1_specificatie_4_59": 0.0141,
+                "spec_o1.2_specificatie_1_60": 0.0015,
+                "spec_o1.3_specificatie_1_61": 0.0029,
+                "spec_o1.3_specificatie_2_62": 0.0092,
+                "spec_o1.3_specificatie_3_63": 0.0019,
+                "spec_o1.3_specificatie_4_64": 0.0021,
+                "spec_o1.4_specificatie_1_65": 0.0027,
+                "spec_o1.4_specificatie_2_66": 0.0075,
+                "spec_o1.4_specificatie_3_67": 0.0026,
+                "spec_o1.4_specificatie_4_68": 0.003,
+                "spec_o1.5_specificatie_1_69": 0.0168,
+                "spec_o1.5_specificatie_2_70": 0.0269,
+                "spec_o1.5_specificatie_3_71": 0.0041,
+                "spec_o1.6_specificatie_1_72": 0.017,
+                "spec_o1.6_specificatie_2_73": 0.0311,
+                "spec_o1.6_specificatie_3_74": 0.012,
+                "spec_o1.6_specificatie_4_75": 0.0058,
+                "spec_o1.6_specificatie_5_76": 0.0061,
+                "spec_o2.1_specificatie_1_77": 0.0056,
+                "spec_o2.1_specificatie_2_78": 0.0061,
+                "spec_o2.1_specificatie_3_79": 0.0017,
+                "spec_o2.1_specificatie_4_80": 0.0014,
+                "spec_o2.2_specificatie_1_81": 0.0019,
+                "spec_o2.2_specificatie_2_82": 0.0027,
+                "spec_o2.2_specificatie_3_83": 0.0018,
+                "spec_o2.3_specificatie_1_84": 0.0025,
+                "spec_o2.3_specificatie_2_85": 0.0015,
+                "spec_o2.3_specificatie_3_86": 0.002,
+                "spec_o2.3_specificatie_4_87": 0.0033,
+                "spec_o3.1_specificatie_1_88": 0.0547,
+                "spec_o3.1_specificatie_2_89": 0.0305,
+                "spec_o3.1_specificatie_3_90": 0.0045,
+                "spec_o3.1_specificatie_4_91": 0.009,
+                "spec_o3.1_specificatie_5_92": 0.0017,
+                "spec_p1.1_specificatie_1_93": 0.0013,
+                "spec_p1.1_specificatie_2_94": 0.0014,
+                "spec_p1.1_specificatie_3_95": 0.0016,
+                "spec_p1.1_specificatie_4_96": 0.0014,
+                "spec_p1.2_specificatie_1_97": 0.0014,
+                "spec_p1.2_specificatie_2_98": 0.0014,
+                "spec_p1.2_specificatie_3_99": 0.0015,
+                "spec_p1.3_specificatie_1_100": 0.0014,
+                "spec_p1.3_specificatie_2_101": 0.0014,
+                "spec_p1.3_specificatie_3_102": 0.0015,
+                "spec_p1.3_specificatie_4_103": 0.0013,
+                "spec_p3.1_specificatie_1_104": 0.0013,
+                "spec_p3.1_specificatie_2_105": 0.0016,
+                "spec_p3.1_specificatie_3_106": 0.0013,
+                "spec_p3.2_specificatie_1_107": 0.0011,
+                "spec_p3.2_specificatie_2_108": 0.0011,
+                "spec_p3.2_specificatie_3_109": 0.0017,
+                "spec_p3.2_specificatie_4_110": 0.0014,
+                "spec_p4.1_specificatie_1_111": 0.0014,
+                "spec_p4.1_specificatie_2_112": 0.0014,
+                "spec_p4.2_specificatie_1_113": 0.0012,
+                "spec_p4.3_specificatie_1_114": 0.0016,
+                "spec_p4.3_specificatie_2_115": 0.0012,
+                "spec_p4.4_specificatie_1_116": 0.0012,
+                "spec_p4.4_specificatie_2_117": 0.0015
+              },
+              "confidence": 0.2211
+            },
+            "mastery_pair": {
+              "source": "official_specification_choice",
+              "specification_ref": "A11",
+              "mastery_pair": {
+                "mastery_level": "vaardigheid",
+                "mastery_verb": "n.v.t."
+              }
+            },
+            "source_sufficient": {
+              "type": "noul",
+              "noul": 0.8856
+            },
+            "answer_alignment": {
+              "type": "noul",
+              "noul": 0.7534
+            },
+            "additional_match": {
+              "type": "noul",
+              "noul": 0.1056
+            }
+          },
+          "selectionTrace": {
+            "shortlist": [
+              {
+                "specification_ref": "A11",
+                "endterm_code": "A11",
+                "concept_code": "Vorm-functie denken",
+                "probability": 0.4672
+              },
+              {
+                "specification_ref": "O3.1, specificatie 1",
+                "endterm_code": "O3",
+                "concept_code": "O3.1 Afweer",
+                "probability": 0.0547
+              },
+              {
+                "specification_ref": "A14",
+                "endterm_code": "A14",
+                "concept_code": "Systeemdenken",
+                "probability": 0.0334
+              },
+              {
+                "specification_ref": "O1.6, specificatie 2",
+                "endterm_code": "O1",
+                "concept_code": "O1.6 Transport",
+                "probability": 0.0311
+              },
+              {
+                "specification_ref": "O3.1, specificatie 2",
+                "endterm_code": "O3",
+                "concept_code": "O3.1 Afweer",
+                "probability": 0.0305
+              }
+            ],
+            "final_specification_ref": "A11"
+          },
+          "issues": [
+            "clef_specification_confidence_low",
+            "clef_answer_alignment_low"
+          ]
+        },
+        "selectionTrace": {
+          "longlist": [
+            {
+              "rank": 1,
+              "specification_ref": "O1.1, specificatie 1",
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.1 Orgaan",
+              "retrieval_score": 20.955,
+              "matched_terms": [
+                "cel",
+                "hun",
+                "orgaan",
+                "weefsel"
+              ]
+            },
+            {
+              "rank": 2,
+              "specification_ref": "A11",
+              "endterm_code": "A11",
+              "endterm_label": "A11 · Vorm-functie denken",
+              "concept_code": "Vorm-functie denken",
+              "retrieval_score": 19.6838,
+              "matched_terms": [
+                "bouw",
+                "cel",
+                "daar",
+                "orgaan"
+              ]
+            },
+            {
+              "rank": 3,
+              "specification_ref": "O3.1, specificatie 1",
+              "endterm_code": "O3",
+              "endterm_label": "O3 · Afweer van het organisme",
+              "concept_code": "O3.1 Afweer",
+              "retrieval_score": 15.3018,
+              "matched_terms": [
+                "betrokken",
+                "bouw",
+                "cel",
+                "orgaan"
+              ]
+            },
+            {
+              "rank": 4,
+              "specification_ref": "M7.1, specificatie 4",
+              "endterm_code": "M7",
+              "endterm_label": "M7 · Erfelijke eigenschap",
+              "concept_code": "M7.1 Erfelijke eigenschap",
+              "retrieval_score": 11.5854,
+              "matched_terms": [
+                "eigenschap",
+                "hand",
+                "kans"
+              ]
+            },
+            {
+              "rank": 5,
+              "specification_ref": "O1.6, specificatie 3",
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.6 Transport",
+              "retrieval_score": 10.9551,
+              "matched_terms": [
+                "bloed"
+              ]
+            },
+            {
+              "rank": 6,
+              "specification_ref": "O3.1, specificatie 2",
+              "endterm_code": "O3",
+              "endterm_label": "O3 · Afweer van het organisme",
+              "concept_code": "O3.1 Afweer",
+              "retrieval_score": 10.9551,
+              "matched_terms": [
+                "niet"
+              ]
+            },
+            {
+              "rank": 7,
+              "specification_ref": "P1.3, specificatie 1",
+              "endterm_code": "P1",
+              "endterm_label": "P1 · Regulatie van ecosystemen",
+              "concept_code": "P1.3 Dynamiek en evenwicht",
+              "retrieval_score": 10.9551,
+              "matched_terms": [
+                "deel"
+              ]
+            },
+            {
+              "rank": 8,
+              "specification_ref": "O2.3, specificatie 1",
+              "endterm_code": "O2",
+              "endterm_label": "O2 · Zelfregulatie van het organisme",
+              "concept_code": "O2.3 Neurale regulatie",
+              "retrieval_score": 10.5504,
+              "matched_terms": [
+                "bouw",
+                "zenuwstelsel"
+              ]
+            },
+            {
+              "rank": 9,
+              "specification_ref": "A14",
+              "endterm_code": "A14",
+              "endterm_label": "A14 · Systeemdenken",
+              "concept_code": "Systeemdenken",
+              "retrieval_score": 9.7109,
+              "matched_terms": [
+                "bouw",
+                "hun",
+                "samen"
+              ]
+            },
+            {
+              "rank": 10,
+              "specification_ref": "M8.4, specificatie 2",
+              "endterm_code": "M8",
+              "endterm_label": "M8 · Selectie",
+              "concept_code": "M8.4 Variatie",
+              "retrieval_score": 9.4029,
+              "matched_terms": [
+                "orgaan",
+                "selectie"
+              ]
+            },
+            {
+              "rank": 11,
+              "specification_ref": "O2.1, specificatie 1",
+              "endterm_code": "O2",
+              "endterm_label": "O2 · Zelfregulatie van het organisme",
+              "concept_code": "O2.1 Homeostase",
+              "retrieval_score": 8.2703,
+              "matched_terms": [
+                "zenuwstelsel"
+              ]
+            },
+            {
+              "rank": 12,
+              "specification_ref": "O2.3, specificatie 3",
+              "endterm_code": "O2",
+              "endterm_label": "O2 · Zelfregulatie van het organisme",
+              "concept_code": "O2.3 Neurale regulatie",
+              "retrieval_score": 8.2703,
+              "matched_terms": [
+                "zenuwstelsel"
+              ]
+            },
+            {
+              "rank": 13,
+              "specification_ref": "O2.3, specificatie 4",
+              "endterm_code": "O2",
+              "endterm_label": "O2 · Zelfregulatie van het organisme",
+              "concept_code": "O2.3 Neurale regulatie",
+              "retrieval_score": 8.2703,
+              "matched_terms": [
+                "zenuwstelsel"
+              ]
+            },
+            {
+              "rank": 14,
+              "specification_ref": "O1.1, specificatie 2",
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.1 Orgaan",
+              "retrieval_score": 7.0534,
+              "matched_terms": [
+                "orgaan"
+              ]
+            },
+            {
+              "rank": 15,
+              "specification_ref": "O1.1, specificatie 3",
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.1 Orgaan",
+              "retrieval_score": 7.0534,
+              "matched_terms": [
+                "orgaan"
+              ]
+            },
+            {
+              "rank": 16,
+              "specification_ref": "O1.1, specificatie 4",
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.1 Orgaan",
+              "retrieval_score": 7.0534,
+              "matched_terms": [
+                "orgaan"
+              ]
+            },
+            {
+              "rank": 17,
+              "specification_ref": "M8.1, specificatie 2",
+              "endterm_code": "M8",
+              "endterm_label": "M8 · Selectie",
+              "concept_code": "M8.1 DNA",
+              "retrieval_score": 6.229,
+              "matched_terms": [
+                "komen",
+                "selectie"
+              ]
+            },
+            {
+              "rank": 18,
+              "specification_ref": "M8.3, specificatie 1",
+              "endterm_code": "M8",
+              "endterm_label": "M8 · Selectie",
+              "concept_code": "M8.3 Recombinatie",
+              "retrieval_score": 6.229,
+              "matched_terms": [
+                "ontstaan",
+                "selectie"
+              ]
+            },
+            {
+              "rank": 19,
+              "specification_ref": "P4.3, specificatie 1",
+              "endterm_code": "P4",
+              "endterm_label": "P4 · Soortvorming",
+              "concept_code": "P4.3 Selectie",
+              "retrieval_score": 6.229,
+              "matched_terms": [
+                "komen",
+                "selectie"
+              ]
+            },
+            {
+              "rank": 20,
+              "specification_ref": "O1.6, specificatie 1",
+              "endterm_code": "O1",
+              "endterm_label": "O1 · Stofwisseling van het organisme",
+              "concept_code": "O1.6 Transport",
+              "retrieval_score": 6.1596,
+              "matched_terms": [
+                "bloedsomloop",
+                "bouw"
+              ]
+            },
+            {
+              "rank": 21,
+              "specification_ref": "M2.1, specificatie 3",
+              "endterm_code": "M2",
+              "endterm_label": "M2 · Stofwisseling van de cel",
+              "concept_code": "M2.1 Homeostase",
+              "retrieval_score": 5.4657,
+              "matched_terms": [
+                "cel",
+                "functies"
+              ]
+            },
+            {
+              "rank": 22,
+              "specification_ref": "M7.1, specificatie 1",
+              "endterm_code": "M7",
+              "endterm_label": "M7 · Erfelijke eigenschap",
+              "concept_code": "M7.1 Erfelijke eigenschap",
+              "retrieval_score": 2.8214,
+              "matched_terms": [
+                "eigenschap"
+              ]
+            },
+            {
+              "rank": 23,
+              "specification_ref": "M8.1, specificatie 1",
+              "endterm_code": "M8",
+              "endterm_label": "M8 · Selectie",
+              "concept_code": "M8.1 DNA",
+              "retrieval_score": 2.3495,
+              "matched_terms": [
+                "selectie"
+              ]
+            },
+            {
+              "rank": 24,
+              "specification_ref": "M8.4, specificatie 1",
+              "endterm_code": "M8",
+              "endterm_label": "M8 · Selectie",
+              "concept_code": "M8.4 Variatie",
+              "retrieval_score": 2.3495,
+              "matched_terms": [
+                "selectie"
+              ]
+            },
+            {
+              "rank": 25,
+              "specification_ref": "P4.3, specificatie 2",
+              "endterm_code": "P4",
+              "endterm_label": "P4 · Soortvorming",
+              "concept_code": "P4.3 Selectie",
+              "retrieval_score": 2.3495,
+              "matched_terms": [
+                "selectie"
+              ]
+            },
+            {
+              "rank": 26,
+              "specification_ref": "O2.1, specificatie 2",
+              "endterm_code": "O2",
+              "endterm_label": "O2 · Zelfregulatie van het organisme",
+              "concept_code": "O2.1 Homeostase",
+              "retrieval_score": 2.2801,
+              "matched_terms": [
+                "bouw"
+              ]
+            },
+            {
+              "rank": 27,
+              "specification_ref": "M2.2, specificatie 2",
+              "endterm_code": "M2",
+              "endterm_label": "M2 · Stofwisseling van de cel",
+              "concept_code": "M2.2 Transport",
+              "retrieval_score": 1.5862,
+              "matched_terms": [
+                "cel"
+              ]
+            },
+            {
+              "rank": 28,
+              "specification_ref": "M3.1, specificatie 1",
+              "endterm_code": "M3",
+              "endterm_label": "M3 · Zelforganisatie van cellen",
+              "concept_code": "M3.1 Genexpressie",
+              "retrieval_score": 1.5862,
+              "matched_terms": [
+                "cel"
+              ]
+            },
+            {
+              "rank": 29,
+              "specification_ref": "M3.2, specificatie 1",
+              "endterm_code": "M3",
+              "endterm_label": "M3 · Zelforganisatie van cellen",
+              "concept_code": "M3.2 Celdifferentiatie",
+              "retrieval_score": 1.5862,
+              "matched_terms": [
+                "cel"
+              ]
+            },
+            {
+              "rank": 30,
+              "specification_ref": "P1.3, specificatie 2",
+              "endterm_code": "P1",
+              "endterm_label": "P1 · Regulatie van ecosystemen",
+              "concept_code": "P1.3 Dynamiek en evenwicht",
+              "retrieval_score": 0,
+              "matched_terms": []
+            }
+          ],
+          "primaryShortlist": [
+            {
+              "specification_ref": "A11",
+              "rationale": "De vraag vraagt om de relatie tussen de vorm (stugger celmembraan/spleetjes) en de functie (verwijderen oude rode bloedcellen) toe te lichten."
+            },
+            {
+              "specification_ref": "O1.1, specificatie 1",
+              "rationale": "De milt is een orgaan en de vraag gaat over de werking van een onderdeel (sinus) binnen dit orgaan."
+            },
+            {
+              "specification_ref": "O1.6, specificatie 1",
+              "rationale": "De vraag raakt aan de bouw en werking van de bloedsomloop/bloedvaten (sinussen) in de milt."
+            }
+          ],
+          "primaryFinal": {
+            "endterm_code": "A11",
+            "endterm_label": "A11 · Vorm-functie denken",
+            "concept_code": "Vorm-functie denken",
+            "specification_ref": "A11",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t."
+          },
+          "independentShortlist": [
+            {
+              "specification_ref": "A11",
+              "endterm_code": "A11",
+              "concept_code": "Vorm-functie denken",
+              "probability": 0.4672
+            },
+            {
+              "specification_ref": "O3.1, specificatie 1",
+              "endterm_code": "O3",
+              "concept_code": "O3.1 Afweer",
+              "probability": 0.0547
+            },
+            {
+              "specification_ref": "A14",
+              "endterm_code": "A14",
+              "concept_code": "Systeemdenken",
+              "probability": 0.0334
+            },
+            {
+              "specification_ref": "O1.6, specificatie 2",
+              "endterm_code": "O1",
+              "concept_code": "O1.6 Transport",
+              "probability": 0.0311
+            },
+            {
+              "specification_ref": "O3.1, specificatie 2",
+              "endterm_code": "O3",
+              "concept_code": "O3.1 Afweer",
+              "probability": 0.0305
+            }
+          ],
+          "independentFinal": {
+            "endterm_code": "A11",
+            "endterm_label": "A11 · Vorm-functie denken",
+            "concept_code": "Vorm-functie denken",
+            "specification_ref": "A11",
+            "mastery_level": "vaardigheid",
+            "mastery_verb": "n.v.t."
+          },
+          "comparison": {
+            "finalAgreement": true,
+            "primaryFinalInLonglist": true,
+            "primaryFinalLonglistRank": 2,
+            "primaryFinalLonglistScore": 19.6838,
+            "independentFinalInLonglist": true,
+            "independentFinalLonglistRank": 2,
+            "primaryFinalInIndependentShortlist": true,
+            "independentFinalInPrimaryShortlist": true,
+            "shortlistOverlap": [
+              "A11"
+            ]
+          }
+        },
+        "issues": [
+          "independent_model_review_failed_or_disagreed",
+          "clef_specification_confidence_low",
+          "clef_answer_alignment_low"
+        ]
+      }
     },
     {
       "id": "ha22t3-q38",
