@@ -2085,7 +2085,7 @@ test("review prompts state the same minimum evidence lengths as deterministic va
   assert.equal(Object.hasOwn(syllabusPrompts.primary, "candidateLonglist"), false);
   assert.equal(Object.hasOwn(syllabusPrompts.reviewer, "candidateLonglist"), false);
   assert.ok(syllabusPrompts.primary.outputSchema.selection_trace.shortlist[0].rationale.includes("20 tekens"));
-  assert.match(syllabusPrompts.system, /validSpecificationChoices.*retrieval.*score.*matched terms/s);
+  assert.match(syllabusPrompts.system, /validSpecificationChoices.*retrieval-rang.*score.*gematchte bewijstermen/s);
   assert.match(syllabusPrompts.system, /laat ze in de modeluitvoer null/);
   assert.deepEqual(
     syllabusPrompts.primary.validSpecificationChoices.map(choice => choice.specification_ref),
