@@ -604,12 +604,38 @@ test("Workers AI catalogue preflight rejects missing or duplicate model entries"
   ]), /ontbreekt of is dubbel/);
 });
 
-test("model response parser accepts raw and fenced JSON", () => {
+test("model response parser accepts raw, fenced JSON and the exact Gemma syllabus tool call", () => {
   assert.deepEqual(parseJsonResponse({ result: { response: '{"ok":true}' } }), { ok: true });
-  assert.deepEqual(parseJsonResponse({ result: { response: '```json\n{"ok":true}\n```' } }), { ok: true });
+  assert.deepEqual(parseJsonResponse({ result: { response: "```json\\n{\"ok\":true}\\n```" } }), { ok: true });
+  const result = { status: "ready", current: { additional_matches: [] } };
+  const payload = {
+    result: {
+      choices: [{
+        finish_reason: "tool_calls",
+        message: {
+          tool_calls: [{
+            id: "call_1",
+            type: "function",
+            function: {
+              name: CLOUDFLARE_SYLLABUS_REVIEW_TOOL_NAME,
+              arguments: JSON.stringify(result)
+            }
+          }]
+        }
+      }]
+    }
+  };
+  assert.deepEqual(parseJsonResponse(payload), result);
+  assert.equal(modelOutputDiagnostics(payload).outputField,
+    "choices[0].message.tool_calls[0].function.arguments");
+  const wrongTool = structuredClone(payload);
+  wrongTool.result.choices[0].message.tool_calls[0].function.name = "other_function";
+  assert.throws(() => parseJsonResponse(wrongTool), /Modeluitvoer ontbreekt/);
+  const multipleTools = structuredClone(payload);
+  multipleTools.result.choices[0].message.tool_calls.push(payload.result.choices[0].message.tool_calls[0]);
+  assert.throws(() => parseJsonResponse(multipleTools), /Modeluitvoer ontbreekt/);
   assert.throws(() => parseJsonResponse({ result: { response: "not json" } }), /geen geldig JSON/);
 });
-
 test("incomplete model JSON is retryable and logs safe output diagnostics without storing the output", () => {
   const payload = {
     result: {
