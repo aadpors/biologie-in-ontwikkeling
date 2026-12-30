@@ -1654,8 +1654,9 @@ export function bindPrimaryReviewIdentity(result, question) {
     questionId: typeof result.questionId === "string" ? result.questionId : null,
     sourceFingerprint: typeof result.sourceFingerprint === "string" ? result.sourceFingerprint : null
   };
-  const matched = modelEcho.questionId === question.questionId &&
-    modelEcho.sourceFingerprint === question.sourceFingerprint;
+  const matched =
+    (!Object.hasOwn(result, "questionId") || modelEcho.questionId === question.questionId) &&
+    (!Object.hasOwn(result, "sourceFingerprint") || modelEcho.sourceFingerprint === question.sourceFingerprint);
   return {
     result: {
       ...result,
