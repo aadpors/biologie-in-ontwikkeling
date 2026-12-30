@@ -46,8 +46,9 @@ export function isRetryableLegacySyllabusPromptMismatch(issues, reviewPromptVers
 
   // Prompt v12 fixed three v11 contract failures. Prompt v13 changes only
   // candidate retrieval coverage; it does not repair substantive v12 Clef
-  // uncertainty, model disagreement or malformed primary output. Keep every
-  // unresolved v12 review terminal instead of spending quota on a blind retry.
+  // uncertainty, model disagreement or malformed primary schema fields. Keep
+  // those v12 findings terminal; pure JSON/transport retries stay separately
+  // governed by isRetryableModelOutputFailure().
   if (version === 12) return false;
   if (version === 11) {
     return issues.every(issue => RETRYABLE_V11_TO_V12_SYLLABUS_ISSUES.has(issue));
