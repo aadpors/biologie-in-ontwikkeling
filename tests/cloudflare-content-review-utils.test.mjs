@@ -2510,6 +2510,67 @@ test("strict CE-2028 response schema requires additional_matches and nested evid
     "The model must not generate operational source identity fields.");
 });
 
+test("strict Gemma tool parameters use only closed objects with every field required", () => {
+  const visit = (node, location = "root") => {
+    if (!node || typeof node !== "object") return;
+    if (node.type === "object") {
+      assert.equal(node.additionalProperties, false, location + " must reject undeclared fields.");
+      const propertyNames = Object.keys(node.properties || {}).sort();
+      assert.deepEqual([...(node.required || [])].sort(), propertyNames,
+        location + " must require every declared field for strict tool calling.");
+      for (const [name, property] of Object.entries(node.properties || {})) {
+        visit(property, location + "." + name);
+      }
+    }
+    if (node.type === "array") visit(node.items, location + "[]");
+    for (const [index, option] of (node.anyOf || []).entries()) {
+      visit(option, location + ".anyOf[" + index + "]");
+    }
+  };
+  visit(CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA);
+});
+
+test("additional CE-2028 matches must include a meaningful standalone-match role", () => {
+  const withSkill = structuredClone(taxonomy);
+  withSkill.levels.havo["2028"].endterms.push({
+    code: "A5", label: "A5 · Onderzoeken", concepts: ["Onderzoeken"]
+  });
+  const result = {
+    status: "ready",
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    current: {
+      endterm_code: "P3",
+      endterm_label: "P3 · Interactie in ecosystemen",
+      concept_code: "P3.2 Duurzame ontwikkeling",
+      rationale: "De vraag vraagt om een inhoudelijke afweging van duurzame productie.",
+      specification_ref: "P3.2, specificatie 1",
+      mastery_level: "beargumenteren",
+      mastery_verb: "Beoordelen",
+      evidence: "Vraag en correctievoorschrift vragen expliciet om een duurzaamheidsargument.",
+      additional_matches: [{
+        endterm_code: "A5",
+        endterm_label: "A5 · Onderzoeken",
+        concept_code: "Onderzoeken",
+        rationale: "De vraag vraagt daarnaast zelfstandig om een onderzoeksmatige keuze.",
+        specification_ref: "A5",
+        mastery_level: "vaardigheid",
+        mastery_verb: "n.v.t.",
+        evidence: "De leerling moet een onderzoeksvraag en aanpak selecteren.",
+        role: "kort"
+      }]
+    },
+    uncertainties: []
+  };
+  const specificationText = havoP3SpecificationText +
+    "\\nSubdomein A5. Onderzoeken\\nSpecificatie\\nDe kandidaat kan in contexten een onderzoek uitvoeren.";
+  const options = { question, taxonomy: withSkill, level: "havo", specificationText };
+  const rejected = validateSyllabusResult(result, options);
+  assert.ok(rejected.errors.includes("additional_1_role_too_short"));
+  result.current.additional_matches[0].role = "Zelfstandige aanvullende vaardigheidstoets";
+  assert.equal(validateSyllabusResult(result, options).valid, true);
+});
+
 test("only pure malformed model-output errors are eligible for automatic requeue", () => {
   const truncated = ["Modeluitvoer is geen geldig JSON-object: Unexpected end of JSON input"];
   const empty = ["Modeluitvoer ontbreekt; uitvoerveld=geen; finish_reason=unknown"];
