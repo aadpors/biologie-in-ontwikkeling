@@ -2365,6 +2365,32 @@ test("trusted source identity replaces model echoes without losing the audit val
   }), /identiteit ontbreekt of ongeldig/);
 });
 
+test("Clef keeps the complete official choice set without receiving the redundant primary longlist", () => {
+  const prompts = reviewPrompts({
+    lane: "syllabus",
+    question: {
+      questionId: question.questionId,
+      sourceFingerprint: question.sourceFingerprint,
+      question: { prompt: "Beoordeel hoe voedselproductie en ecosysteemgevolgen samenhangen." }
+    },
+    group: {
+      exam: { level: "havo", year: 2024, period: 1 },
+      context: { title: "Duurzame voedselproductie", description: "Effecten op ecosystemen." }
+    },
+    taxonomy: reviewTaxonomy,
+    binasIndex: { tables: [] }
+  });
+  assert.equal(Object.hasOwn(prompts.reviewer.state, "candidateLonglist"), false);
+  assert.equal(prompts.reviewer.specificationChoices.length,
+    buildSyllabusSpecificationChoices("havo", reviewTaxonomy).length,
+    "Clef retains every official havo CE-2028 specification choice.");
+  assert.equal(Object.keys(prompts.reviewer.questions.primary_specification.criteria).length,
+    prompts.reviewer.specificationChoices.length,
+    "The complete official option set is still used for independent selection.");
+  assert.ok(Array.isArray(prompts.reviewer.candidateLonglist),
+    "The primary retrieval longlist remains available to the runner for post-hoc miss detection.");
+});
+
 test("strict CE-2028 response schema requires additional_matches and nested evidence fields", () => {
   const current = CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA.properties.current;
   const additional = current.properties.additional_matches;
