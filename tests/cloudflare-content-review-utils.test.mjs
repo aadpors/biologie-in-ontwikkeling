@@ -1736,10 +1736,17 @@ test("Clef specification choice lists are built separately from the official hav
   });
   assert.deepEqual(
     prompts.primary.validSpecificationChoices.map(choice => choice.specification_ref),
-    prompts.primary.candidateLonglist.map(choice => choice.specification_ref),
-    "De primaire keuzeopties moeten exact de longlist volgen."
+    prompts.candidateLonglist.map(choice => choice.specification_ref),
+    "De samengestelde primaire keuzeopties moeten exact de runner-longlist volgen."
   );
   assert.equal(prompts.primary.validSpecificationChoices.length <= 30, true);
+  assert.equal(Object.hasOwn(prompts.primary, "candidateLonglist"), false,
+    "De ruwe tweede longlist wordt niet dubbel naar Gemma gestuurd.");
+  assert.ok(prompts.primary.validSpecificationChoices.every(choice =>
+    Number.isInteger(choice.retrieval?.rank) &&
+    Number.isFinite(choice.retrieval?.score) &&
+    Array.isArray(choice.retrieval?.matched_terms)
+  ), "Elke officiële keuze behoudt de oorspronkelijke retrieval-metadata.");
   assert.equal(prompts.reviewer.specificationChoices.length, havo.length,
     "Clef moet de volledige officiële opties behouden om retrieval-missers onafhankelijk te signaleren.");
   assert.ok(prompts.primary.validMasteryPairs.some(pair =>
@@ -2063,15 +2070,16 @@ test("review prompts state the same minimum evidence lengths as deterministic va
   const syllabusPrompts = reviewPrompts({ lane: "syllabus", question, group, taxonomy: reviewTaxonomy });
   assert.match(syllabusPrompts.primary.outputSchema.current.evidence, /minstens 20 tekens/);
   const expectedLonglistCount = buildSyllabusSpecificationChoices("havo", reviewTaxonomy).length;
-  assert.equal(syllabusPrompts.primary.candidateLonglist.length, expectedLonglistCount);
-  assert.equal(syllabusPrompts.reviewer.candidateLonglist.length, expectedLonglistCount);
-  assert.deepEqual(syllabusPrompts.primary.candidateLonglist, syllabusPrompts.reviewer.candidateLonglist);
+  assert.equal(syllabusPrompts.candidateLonglist.length, expectedLonglistCount);
+  assert.ok(syllabusPrompts.primary.validSpecificationChoices.every(choice => choice.retrieval));
+  assert.equal(Object.hasOwn(syllabusPrompts.primary, "candidateLonglist"), false);
+  assert.equal(Object.hasOwn(syllabusPrompts.reviewer, "candidateLonglist"), false);
   assert.ok(syllabusPrompts.primary.outputSchema.selection_trace.shortlist[0].rationale.includes("20 tekens"));
-  assert.match(syllabusPrompts.system, /candidateLonglist.*shortlist/s);
+  assert.match(syllabusPrompts.system, /validSpecificationChoices.*retrieval.*score.*matched terms/s);
   assert.match(syllabusPrompts.system, /laat ze in de modeluitvoer null/);
   assert.deepEqual(
     syllabusPrompts.primary.validSpecificationChoices.map(choice => choice.specification_ref),
-    syllabusPrompts.primary.candidateLonglist.map(choice => choice.specification_ref)
+    syllabusPrompts.candidateLonglist.map(choice => choice.specification_ref)
   );
   assert.equal(syllabusPrompts.primary.outputSchema.current.mastery_level, null);
   assert.equal(syllabusPrompts.primary.outputSchema.current.mastery_verb, null);
@@ -2470,7 +2478,7 @@ test("trusted source identity replaces model echoes without losing the audit val
   }), /vraagidentiteit ontbreekt of is ongeldig/);
 });
 
-test("Clef keeps the complete official choice set without receiving the redundant primary longlist", () => {
+test("Clef keeps every official choice while primary retrieval metadata stays in one combined Gemma list", () => {
   const prompts = reviewPrompts({
     lane: "syllabus",
     question: {
@@ -2492,8 +2500,12 @@ test("Clef keeps the complete official choice set without receiving the redundan
   assert.equal(Object.keys(prompts.reviewer.questions.primary_specification.criteria).length,
     prompts.reviewer.specificationChoices.length,
     "The complete official option set is still used for independent selection.");
-  assert.ok(Array.isArray(prompts.reviewer.candidateLonglist),
-    "The primary retrieval longlist remains available to the runner for post-hoc miss detection.");
+  assert.equal(typeof prompts.reviewer.state.officialSyllabusRelevantText, "string",
+    "Clef retains its official syllabus evidence text.");
+  assert.ok(Array.isArray(prompts.candidateLonglist),
+    "The primary longlist remains available to the runner for post-hoc miss detection.");
+  assert.ok(prompts.primary.validSpecificationChoices.every(choice => choice.retrieval?.rank),
+    "Gemma receives each retrieval annotation together with its official choice rather than a second metadata list.");
 });
 
 test("strict CE-2028 response schema requires additional_matches and nested evidence fields", () => {
