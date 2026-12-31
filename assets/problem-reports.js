@@ -52,9 +52,11 @@ const form = element("form", "bs-problem-form");
 form.noValidate = true;
 const header = element("div", "bs-problem-header");
 const headingGroup = element("div", "bs-problem-heading");
+const heading = element("h2", "", "Meld een probleem");
+heading.id = "bs-problem-title";
 headingGroup.append(
   element("span", "bs-problem-eyebrow", "BioScope-feedback"),
-  element("h2", "", "Meld een probleem")
+  heading
 );
 const closeButton = element("button", "bs-problem-close", "×");
 closeButton.type = "button";
