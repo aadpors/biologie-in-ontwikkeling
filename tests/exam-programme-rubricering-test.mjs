@@ -25,18 +25,18 @@ function assertOfficialMasteryPair(assignment, term, level, taxonomy, label) {
     expected = { mastery_level: "vaardigheid", mastery_verb: "n.v.t." };
   } else {
     const specificationText = taxonomy.rubriceringGuidance2028?.specificationTextByLevel?.[level]?.content || "";
-    const statement = officialSpecificationStatement(specificationText, assignment.specification_ref);
-    expected = firstOfficialMasteryPair(
-      statement,
+    const references = String(assignment.specification_ref || "").split(";").map(value => value.trim()).filter(Boolean);
+    const officialPairs = references.map(reference => firstOfficialMasteryPair(
+      officialSpecificationStatement(specificationText, reference),
       taxonomy.rubriceringGuidance2028?.masteryLevels?.[level] || {},
       taxonomy.rubriceringGuidance2028?.masteryVerbInterpretation2028 || {}
-    );
+    )).filter(Boolean);
+    expected = officialPairs.find(pair =>
+      pair.mastery_level === assignment.mastery_level &&
+      String(pair.mastery_verb).toLowerCase() === String(assignment.mastery_verb || "").toLowerCase()
+    ) || null;
   }
-  assert.ok(expected, label + ": beheersingsniveau/-werkwoord niet afleidbaar uit de officiële CvTE-specificatie");
-  assert.equal(assignment.mastery_level, expected.mastery_level,
-    label + ": beheersingsniveau wijkt af van de officiële specificatie-interpretatie");
-  assert.equal(assignment.mastery_verb, expected.mastery_verb,
-    label + ": beheersingswerkwoord wijkt af van de officiële specificatie-interpretatie");
+  assert.ok(expected, label + ": beheersingsniveau/-werkwoord past niet bij een van de exacte CvTE-specificaties");
 }
 
 for (const item of rubric.questions) {
