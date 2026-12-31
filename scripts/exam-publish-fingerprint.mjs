@@ -21,7 +21,8 @@ export function calculatePublishedExamFingerprint(
   programmeTaxonomyText = "",
   sourceDocumentOverridesText = "",
   publicationLogicRevision = PUBLICATION_LOGIC_REVISION,
-  contextGroupOverridesText = ""
+  contextGroupOverridesText = "",
+  programmeRubricOverridesText = ""
 ) {
   const sourceExams = [...(learning.exams || [])]
     .filter(exam =>
@@ -50,6 +51,7 @@ export function calculatePublishedExamFingerprint(
       files: publishedFiles,
       rubricSha: gitBlobSha(rubricText),
       programmeRubricSha: gitBlobSha(programmeRubricText),
+      ...(programmeRubricOverridesText ? { programmeRubricOverridesSha: gitBlobSha(programmeRubricOverridesText) } : {}),
       programmeTaxonomySha: gitBlobSha(programmeTaxonomyText),
       contextTitlesSha: gitBlobSha(contextTitlesText),
       sourceDocumentOverridesSha: gitBlobSha(sourceDocumentOverridesText),
@@ -77,15 +79,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const programmeTaxonomyPath = path.resolve(process.argv[6] || "examenverwerker/0.19/rubricering-taxonomy.json");
   const sourceDocumentOverridesPath = path.resolve(process.argv[7] || "scripts/exam-source-document-overrides.json");
   const contextGroupOverridesPath = path.resolve(process.argv[8] || "scripts/exam-context-group-overrides.json");
+  const programmeRubricOverridesPath = path.resolve("scripts/exam-programme-rubricering-overrides.json");
   const rubricText = fs.readFileSync(rubricPath, "utf8");
   const contextTitlesText = fs.readFileSync(contextTitlesPath, "utf8");
   const programmeRubricText = fs.readFileSync(programmeRubricPath, "utf8");
   const programmeTaxonomyText = fs.readFileSync(programmeTaxonomyPath, "utf8");
   const sourceDocumentOverridesText = fs.readFileSync(sourceDocumentOverridesPath, "utf8");
   const contextGroupOverridesText = fs.readFileSync(contextGroupOverridesPath, "utf8");
+  const programmeRubricOverridesText = fs.readFileSync(programmeRubricOverridesPath, "utf8");
   const result = calculatePublishedExamFingerprint(
     manifest, learning, rubricText, contextTitlesText, programmeRubricText, programmeTaxonomyText,
-    sourceDocumentOverridesText, PUBLICATION_LOGIC_REVISION, contextGroupOverridesText
+    sourceDocumentOverridesText, PUBLICATION_LOGIC_REVISION, contextGroupOverridesText, programmeRubricOverridesText
   );
   process.stdout.write(JSON.stringify({
     publishedFingerprint: result.publishedFingerprint,
