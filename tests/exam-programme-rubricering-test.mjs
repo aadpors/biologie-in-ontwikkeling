@@ -2,12 +2,16 @@ import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { firstOfficialMasteryPair, officialSpecificationStatement } from "../scripts/cloudflare-content-review-utils.mjs";
+import { applyExamProgrammeRubricOverrides } from "../scripts/exam-programme-rubricering-overrides.mjs";
 
 const sourceRoot = path.resolve(process.argv[2] || "../examenverwerker-source/examenverwerker/0.19/synced-data");
 const manifest = JSON.parse(fs.readFileSync(path.join(sourceRoot, "sync-manifest.json"), "utf8"));
 const learning = JSON.parse(fs.readFileSync(path.join(sourceRoot, "learning", "examenverwerker-leerdataset.json"), "utf8"));
 const taxonomy = JSON.parse(fs.readFileSync("examenverwerker/0.19/rubricering-taxonomy.json", "utf8"));
-const rubric = JSON.parse(fs.readFileSync("scripts/exam-programme-rubricering.json", "utf8"));
+const rubric = applyExamProgrammeRubricOverrides(
+  JSON.parse(fs.readFileSync("scripts/exam-programme-rubricering.json", "utf8")),
+  JSON.parse(fs.readFileSync("scripts/exam-programme-rubricering-overrides.json", "utf8"))
+);
 
 assert.equal(rubric.schemaVersion, 1, "Onbekende programmarubriceringsversie");
 assert.ok(Array.isArray(rubric.questions), "De programmarubricering heeft geen vragen");
