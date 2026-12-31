@@ -8,10 +8,28 @@ const fs = require("node:fs");
   const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
   const mockModule = [
     "export function createClient() {",
-    "  return { from(table) { return { insert(payload) { window.__problemReportWrites = window.__problemReportWrites || []; window.__problemReportWrites.push({ table, payload }); return Promise.resolve({ error: null }); } }; } };",
+    "  return { functions: { invoke(name, options) { window.__problemReportWrites = window.__problemReportWrites || []; window.__problemReportWrites.push({ name, body: options.body }); return Promise.resolve({ data: { ok: true }, error: null }); } } };",
     "}"
   ].join("\n");
   const errors = [];
+  await page.addInitScript(() => {
+    let nextId = 0;
+    const widgets = new Map();
+    window.turnstile = {
+      render(container, options) {
+        const id = ++nextId;
+        widgets.set(id, options);
+        window.__turnstileOptions = { sitekey: options.sitekey, action: options.action };
+        queueMicrotask(() => options.callback("test-turnstile-token-" + id));
+        return id;
+      },
+      reset(id) {
+        const options = widgets.get(id);
+        window.__turnstileResets = (window.__turnstileResets || 0) + 1;
+        if (options) queueMicrotask(() => options.callback("test-turnstile-token-" + id + "-r" + window.__turnstileResets));
+      }
+    };
+  });
   page.on("pageerror", error => errors.push(error.message));
   try {
     await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm", route => route.fulfill({
@@ -21,30 +39,38 @@ const fs = require("node:fs");
     await page.goto("http://127.0.0.1:8000/tests/fixtures/problem-reports.html?oefenen=private-access-code", { waitUntil: "networkidle" });
     const stylesheetHref = await page.locator('link[href*="problem-reports.css"]').getAttribute("href");
     assert.match(stylesheetHref, /\/assets\/css\/problem-reports\.css$/);
+
     await page.getByRole("button", { name: "Meld een probleem", exact: true }).click();
     assert.equal(await page.locator(".bs-problem-dialog").isVisible(), true);
+    await page.waitForFunction(() => window.__turnstileOptions?.action === "problem_report");
+    assert.equal(await page.evaluate(() => window.__turnstileOptions.sitekey), "1x00000000000000000000AA");
     await page.locator("#bs-problem-category").selectOption("technical_issue");
     await page.locator("#bs-problem-description").fill("De bronlink opent niet wanneer ik erop klik.");
+    await page.waitForFunction(() => !document.querySelector(".bs-problem-submit").disabled);
     await page.locator(".bs-problem-submit").click();
     await page.waitForFunction(() => window.__problemReportWrites?.length === 1);
     const pageReport = await page.evaluate(() => window.__problemReportWrites[0]);
-    assert.equal(pageReport.table, "bioscope_problem_reports");
-    assert.equal(pageReport.payload.report_origin, "page");
-    assert.equal(pageReport.payload.page_key, "other");
-    assert.equal(pageReport.payload.page_path, "/tests/fixtures/problem-reports.html");
-    assert.equal(Object.hasOwn(pageReport.payload, "access_code"), false);
-    assert.equal(Object.hasOwn(pageReport.payload, "user_id"), false);
-    assert.equal(Object.hasOwn(pageReport.payload, "learner_answer"), false);
+    assert.equal(pageReport.name, "bioscope-submit-problem-report");
+    assert.equal(pageReport.body.report_origin, "page");
+    assert.equal(pageReport.body.page_key, "other");
+    assert.equal(pageReport.body.page_path, "/tests/fixtures/problem-reports.html");
+    assert.equal(pageReport.body.turnstileToken, "test-turnstile-token-1");
+    assert.equal(Object.hasOwn(pageReport.body, "access_code"), false);
+    assert.equal(Object.hasOwn(pageReport.body, "user_id"), false);
+    assert.equal(Object.hasOwn(pageReport.body, "learner_answer"), false);
+    assert.ok(await page.evaluate(() => window.__turnstileResets >= 1), "Na verzending moet het Turnstile-token worden gereset.");
+    assert.equal(await page.locator(".bs-problem-submit").isDisabled(), true, "Een verzonden melding mag niet dubbel worden verstuurd.");
     await page.screenshot({ path: "artifacts/problem-report-page-form.png", fullPage: true });
 
     await page.locator(".bs-problem-close").click();
     await page.locator(".bs-problem-question-trigger").click();
+    await page.waitForFunction(() => !document.querySelector(".bs-problem-submit").disabled);
     assert.match(await page.locator(".bs-problem-context").innerText(), /vraag 4/i);
     await page.locator("#bs-problem-category").selectOption("content_error");
     await page.locator("#bs-problem-description").fill("De bronverwijzing bij deze examenvraag ontbreekt.");
     await page.locator(".bs-problem-submit").click();
     await page.waitForFunction(() => window.__problemReportWrites?.length === 2);
-    const questionReport = await page.evaluate(() => window.__problemReportWrites[1].payload);
+    const questionReport = await page.evaluate(() => window.__problemReportWrites[1].body);
     assert.equal(questionReport.report_origin, "question");
     assert.equal(questionReport.question_id, "havo-2025-t1-q04");
     assert.equal(questionReport.question_number, 4);
@@ -53,6 +79,7 @@ const fs = require("node:fs");
     assert.equal(questionReport.exam_period, 1);
     assert.equal(questionReport.context_label, "Celbiologie · Stofwisseling");
     assert.equal(questionReport.page_path, "/tests/fixtures/problem-reports.html");
+    assert.ok(questionReport.turnstileToken.startsWith("test-turnstile-token-"));
     await page.screenshot({ path: "artifacts/problem-report-question-form.png", fullPage: true });
 
     await page.setViewportSize({ width: 390, height: 844 });
@@ -67,6 +94,7 @@ const fs = require("node:fs");
     console.log(JSON.stringify({ result: "PASS", checks: [
       "page-level reporting and dialog",
       "question-level reporting and exam metadata",
+      "Turnstile widget action and one-use token reset",
       "URL query/access-code exclusion",
       "no learner identity or answer fields",
       "mobile dialog fit",

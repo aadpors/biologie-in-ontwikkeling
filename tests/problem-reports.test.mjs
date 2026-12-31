@@ -3,19 +3,26 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 const migration = fs.readFileSync("supabase/migrations/20261231170000_bioscope_problem_reports.sql", "utf8");
+const rateLimitMigration = fs.readFileSync("supabase/migrations/20261231180000_bioscope_problem_report_rate_limit.sql", "utf8");
 const reporter = fs.readFileSync("assets/problem-reports.js", "utf8");
+const edge = fs.readFileSync("supabase/functions/bioscope-submit-problem-report/index.ts", "utf8");
 const analytics = fs.readFileSync("assets/site-analytics.js", "utf8");
 const admin = fs.readFileSync("beheer/index.html", "utf8");
+const config = fs.readFileSync("supabase/config.jsonc", "utf8");
+const sitekeyConfig = fs.readFileSync("assets/problem-reports-config.js", "utf8");
 
-test("problem report storage keeps public submission separate from admin review", () => {
+test("problem report storage is readable only by admins and writable only by the backend", () => {
   assert.match(migration, /create table if not exists public\.bioscope_problem_reports/i);
   assert.match(migration, /enable row level security/i);
-  assert.match(migration, /for insert\s+to anon, authenticated/i);
   assert.match(migration, /for select\s+to authenticated/i);
   assert.match(migration, /app_metadata.*role.*admin/s);
   assert.match(migration, /for update\s+to authenticated/i);
   assert.match(migration, /revoke all on table public\.bioscope_problem_reports from public, anon, authenticated/i);
-  assert.doesNotMatch(migration, /grant select .* to anon/i);
+  assert.match(migration, /grant insert \([\s\S]*?\) on public\.bioscope_problem_reports to service_role/i);
+  assert.ok(migration.includes(") on public.bioscope_problem_reports to service_role;"));
+  assert.ok(!migration.includes(") on public.bioscope_problem_reports to anon;"));
+  assert.ok(!migration.includes(") on public.bioscope_problem_reports to authenticated;"))
+  assert.doesNotMatch(migration, /Public can submit BioScope problem reports/i);
   assert.doesNotMatch(migration, /ip_address|email|user_id|learner_answer|session_id/i);
 });
 
@@ -23,7 +30,10 @@ test("public feedback does not collect URL query strings or learner data", () =>
   assert.match(reporter, /page_path: location\.pathname/);
   assert.doesNotMatch(reporter, /location\.(?:search|hash|href)/);
   assert.doesNotMatch(reporter, /learner_answer|answer_text|email|user_id|session_id|navigator\.userAgent/i);
-  assert.match(reporter, /\.from\("bioscope_problem_reports"\)\.insert/);
+  assert.match(reporter, /functions\.invoke\("bioscope-submit-problem-report"/);
+  assert.doesNotMatch(reporter, /\.from\("bioscope_problem_reports"\)\.insert/);
+  assert.match(reporter, /turnstile\.render/);
+  assert.match(reporter, /turnstile\.reset/);
   assert.match(reporter, /heading\.id = "bs-problem-title"/);
   assert.match(reporter, /stylesheet\.href = new URL\("css\/problem-reports\.css", assetRoot\)\.href/);
   assert.match(reporter, /\.bs-problem-question-trigger/);
@@ -49,5 +59,35 @@ test("admin review panel is wired to the existing protected admin session", () =
   assert.match(admin, /loadProblemReports\(\)/);
   assert.match(admin, /bioscope_problem_reports/);
   assert.match(admin, /problem-report-status-filter/);
-  assert.match(admin, /loadProblemReports\(\)/);
+});
+
+test("the Edge Function requires Turnstile, trusted host and server-side validation", () => {
+  assert.match(edge, /siteverify/);
+  assert.match(edge, /result\?\.success !== true/);
+  assert.match(edge, /result\.hostname === expectedHostname/);
+  assert.match(edge, /result\.action === "problem_report"/);
+  assert.match(edge, /cf-connecting-ip/);
+  assert.doesNotMatch(edge, /headers\.get\(["']x-forwarded-for["']\)/i);
+  assert.match(edge, /consume_bioscope_problem_report_slot/);
+  assert.match(edge, /bioscope_problem_reports/);
+  const parseable = edge.split("\n").filter(line => !line.trim().startsWith("import ")).join("\n");
+  assert.doesNotThrow(() => new Function(parseable));
+});
+
+test("the rate limiter stores only HMAC hashes and enforces classroom-friendly ceilings", () => {
+  assert.match(rateLimitMigration, /create table if not exists bioscope_private\.problem_report_attempts/);
+  assert.match(rateLimitMigration, /enable row level security/i);
+  assert.match(rateLimitMigration, /revoke all on bioscope_private\.problem_report_attempts from public, anon, authenticated/i);
+  assert.ok(!rateLimitMigration.includes(" on bioscope_private.problem_report_attempts to service_role;"));
+  assert.match(rateLimitMigration, /v_recent_count >= 40 or v_daily_count >= 200/);
+  assert.match(rateLimitMigration, /interval '24 hours'/);
+  assert.match(rateLimitMigration, /revoke all on function public\.consume_bioscope_problem_report_slot\(text\) from public, anon, authenticated/i);
+  assert.match(rateLimitMigration, /grant execute on function public\.consume_bioscope_problem_report_slot\(text\) to service_role/i);
+});
+
+test("the public submit function is configured without JWT but uses server-side bot verification", () => {
+  assert.match(config, /"bioscope-submit-problem-report"\s*:\s*\{\s*"verify_jwt"\s*:\s*false\s*\}/);
+  assert.match(sitekeyConfig, /PROBLEM_REPORTS_TURNSTILE_SITE_KEY = ""/);
+  assert.match(edge, /CLOUDFLARE_TURNSTILE_SECRET_KEY/);
+  assert.match(edge, /HOSTED_EDGE_RUNTIME && TURNSTILE_SECRET === TURNSTILE_TEST_SECRET/);
 });

@@ -28,6 +28,9 @@
     "bioscope-learner-login": {
       "verify_jwt": false
     },
+    "bioscope-submit-problem-report": {
+      "verify_jwt": false
+    },
     "bioscope-practice-set-message-notification": {
       "verify_jwt": true
     }

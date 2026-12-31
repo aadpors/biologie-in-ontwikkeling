@@ -14,9 +14,9 @@ De tabel `public.bioscope_problem_reports` is de centrale inbox voor inhoudelijk
 
 ## Privacy en toegang
 
-- Publieke bezoekers mogen uitsluitend een nieuwe melding invoegen.
+- Bezoekers kunnen alleen via de publieke Edge Function een melding indienen nadat de Turnstile-token server-side is goedgekeurd. De browser heeft geen rechtstreeks INSERT-recht op de meldingentabel.
 - Alleen een permanente BioScope-admin met server-beheerde `app_metadata.role=admin` mag meldingen lezen en bijwerken.
-- De database slaat geen leerlingnaam, e-mailadres, account-ID, IP-adres, apparaat-ID, browser-user-agent, leerlingantwoord, chatbericht of URL-query/hash op.
+- De meldingstabel slaat geen leerlingnaam, e-mailadres, account-ID, onversleuteld IP-adres, apparaat-ID, browser-user-agent, leerlingantwoord, chatbericht of URL-query/hash op. Voor de tijdelijke snelheidslimiet wordt apart een HMAC-hash van het door Cloudflare aangeleverde IP-adres bewaard; deze wordt na 24 uur bij de volgende inzending opgeschoond.
 - Bij oefensets wordt alleen het pad van de pagina opgeslagen; toegangscodes en andere queryparameters worden uitgesloten.
 - De meldfunctie ondersteunt geen bestanden of screenshots. Vraag melders geen persoonsgegevens in het vrije tekstveld op te nemen.
 
@@ -27,3 +27,22 @@ De tabel wordt bij een verbeterronde geraadpleegd; meldingen starten geen automa
 ## Interpretatie van herhaalde meldingen
 
 Het aantal meldingen bij een vraag telt inzendingen, niet unieke leerlingen. Omdat de melding bewust geen melder-ID opslaat, kan BioScope niet vaststellen of meldingen van verschillende personen afkomstig zijn. Gebruik herhaling daarom als prioriteitssignaal, niet als bewijs van onafhankelijke bevestiging.
+
+## Spam- en misbruikbeveiliging
+
+Meldingen lopen niet rechtstreeks via de browser naar de databasetabel. De browser roept de publieke Edge Function `bioscope-submit-problem-report` aan. Die function:
+
+- weigert Origins buiten de expliciete BioScope-hostnamen;
+- eist een geldige Cloudflare Turnstile-token en controleert server-side de Siteverify-uitkomst, hostname en action `problem_report`;
+- gebruikt het door de Cloudflare-edge aangeleverde `CF-Connecting-IP` voor de limiter; caller-supplied `X-Forwarded-For` wordt niet vertrouwd;
+- bewaart alleen een HMAC-SHA-256-hash van dat adres, nooit het ruwe IP-adres;
+- staat maximaal 40 geslaagde meldingen per 15 minuten en 200 per 24 uur per verbinding toe;
+- slaat het Turnstile-token niet op. De rate-limitregels ouder dan 24 uur worden bij een volgende inzending uit de private tabel opgeschoond.
+
+De aparte limiettabel staat in het niet-blootgestelde schema `bioscope_private`. Alleen de service role mag de limiter gebruiken. Anonieme en aangemelde browserrollen hebben geen INSERT-recht op de meldingentabel en kunnen de limiter niet aanroepen.
+
+## Vrijgavevoorwaarden
+
+De publieke sitekey is nog bewust leeg in `assets/problem-reports-config.js`. Voor een productie-uitrol moet eerst een Cloudflare Turnstile-widget worden aangemaakt voor de definitieve BioScope-hostnaam. De publieke sitekey wordt daarna in het configbestand gezet; de bijbehorende geheime sleutel wordt uitsluitend als Supabase Function Secret `CLOUDFLARE_TURNSTILE_SECRET_KEY` opgeslagen. Gebruik nooit de officiële testkeys in productie.
+
+Zolang één van deze configuratiegegevens ontbreekt, weigert de Edge Function de inzending (fail closed). De testsecret en testmodus worden uitsluitend in de tijdelijke omgeving van de lokale CI-test geladen. De database-migraties en Edge Function in deze PR zijn alleen bronbestanden; ze zijn niet op productie toegepast of gedeployed.

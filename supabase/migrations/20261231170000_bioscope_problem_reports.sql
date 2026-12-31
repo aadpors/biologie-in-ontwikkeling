@@ -57,24 +57,14 @@ create index if not exists bioscope_problem_reports_question_idx
 alter table public.bioscope_problem_reports enable row level security;
 
 revoke all on table public.bioscope_problem_reports from public, anon, authenticated;
-grant insert (
-  category, description, page_key, page_path, page_title, report_origin,
-  question_id, question_number, exam_level, exam_year, exam_period, context_label
-) on public.bioscope_problem_reports to anon, authenticated;
 grant select on public.bioscope_problem_reports to authenticated;
 grant update (status, admin_note, updated_at, resolved_at)
   on public.bioscope_problem_reports to authenticated;
-
-drop policy if exists "Public can submit BioScope problem reports" on public.bioscope_problem_reports;
-create policy "Public can submit BioScope problem reports"
-  on public.bioscope_problem_reports
-  for insert
-  to anon, authenticated
-  with check (
-    category in ('content_error','unclear_content','technical_issue','image_or_source','other')
-    and page_key in ('home','practice','teacher','shared_practice','teacher_report','conversation','other')
-    and report_origin in ('page','question')
-  );
+grant select on public.bioscope_problem_reports to service_role;
+grant insert (
+  category, description, page_key, page_path, page_title, report_origin,
+  question_id, question_number, exam_level, exam_year, exam_period, context_label
+) on public.bioscope_problem_reports to service_role;
 
 drop policy if exists "Permanent BioScope admins can read problem reports" on public.bioscope_problem_reports;
 create policy "Permanent BioScope admins can read problem reports"

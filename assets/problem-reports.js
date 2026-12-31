@@ -1,4 +1,5 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+import { PROBLEM_REPORTS_TURNSTILE_SITE_KEY } from "./problem-reports-config.js";
 
 const SUPABASE_URL = "https://xhlkjruauimxrjyvqiac.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt";
@@ -65,6 +66,12 @@ header.append(headingGroup, closeButton);
 const intro = element("p", "bs-problem-intro", "Beschrijf wat er niet klopt of niet werkt. BioScope voegt de pagina- en vraaggegevens automatisch toe.");
 const context = element("p", "bs-problem-context");
 context.setAttribute("aria-live", "polite");
+const turnstileContainer = element("div", "bs-problem-turnstile");
+turnstileContainer.id = "bs-problem-turnstile";
+const turnstileHelper = element("p", "bs-problem-turnstile-helper", "Rond de botcontrole af voordat je de melding verstuurt.");
+const turnstileSiteKey = String(
+  window.__BIOSCOPE_PROBLEM_REPORTS_CONFIG__?.turnstileSiteKey || PROBLEM_REPORTS_TURNSTILE_SITE_KEY || ""
+).trim();
 
 const categoryLabel = element("label", "bs-problem-label", "Wat voor probleem wil je melden?");
 categoryLabel.htmlFor = "bs-problem-category";
@@ -105,7 +112,7 @@ cancelButton.type = "button";
 const submitButton = element("button", "bs-problem-submit", "Melding versturen");
 submitButton.type = "submit";
 actions.append(cancelButton, submitButton);
-form.append(header, intro, context, categoryLabel, category, descriptionLabel, description, helper, honeypotWrap, status, actions);
+form.append(header, intro, context, turnstileContainer, turnstileHelper, categoryLabel, category, descriptionLabel, description, helper, honeypotWrap, status, actions);
 dialog.append(form);
 document.body.append(dialog);
 
@@ -117,6 +124,10 @@ document.body.append(pageButton);
 
 let currentQuestion = null;
 let sending = false;
+let turnstileWidgetId = null;
+let turnstileToken = "";
+let turnstileScriptPromise = null;
+let reportSubmitted = false;
 
 function describeContext(questionCard) {
   if (!questionCard) return "Pagina: " + (document.title || "BioScope");
@@ -127,20 +138,85 @@ function describeContext(questionCard) {
   return label + " · " + questionId;
 }
 
+function setReportStatus(message, kind = "") {
+  status.textContent = message;
+  status.className = "bs-problem-status" + (kind ? " is-" + kind : "");
+}
+function onTurnstileToken(token) {
+  turnstileToken = typeof token === "string" ? token : "";
+  submitButton.disabled = !turnstileToken || sending || reportSubmitted;
+  if (turnstileToken && status.classList.contains("is-error")) setReportStatus("");
+}
+function ensureTurnstileScript() {
+  if (window.turnstile) return Promise.resolve();
+  if (turnstileScriptPromise) return turnstileScriptPromise;
+  turnstileScriptPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.defer = true;
+    script.onload = () => window.turnstile ? resolve() : reject(new Error("Turnstile API ontbreekt."));
+    script.onerror = () => reject(new Error("Turnstile kon niet worden geladen."));
+    document.head.append(script);
+  });
+  return turnstileScriptPromise;
+}
+async function prepareTurnstile() {
+  turnstileToken = "";
+  submitButton.disabled = true;
+  if (!turnstileSiteKey) {
+    setReportStatus("De botcontrole is nog niet ingericht. Meldingen versturen is daarom tijdelijk uitgeschakeld.", "error");
+    return;
+  }
+  try {
+    await ensureTurnstileScript();
+    const options = {
+      sitekey: turnstileSiteKey,
+      action: "problem_report",
+      callback: onTurnstileToken,
+      "expired-callback": () => {
+        turnstileToken = "";
+        submitButton.disabled = true;
+        setReportStatus("De botcontrole is verlopen. Voer de controle opnieuw uit.", "error");
+      },
+      "error-callback": () => {
+        turnstileToken = "";
+        submitButton.disabled = true;
+        setReportStatus("De botcontrole kon niet worden afgerond. Probeer het opnieuw.", "error");
+      }
+    };
+    if (turnstileWidgetId === null) {
+      turnstileWidgetId = window.turnstile.render(turnstileContainer, options);
+    } else {
+      window.turnstile.reset(turnstileWidgetId);
+    }
+  } catch {
+    turnstileScriptPromise = null;
+    setReportStatus("De botcontrole kon niet worden geladen. Probeer het later opnieuw.", "error");
+  }
+}
+
 function openReport(questionCard = null) {
   currentQuestion = questionCard;
   form.reset();
+  reportSubmitted = false;
+  turnstileToken = "";
   status.textContent = "";
   status.className = "bs-problem-status";
-  submitButton.disabled = false;
+  submitButton.disabled = true;
   submitButton.textContent = "Melding versturen";
   context.textContent = describeContext(questionCard);
   if (typeof dialog.showModal === "function") dialog.showModal();
   else dialog.setAttribute("open", "");
   description.focus();
+  prepareTurnstile();
 }
 
 function closeReport() {
+  if (turnstileWidgetId !== null && window.turnstile) {
+    turnstileToken = "";
+    window.turnstile.reset(turnstileWidgetId);
+  }
   if (typeof dialog.close === "function" && dialog.open) dialog.close();
   else dialog.removeAttribute("open");
 }
@@ -179,36 +255,44 @@ form.addEventListener("submit", async event => {
   if (sending) return;
   const body = description.value.trim();
   if (body.length < 10 || body.length > 3000) {
-    status.textContent = "Beschrijf het probleem in minimaal 10 en maximaal 3000 tekens.";
-    status.className = "bs-problem-status is-error";
+    setReportStatus("Beschrijf het probleem in minimaal 10 en maximaal 3000 tekens.", "error");
     description.focus();
     return;
   }
   if (honeypot.value.trim()) {
-    status.textContent = "Bedankt. Je melding is ontvangen.";
-    status.className = "bs-problem-status is-success";
+    setReportStatus("Bedankt. Je melding is ontvangen.", "success");
     submitButton.disabled = true;
+    return;
+  }
+  if (!turnstileToken) {
+    setReportStatus("Rond eerst de botcontrole af.", "error");
     return;
   }
   sending = true;
   submitButton.disabled = true;
   submitButton.textContent = "Versturen…";
-  status.textContent = "De melding wordt verstuurd…";
-  status.className = "bs-problem-status";
+  setReportStatus("De melding wordt verstuurd…");
   try {
-    const { error } = await supabase.from("bioscope_problem_reports").insert(pageMetadata(currentQuestion));
-    if (error) throw error;
-    status.textContent = "Bedankt. Je melding is ontvangen en wordt meegenomen in de kwaliteitscontrole.";
-    status.className = "bs-problem-status is-success";
+    const { data, error } = await supabase.functions.invoke("bioscope-submit-problem-report", {
+      body: { ...pageMetadata(currentQuestion), turnstileToken }
+    });
+    if (error || data?.ok !== true) throw error || new Error("Melding niet bevestigd.");
+    reportSubmitted = true;
+    setReportStatus("Bedankt. Je melding is ontvangen en wordt meegenomen in de kwaliteitscontrole.", "success");
     submitButton.textContent = "Verstuurd";
   } catch (error) {
-    console.warn("BioScope-probleemmelding kon niet worden opgeslagen:", error);
-    status.textContent = "Versturen is nu niet gelukt. Probeer het later opnieuw.";
-    status.className = "bs-problem-status is-error";
-    submitButton.disabled = false;
+    console.warn("BioScope-probleemmelding kon niet worden opgeslagen:", error?.message || "Onbekende fout");
+    setReportStatus("Versturen is nu niet gelukt. Controleer de botcontrole en probeer het opnieuw.", "error");
     submitButton.textContent = "Opnieuw proberen";
   } finally {
     sending = false;
+    if (turnstileWidgetId !== null && window.turnstile) {
+      turnstileToken = "";
+      submitButton.disabled = true;
+      window.turnstile.reset(turnstileWidgetId);
+    } else {
+      submitButton.disabled = true;
+    }
   }
 });
 
