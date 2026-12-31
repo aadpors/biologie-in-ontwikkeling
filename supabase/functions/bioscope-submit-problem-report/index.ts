@@ -5,6 +5,7 @@ const SUPABASE_URL = (Deno.env.get("SUPABASE_URL") || "").replace(/\/$/, "");
 const HOSTED_EDGE_RUNTIME = Boolean(Deno.env.get("SB_REGION"));
 const TURNSTILE_SECRET = (Deno.env.get("CLOUDFLARE_TURNSTILE_SECRET_KEY") || "").trim();
 const TURNSTILE_TEST_SECRET = "1x0000000000000000000000000000000AA";
+const TURNSTILE_TEST_TOKEN = "XXXX.DUMMY.TOKEN.XXXX";
 const LOCAL_TURNSTILE_TEST_MODE =
   !HOSTED_EDGE_RUNTIME &&
   Deno.env.get("BIOSCOPE_TURNSTILE_TEST_MODE") === "true" &&
@@ -144,9 +145,12 @@ async function verifyTurnstile(token, ip, expectedHostname) {
 
   if (result?.success !== true) return { ok: false, unavailable: false };
   if (LOCAL_TURNSTILE_TEST_MODE) {
-    // Cloudflare's documented test secret returns hostname=example.com without
-    // an action claim. This exception is local-only and cannot weaken production.
-    return { ok: result.hostname === "example.com" };
+    // Cloudflare's documented test keys use one fixed dummy token and return
+    // hostname=example.com without an action claim. Restrict the local-only
+    // shortcut to that exact token so arbitrary strings never pass CI.
+    return {
+      ok: token === TURNSTILE_TEST_TOKEN && result.hostname === "example.com"
+    };
   }
   return {
     ok: result.hostname === expectedHostname && result.action === "problem_report"
