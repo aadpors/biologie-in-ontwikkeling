@@ -23,3 +23,7 @@ De tabel `public.bioscope_problem_reports` is de centrale inbox voor inhoudelijk
 ## Belangrijke beperking
 
 De tabel wordt bij een verbeterronde geraadpleegd; meldingen starten geen automatische of achtergrondmatige codewijzigingen. Iedere melding moet inhoudelijk worden beoordeeld voordat er iets wordt aangepast.
+
+## Interpretatie van herhaalde meldingen
+
+Het aantal meldingen bij een vraag telt inzendingen, niet unieke leerlingen. Omdat de melding bewust geen melder-ID opslaat, kan BioScope niet vaststellen of meldingen van verschillende personen afkomstig zijn. Gebruik herhaling daarom als prioriteitssignaal, niet als bewijs van onafhankelijke bevestiging.
