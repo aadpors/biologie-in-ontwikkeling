@@ -36,6 +36,7 @@ import {
   validateCloudflareModelSchema
 } from "./cloudflare-content-review-utils.mjs";
 import { collectExamPdfSearchText, searchExamPdfPages } from "./exam-pdf-d1.mjs";
+import { applyExamProgrammeRubricOverrides } from "./exam-programme-rubricering-overrides.mjs";
 
 const ROOT = process.cwd();
 const DEFAULTS = {
@@ -459,7 +460,10 @@ async function main() {
 
   const manifest = readJson(path.join(ROOT, "ai-exam-bundles/manifest.json"), "AI-bronmanifest");
   const binasProgress = readJson(path.join(ROOT, "ai-exam-bundles/binas-review-progress.json"), "BiNaS-voortgang");
-  const rubric = readJson(path.join(ROOT, "scripts/exam-programme-rubricering.json"), "CE-rubricering");
+  const rubric = applyExamProgrammeRubricOverrides(
+    readJson(path.join(ROOT, "scripts/exam-programme-rubricering.json"), "CE-rubricering"),
+    readJson(path.join(ROOT, "scripts/exam-programme-rubricering-overrides.json"), "CE-rubriceringscorrecties")
+  );
   const taxonomy = readJson(path.join(ROOT, "examenverwerker/0.19/rubricering-taxonomy.json"), "CvTE-taxonomie");
   const binasIndex = readJson(path.join(ROOT, "ai-exam-bundles/binas-reference-index.json"), "BiNaS-index");
   const reviewLedgerPath = path.join(ROOT, "ai-exam-bundles/cloudflare-ai-review-ledger.json");
