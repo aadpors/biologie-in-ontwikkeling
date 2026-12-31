@@ -19,6 +19,8 @@ const fs = require("node:fs");
       headers: { "Access-Control-Allow-Origin": "*" }, body: mockModule
     }));
     await page.goto("http://127.0.0.1:8000/tests/fixtures/problem-reports.html?oefenen=private-access-code", { waitUntil: "networkidle" });
+    const stylesheetHref = await page.locator('link[href*="problem-reports.css"]').getAttribute("href");
+    assert.match(stylesheetHref, /\/assets\/css\/problem-reports\.css$/);
     await page.getByRole("button", { name: "Meld een probleem", exact: true }).click();
     assert.equal(await page.locator(".bs-problem-dialog").isVisible(), true);
     await page.locator("#bs-problem-category").selectOption("technical_issue");

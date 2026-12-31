@@ -27,7 +27,16 @@ const filename = location.pathname.split("/").filter(Boolean).at(-1) || "index.h
 const pageKey = pageKeys[filename] || "other";
 const stylesheet = document.createElement("link");
 stylesheet.rel = "stylesheet";
-stylesheet.href = "./assets/css/problem-reports.css";
+const loaderScript = [...document.scripts].find(script => {
+  try {
+    const path = new URL(script.src, document.baseURI).pathname;
+    return path.endsWith("/problem-reports.js") || path.endsWith("/site-analytics.js");
+  } catch {
+    return false;
+  }
+});
+const assetRoot = loaderScript ? new URL(".", loaderScript.src) : new URL("./assets/", document.baseURI);
+stylesheet.href = new URL("css/problem-reports.css", assetRoot).href;
 document.head.append(stylesheet);
 
 const element = (tag, className, text) => {
