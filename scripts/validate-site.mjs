@@ -208,6 +208,10 @@ for (const question of sourceDataset.questions) {
         question.id + ': volledig herbeoordeelde specificatie ontbreekt in de status');
       const conceptCode = String(current.concept_code || '').split(' ', 1)[0];
       const mastery = programmeTaxonomy.rubriceringGuidance2028.masteryLevels[question.level] || {};
+      const specificationText = programmeTaxonomy.rubriceringGuidance2028
+        ?.specificationTextByLevel?.[question.level]?.content || '';
+      const masteryInterpretation = programmeTaxonomy.rubriceringGuidance2028
+        ?.masteryVerbInterpretation2028 || {};
       if (String(current.endterm_code || '').startsWith('A')) {
         assert.equal(current.specification_ref, current.endterm_code,
           question.id + ': domein-A-specificatie verwijst niet naar de A-code');
@@ -225,10 +229,6 @@ for (const question of sourceDataset.questions) {
           assert.ok(parsed && conceptCodes.has(parsed[1]),
             question.id + ': ongeldige specificatieverwijzing ' + reference);
         }
-        const specificationText = programmeTaxonomy.rubriceringGuidance2028
-          ?.specificationTextByLevel?.[question.level]?.content || '';
-        const masteryInterpretation = programmeTaxonomy.rubriceringGuidance2028
-          ?.masteryVerbInterpretation2028 || {};
         const officialPairs = references.map(reference => firstOfficialMasteryPair(
           officialSpecificationStatement(specificationText, reference), mastery, masteryInterpretation
         )).filter(Boolean);
