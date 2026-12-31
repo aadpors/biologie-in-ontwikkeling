@@ -6,6 +6,7 @@ import {
   isRetryableLegacySyllabusPromptMismatch
 } from "./cloudflare-content-review-utils.mjs";
 import { pathToFileURL } from "node:url";
+import { applyExamProgrammeRubricOverrides } from "./exam-programme-rubricering-overrides.mjs";
 
 const DEFAULTS = {
   manifest: "ai-exam-bundles/manifest.json",
@@ -534,7 +535,10 @@ function main() {
 
   const manifest = readJson(manifestPath, "AI-bronmanifest");
   const binasProgress = readJson(binasPath, "BiNaS-voortgang");
-  const rubric = readJson(rubricPath, "CE-rubricering");
+  const rubric = applyExamProgrammeRubricOverrides(
+    readJson(rubricPath, "CE-rubricering"),
+    readJson(resolve("scripts/exam-programme-rubricering-overrides.json"), "CE-rubriceringscorrecties")
+  );
 
   const result = buildReviewBatch({
     lane: options.lane,
