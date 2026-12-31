@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
+import { firstOfficialMasteryPair, officialSpecificationStatement } from "../scripts/cloudflare-content-review-utils.mjs";
 
 const sourceRoot = path.resolve(process.argv[2] || "../examenverwerker-source/examenverwerker/0.19/synced-data");
 const manifest = JSON.parse(fs.readFileSync(path.join(sourceRoot, "sync-manifest.json"), "utf8"));
@@ -14,6 +15,29 @@ assert.equal(manifest.files.length, manifest.file_count, "Bronmanifest is onvoll
 const manifestPaths = new Set(manifest.files.map(file => file.path));
 const examsByKey = new Map(learning.exams.map(exam => [exam.exam_key, exam]));
 const seen = new Set();
+
+// Validate the exact mastery pair against the official numbered CvTE statement.
+// A context-dependent action such as "beschrijven hoe" can map to verklaren;
+// a flat verb allowlist would incorrectly reject that official interpretation.
+function assertOfficialMasteryPair(assignment, term, level, taxonomy, label) {
+  let expected;
+  if (String(term.code || "").startsWith("A")) {
+    expected = { mastery_level: "vaardigheid", mastery_verb: "n.v.t." };
+  } else {
+    const specificationText = taxonomy.rubriceringGuidance2028?.specificationTextByLevel?.[level]?.content || "";
+    const statement = officialSpecificationStatement(specificationText, assignment.specification_ref);
+    expected = firstOfficialMasteryPair(
+      statement,
+      taxonomy.rubriceringGuidance2028?.masteryLevels?.[level] || {},
+      taxonomy.rubriceringGuidance2028?.masteryVerbInterpretation2028 || {}
+    );
+  }
+  assert.ok(expected, label + ": beheersingsniveau/-werkwoord niet afleidbaar uit de officiële CvTE-specificatie");
+  assert.equal(assignment.mastery_level, expected.mastery_level,
+    label + ": beheersingsniveau wijkt af van de officiële specificatie-interpretatie");
+  assert.equal(assignment.mastery_verb, expected.mastery_verb,
+    label + ": beheersingswerkwoord wijkt af van de officiële specificatie-interpretatie");
+}
 
 for (const item of rubric.questions) {
   const key = item.exam_key + "-" + item.question_number;
@@ -65,10 +89,7 @@ for (const item of rubric.questions) {
           const parsed = reference.match(/^([MOP]\d+\.\d+), specificatie (\d+)$/);
           assert.ok(parsed && conceptCodes.has(parsed[1]), key + ": ongeldige syllabus-specificatie " + reference);
         }
-        const mastery = taxonomy.rubriceringGuidance2028.masteryLevels[item.level] || {};
-        assert.ok((mastery[item.current.mastery_level] || []).some(verb =>
-          String(verb).toLowerCase() === String(item.current.mastery_verb || "").toLowerCase()
-        ), key + ": beheersingswerkwoord past niet bij het niveau");
+        assertOfficialMasteryPair(item.current, currentTerm, item.level, taxonomy, key);
       }
       assert.ok(String(item.current.evidence || "").trim().length >= 3, key + ": bronbewijs voor primaire koppeling ontbreekt");
       const additionalMatches = Array.isArray(item.current.additional_matches) ? item.current.additional_matches : [];
@@ -96,9 +117,7 @@ for (const item of rubric.questions) {
             const parsed = reference.match(/^([MOP]\d+\.\d+), specificatie (\d+)$/);
             assert.ok(parsed && conceptCodes.has(parsed[1]), key + ": ongeldige aanvullende syllabusrij " + reference);
           }
-          assert.ok((taxonomy.rubriceringGuidance2028.masteryLevels[item.level][match.mastery_level] || []).some(verb =>
-            String(verb).toLowerCase() === String(match.mastery_verb || "").toLowerCase()
-          ), key + ": aanvullend beheersingswerkwoord past niet bij het niveau");
+          assertOfficialMasteryPair(match, term, item.level, taxonomy, key + ": aanvullende koppeling");
         }
       }
     }
