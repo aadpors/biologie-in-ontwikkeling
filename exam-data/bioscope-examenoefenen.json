@@ -9,7 +9,7 @@
     "manifestSha": "7ef96f2181ca6877f9a08e50877a9c18dc2851b7",
     "manifestFileCount": 8084,
     "publicationLogicRevision": "2026-12-23.current-ce-rubric-2028-v3-context-boundaries",
-    "publishedFingerprint": "d2a404db39a78920c9d3f8d1b627a5c7a417ea69a39f1d63af8a28562be556e4",
+    "publishedFingerprint": "f83964502538bb58799e6cdb1999cd848d0274af37cf3f8c6d46b8395577d24d",
     "publishedExamKeys": [
       "02bc2c7b77e88f1a4a02",
       "04315bb45dd3ca224cf1",
@@ -45,7 +45,7 @@
     "rubricPath": "scripts/exam-rubricering.json",
     "rubricSha": "abec444911919db865484077602da339f1ec3460",
     "programmeRubricPath": "scripts/exam-programme-rubricering.json",
-    "programmeRubricSha": "73643da2156661e98b6d34128ce51c73ba72a742",
+    "programmeRubricSha": "db5eb94974ea1db19b2c7ce5ce9511fad8d0cee0",
     "programmeRubricOverridesPath": "scripts/exam-programme-rubricering-overrides.json",
     "programmeRubricOverridesSha": "169630ae75b9038767afeb2673cad33ca87227eb",
     "contextTitlesPath": "scripts/exam-context-titles.json",
@@ -37854,7 +37854,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -37945,7 +37945,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -38011,7 +38011,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -38077,7 +38077,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -38168,7 +38168,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -38211,33 +38211,34 @@
       "correctAnswerLetter": null,
       "classification": {
         "status": "classified",
-        "theme": "Erfelijkheid en voortplanting",
-        "concept": "M7.1 Erfelijke eigenschap",
-        "end": "M7 · Erfelijke eigenschap",
+        "theme": "Cellen en celprocessen",
+        "concept": "M3.2 Celdifferentiatie",
+        "end": "M3 · Zelforganisatie van cellen",
         "source": "current-programme-ai-reviewed",
         "programmes": {
           "current": {
             "status": "mapped",
             "framework_id": "havo-current-ce-2028",
             "framework_label": "Huidig examenprogramma havo (CvTE-syllabus CE 2028, versie 2)",
-            "endterm_code": "M7",
+            "endterm_code": "M3",
             "official_codes": [
-              "E4"
+              "C1"
             ],
-            "endterm": "M7 · Erfelijke eigenschap",
-            "concept_code": "M7.1 Erfelijke eigenschap",
-            "specification_ref": null,
-            "mastery_level": null,
-            "mastery_verb": null,
-            "rationale": "De kandidaat verklaart dat alle stamcellen van Ryan dezelfde erfelijke mutatie in hun DNA dragen.",
+            "endterm": "M3 · Zelforganisatie van cellen",
+            "concept_code": "M3.2 Celdifferentiatie",
+            "specification_ref": "M3.2, specificatie 1",
+            "mastery_level": "benoemen",
+            "mastery_verb": "Benoemen",
+            "rationale": "De vraag vraagt om te verklaren waarom een transplantatie met de eigen stamcellen niet werkt, wat direct voortvloeit uit het feit dat deze cellen hetzelfde (gemuteerde) genoom hebben als de rest van de patiënt.",
+            "evidence": "De officiële beoordeling stelt dat het antwoord moet aangeven dat alle (stam)cellen van Ryan de mutatie / hetzelfde DNA bezitten.",
             "additional_matches": [],
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "reviewed_against_ce_2028_specifications"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "pending"
+          "detailed_2028_review": "complete"
         }
       },
       "classificationConflict": false,
@@ -38318,7 +38319,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -38384,7 +38385,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -38475,7 +38476,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -38541,7 +38542,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -38608,7 +38609,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -38693,7 +38694,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -38759,7 +38760,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -38843,7 +38844,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
@@ -38926,7 +38927,7 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "carried_forward_from_previous_current_framework; detailed_review_against_2028_specifications_pending"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
           "detailed_2028_review": "pending"
