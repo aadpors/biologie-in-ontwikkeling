@@ -25586,7 +25586,7 @@
       }
     }
   },
-  "generatedAt": "2026-12-31T08:41:39.598Z",
+  "generatedAt": "2026-12-31T09:23:13.963Z",
   "models": {
     "primary": "@cf/google/gemma-4-26b-a4b-it",
     "verifier": "@cf/cloudflare/clef-2",
@@ -25634,12 +25634,12 @@
   },
   "lastRun": {
     "lane": "syllabus",
-    "createdAt": "2026-12-31T08:41:38.135Z",
+    "createdAt": "2026-12-31T09:23:13.854Z",
     "selectedQuestionCount": 9,
-    "processedCount": 1,
+    "processedCount": 0,
     "appliedCount": 0,
-    "skippedCount": 1,
-    "stoppedReason": "cloudflare_free_quota_or_capacity"
+    "skippedCount": 0,
+    "stoppedReason": "cloudflare_quota_cooldown"
   },
   "examPriority": {
     "schemaVersion": 1,
