@@ -242,4 +242,5 @@ $("filter-search").addEventListener("input",renderGroups);$("set-title").addEven
 $("select-visible").onclick=()=>{filtered().forEach(q=>selected.add(q.id));renderGroups();updateCount();markEditorChanged();};$("deselect-visible").onclick=()=>{filtered().forEach(q=>selected.delete(q.id));renderGroups();updateCount();markEditorChanged();};$("clear-selection").onclick=()=>{selected.clear();renderGroups();updateCount();markEditorChanged();};
 $("save-draft").onclick=()=>saveSet(false);$("publish-set").onclick=()=>saveSet(true);
 init().catch(e=>status("login-status",e.message||String(e),true));
-</script><script type="module" src="./assets/js/bioscope-tooltips.js"></script></body></html>
+</script><script type="module" src="./assets/js/bioscope-tooltips.js"></script><script type="module" src="./assets/problem-reports.js"></script>
+</body></html>

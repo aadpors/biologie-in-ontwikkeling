@@ -15,6 +15,36 @@ footer{border-top:1px solid var(--line);background:#fff;padding:19px 0;color:var
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:1fr}.content-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-columns{grid-template-columns:1fr}}
 @media(max-width:520px){.shell{padding:0 17px}main{padding-top:27px}.panel{padding:18px}.head{align-items:flex-start}.back{padding-top:8px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:25px}.content-stats{grid-template-columns:1fr 1fr}.page-row{grid-template-columns:82px 1fr 30px}.bars{gap:2px}}
 .trace-list{display:grid;gap:12px;margin-top:14px}.trace-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}.trace-card.mismatch{border-left:4px solid #b98c3f}.trace-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.trace-head strong{color:var(--forest)}.trace-tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#edf2eb;color:var(--forest);font-size:10px;font-weight:800}.trace-tag.warn{background:#f8f2e4;color:#70541b}.trace-finals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.trace-final{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fbfcfa;min-width:0}.trace-final b{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}.trace-final span{font-size:12px;overflow-wrap:anywhere}.trace-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}.trace-details details{border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:0}.trace-details summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--forest)}.trace-details ol{margin:8px 0 0;padding-left:22px}.trace-details li{font-size:11px;margin:6px 0;overflow-wrap:anywhere}.trace-note{font-size:11px;color:var(--muted);margin:8px 0 0}.trace-count-note{font-size:11px;color:var(--muted);margin:8px 0 0}@media(max-width:700px){.trace-finals,.trace-details{grid-template-columns:1fr}} 
+
+.problem-report-panel{margin-top:16px}
+.problem-report-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+.problem-report-stat{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fbfcfa}
+.problem-report-stat span{display:block;color:var(--muted);font-size:10px;font-weight:700}
+.problem-report-stat strong{display:block;margin-top:4px;color:var(--forest);font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
+.problem-report-filter{display:flex;align-items:center;gap:10px;margin:15px 0;color:var(--muted);font-size:11px;font-weight:700}
+.problem-report-filter select{min-height:36px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:12px 'DM Sans',Arial,sans-serif}
+.problem-reports-list{display:grid;gap:10px}
+.problem-report-card{padding:14px;border:1px solid var(--line);border-radius:11px;background:#fff;min-width:0}
+.problem-report-card.is-new{border-left:4px solid #c18a3d}
+.problem-report-card.is-resolved{opacity:.82}
+.problem-report-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.problem-report-card-head strong{display:block;color:var(--forest);font-size:13px}
+.problem-report-date{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+.problem-report-status{display:inline-flex;align-items:center;padding:4px 8px;border-radius:20px;background:#f8f2e4;color:#70541b;font-size:10px;font-weight:800}
+.problem-report-status.in_progress{background:#edf3e9;color:#315d3d}
+.problem-report-status.resolved{background:#eef1f0;color:#58665d}
+.problem-report-meta{display:flex;gap:6px 12px;flex-wrap:wrap;margin:9px 0;color:var(--muted);font-size:10px}
+.problem-report-repeat{padding:3px 7px;border-radius:20px;background:#f8f2e4;color:#70541b;font-weight:800}
+.problem-report-description{margin:8px 0 12px;color:var(--ink);font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.problem-report-admin{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(180px,1.3fr) auto;align-items:end;gap:9px}
+.problem-report-admin label{display:grid;gap:4px;color:var(--muted);font-size:10px;font-weight:800}
+.problem-report-admin select,.problem-report-admin textarea{width:100%;min-height:37px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:11px 'DM Sans',Arial,sans-serif}
+.problem-report-admin textarea{min-height:38px;resize:vertical}
+.problem-report-admin button{min-height:37px;padding:7px 11px;border:0;border-radius:7px;background:var(--forest);color:#fff;font-size:10px;font-weight:800;cursor:pointer}
+.problem-report-admin button:disabled{opacity:.55;cursor:wait}
+.problem-report-privacy{margin:12px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+@media(max-width:720px){.problem-report-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.problem-report-admin{grid-template-columns:1fr}.problem-report-admin button{width:100%}}
+
 </style>
 </head>
 <body>
@@ -131,6 +161,32 @@ footer{border-top:1px solid var(--line);background:#fff;padding:19px 0;color:var
 </div>
 <div id="practice-sets-list" class="practice-list"><div class="dash-empty">Oefensetgegevens worden geladen…</div></div>
 <div id="practice-dashboard-message" class="dash-message" role="status" aria-live="polite">De oefensetrapportages worden geladen…</div>
+
+<section class="chart-panel problem-report-panel" aria-labelledby="problem-reports-title">
+  <div class="dashboard-head">
+    <div><h3 id="problem-reports-title">Gebruikersmeldingen</h3><p>Inhoudelijke en technische signalen uit de leerling- en docentomgeving.</p></div>
+    <button class="btn secondary" id="problem-reports-refresh" type="button">Meldingen verversen</button>
+  </div>
+  <div class="problem-report-stats">
+    <div class="problem-report-stat"><span>Totaal opgehaald</span><strong id="problem-report-total">—</strong></div>
+    <div class="problem-report-stat"><span>Nieuw</span><strong id="problem-report-new">—</strong></div>
+    <div class="problem-report-stat"><span>In behandeling</span><strong id="problem-report-progress">—</strong></div>
+    <div class="problem-report-stat"><span>Afgehandeld</span><strong id="problem-report-resolved">—</strong></div>
+  </div>
+  <div class="problem-report-filter">
+    <label for="problem-report-status-filter">Toon meldingen</label>
+    <select id="problem-report-status-filter">
+      <option value="all">Alle statussen</option>
+      <option value="new">Nieuw</option>
+      <option value="in_progress">In behandeling</option>
+      <option value="resolved">Afgehandeld</option>
+    </select>
+  </div>
+  <div id="problem-reports-list" class="problem-reports-list"><div class="dash-empty">Meldingen worden geladen…</div></div>
+  <div id="problem-reports-message" class="dash-message" role="status" aria-live="polite">Meldingen worden opgehaald…</div>
+  <p class="problem-report-privacy">Er worden geen namen, e-mailadressen, leerlingantwoorden of URL-toegangscodes opgeslagen. Alleen dit beheergedeelte kan de meldingen lezen en afhandelen.</p>
+</section>
+
 
 <div class="side-note">Deze gebruiksregistratie telt paginaweergaven en enkele functionele interacties. Er worden geen unieke bezoekers, namen, e-mailadressen, IP-adressen, cookies of apparaat-ID's in de gebruiksevents opgeslagen. Een paginaweergave is geen afzonderlijke bezoeker; herhaald openen of verversen telt opnieuw.</div>
 <div id="dashboard-message" class="message" role="status" aria-live="polite"></div>
@@ -515,6 +571,130 @@ async function loadPracticeDashboard(){
   }
 }
 
+
+const problemReportCategoryLabels={
+  content_error:"Inhoudelijke fout",
+  unclear_content:"Vraag of uitleg is onduidelijk",
+  technical_issue:"Technisch probleem",
+  image_or_source:"Ontbrekende of verkeerde afbeelding/bron",
+  other:"Anders"
+};
+const problemReportStatusLabels={new:"Nieuw",in_progress:"In behandeling",resolved:"Afgehandeld"};
+let problemReportsCache=[];
+function problemReportText(tag,className,value){
+  const node=document.createElement(tag);
+  if(className)node.className=className;
+  node.textContent=value??"";
+  return node;
+}
+function renderProblemReports(){
+  const root=$("problem-reports-list");
+  if(!root)return;
+  root.replaceChildren();
+  const statusFilter=$("problem-report-status-filter")?.value||"all";
+  const repeatCounts=new Map();
+  for(const report of problemReportsCache){
+    if(report.question_id)repeatCounts.set(report.question_id,(repeatCounts.get(report.question_id)||0)+1);
+  }
+  const rows=problemReportsCache.filter(report=>statusFilter==="all"||report.status===statusFilter);
+  if(!rows.length){
+    root.append(problemReportText("div","dash-empty",problemReportsCache.length?"Geen meldingen met deze status.":"Er zijn nog geen gebruikersmeldingen."));
+    return;
+  }
+  for(const report of rows){
+    const card=problemReportText("article","problem-report-card"+(report.status==="new"?" is-new":"")+(report.status==="resolved"?" is-resolved":""));
+    const head=problemReportText("div","problem-report-card-head","");
+    const heading=problemReportText("div","","");
+    const title=problemReportText("strong","",problemReportCategoryLabels[report.category]||"Overige melding");
+    const date=problemReportText("small","problem-report-date",new Date(report.created_at).toLocaleString("nl-NL",{dateStyle:"medium",timeStyle:"short"}));
+    heading.append(title,date);
+    const status=problemReportText("span","problem-report-status "+(report.status||"new"),problemReportStatusLabels[report.status]||"Nieuw");
+    head.append(heading,status);
+    const meta=problemReportText("div","problem-report-meta","");
+    meta.append(problemReportText("span","",report.page_title||report.page_key||"BioScope-pagina"));
+    if(report.report_origin==="question"&&report.question_id){
+      meta.append(problemReportText("span","",report.question_id));
+      const repetitions=repeatCounts.get(report.question_id)||1;
+      if(repetitions>1)meta.append(problemReportText("span","problem-report-repeat",repetitions+" meldingen over deze vraag"));
+    }
+    if(report.exam_level&&report.exam_year&&report.exam_period){
+      meta.append(problemReportText("span","",report.exam_level.toUpperCase()+" "+report.exam_year+" · tijdvak "+report.exam_period));
+    }
+    if(report.context_label)meta.append(problemReportText("span","",report.context_label));
+    const pageLink=document.createElement("a");
+    try{
+      const safeUrl=new URL(report.page_path||"",location.origin);
+      if(safeUrl.origin===location.origin&&safeUrl.pathname){
+        pageLink.href=safeUrl.href;pageLink.target="_blank";pageLink.rel="noopener noreferrer";pageLink.textContent="Open gemelde pagina";
+        meta.append(pageLink);
+      }
+    }catch{}
+    const description=problemReportText("p","problem-report-description",report.description||"");
+    const controls=problemReportText("div","problem-report-admin","");
+    const statusLabel=problemReportText("label","","Status");
+    const statusSelect=document.createElement("select");
+    for(const [value,label] of Object.entries(problemReportStatusLabels)){
+      const option=document.createElement("option");option.value=value;option.textContent=label;statusSelect.append(option);
+    }
+    statusSelect.value=problemReportStatusLabels[report.status]?report.status:"new";
+    statusLabel.append(statusSelect);
+    const noteLabel=problemReportText("label","","Notitie voor de kwaliteitscontrole");
+    const note=document.createElement("textarea");note.maxLength=1000;note.rows=2;note.value=report.admin_note||"";note.placeholder="Oorzaak, vervolgactie of oplossing…";noteLabel.append(note);
+    const save=problemReportText("button","","Opslaan");save.type="button";
+    save.addEventListener("click",async()=>{
+      save.disabled=true;save.textContent="Opslaan…";
+      const nextStatus=statusSelect.value,now=new Date().toISOString();
+      const {error}=await supabase.from("bioscope_problem_reports").update({
+        status:nextStatus,admin_note:note.value.trim()||null,updated_at:now,resolved_at:nextStatus==="resolved"?now:null
+      }).eq("id",report.id);
+      if(error){
+        $("problem-reports-message").textContent="Opslaan is niet gelukt. Controleer de verbinding en probeer opnieuw.";
+        $("problem-reports-message").className="dash-message error";save.disabled=false;save.textContent="Opnieuw proberen";return;
+      }
+      report.status=nextStatus;report.admin_note=note.value.trim()||null;report.updated_at=now;report.resolved_at=nextStatus==="resolved"?now:null;
+      $("problem-reports-message").textContent="Melding bijgewerkt.";
+      $("problem-reports-message").className="dash-message";
+      renderProblemReports();
+      updateProblemReportStats();
+    });
+    controls.append(statusLabel,noteLabel,save);
+    card.append(head,meta,description,controls);
+    root.append(card);
+  }
+}
+function updateProblemReportStats(){
+  const totals={new:0,in_progress:0,resolved:0};
+  for(const report of problemReportsCache)if(Object.hasOwn(totals,report.status))totals[report.status]++;
+  $("problem-report-total").textContent=number(problemReportsCache.length)+(problemReportsCache.length===500?" +":"");
+  $("problem-report-new").textContent=number(totals.new);
+  $("problem-report-progress").textContent=number(totals.in_progress);
+  $("problem-report-resolved").textContent=number(totals.resolved);
+}
+async function loadProblemReports(){
+  const messageNode=$("problem-reports-message");
+  if(!messageNode)return;
+  messageNode.textContent="Gebruikersmeldingen ophalen…";messageNode.className="dash-message";
+  try{
+    const {data,error}=await supabase.from("bioscope_problem_reports")
+      .select("id,category,description,page_key,page_path,page_title,report_origin,question_id,question_number,exam_level,exam_year,exam_period,context_label,status,admin_note,created_at,updated_at,resolved_at")
+      .order("created_at",{ascending:false}).limit(500);
+    if(error)throw error;
+    problemReportsCache=Array.isArray(data)?data:[];
+    updateProblemReportStats();renderProblemReports();
+    messageNode.textContent=problemReportsCache.length===500
+      ?"De 500 meest recente meldingen worden getoond. Oudere meldingen blijven in Supabase bewaard."
+      :problemReportsCache.length+" melding(en) opgehaald.";
+    messageNode.className="dash-message";
+  }catch(error){
+    problemReportsCache=[];updateProblemReportStats();renderProblemReports();
+    messageNode.textContent="Gebruikersmeldingen konden niet worden opgehaald. Controleer of de Supabase-migratie is toegepast en de adminrol correct is ingesteld.";
+    messageNode.className="dash-message warn";
+    console.warn("BioScope-gebruikersmeldingen:",error);
+  }
+}
+$("problem-report-status-filter").addEventListener("change",renderProblemReports);
+$("problem-reports-refresh").addEventListener("click",loadProblemReports);
+
 async function verify(){
   const {data,error}=await supabase.auth.getUser();
   if(error||!data.user){show("login-view");return;}
@@ -522,7 +702,7 @@ async function verify(){
     show("denied-view");$("signed-in-user").textContent=data.user.email||"Aangemeld account";return;
   }
   show("admin-view");$("admin-user").textContent=data.user.email||"Beheerdersaccount";
-  await Promise.all([loadPackage(),loadDashboard(),loadAiSourceDashboard(),loadPracticeDashboard()]);
+  await Promise.all([loadPackage(),loadDashboard(),loadAiSourceDashboard(),loadPracticeDashboard(),loadProblemReports()]);
 }
 $("login-form").addEventListener("submit",async event=>{
   event.preventDefault();const button=$("login-button");button.disabled=true;button.textContent="Controleren…";
@@ -566,7 +746,7 @@ $("cancel-recovery").addEventListener("click",async()=>{
 });
 async function signOut(){await supabase.auth.signOut();show("login-view");message("Je bent uitgelogd.");}
 $("signout-button").addEventListener("click",signOut);$("denied-signout").addEventListener("click",signOut);
-$("refresh-dashboard").addEventListener("click",()=>Promise.all([loadPackage(),loadDashboard(),loadAiSourceDashboard(),loadPracticeDashboard()]));
+$("refresh-dashboard").addEventListener("click",()=>Promise.all([loadPackage(),loadDashboard(),loadAiSourceDashboard(),loadPracticeDashboard(),loadProblemReports()]));
 supabase.auth.onAuthStateChange(event=>{
   if(event==="PASSWORD_RECOVERY"){show("recovery-view");message("Stel een nieuw wachtwoord in.");}
   else if(event==="SIGNED_OUT")show("login-view");

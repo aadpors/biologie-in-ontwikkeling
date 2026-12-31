@@ -203,6 +203,10 @@ jobs:
           node-version: 22
       - name: Validate publication data and frontend
         run: node scripts/validate-site.mjs
+      - name: Test BioScope problem-report privacy and integration
+        run: |
+          node --check assets/problem-reports.js
+          node --test tests/problem-reports.test.mjs
       - name: Test contextenbibliotheek indexing and curriculum links
         run: |
           node --check assets/js/contextenbibliotheek.mjs
@@ -545,6 +549,44 @@ jobs:
         with:
           name: bioscope-practice-set-browser-review
           path: artifacts/practice-set-*.png
+          if-no-files-found: warn
+          retention-days: 7
+
+
+  problem-report-browser:
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out problem-report preview
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up Node.js
+        with:
+          node-version: 22
+        uses: actions/setup-node@v4
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Serve the local problem-report preview
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/problem-report-site.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8000/tests/fixtures/problem-reports.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/problem-report-site.log
+          exit 1
+      - name: Test page-level and question-level report flows in Chromium
+        run: node tests/problem-reports-browser-test.cjs
+      - name: Upload problem-report form preview
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bioscope-problem-report-browser-review
+          path: artifacts/problem-report-*.png
           if-no-files-found: warn
           retention-days: 7
 

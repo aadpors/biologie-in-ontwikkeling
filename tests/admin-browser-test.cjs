@@ -16,9 +16,10 @@ const fs = require("node:fs");
     "    { event_type: 'module_open', page_key: 'home', created_at: new Date().toISOString() }",
     "  ];",
     "  const practiceSets = [{ id: 'set-1', title: 'Biologie toets', status: 'published', updated_at: new Date().toISOString() }];",
+    "  const problemReports = [{ id: 'report-1', category: 'content_error', description: 'De antwoordindicatie lijkt niet aan te sluiten bij de bron.', page_key: 'practice', page_path: '/examenoefenen.html', page_title: 'BioScope | Examenoefenen', report_origin: 'question', question_id: 'havo-2025-t1-q04', question_number: 4, exam_level: 'havo', exam_year: 2025, exam_period: 1, context_label: 'Celbiologie', status: 'new', admin_note: '', created_at: new Date().toISOString(), updated_at: new Date().toISOString(), resolved_at: null }];",
     "  return {",
     "    auth: { getUser: async () => ({ data: { user }, error: null }), signOut: async () => { window.__signedOut = true; return { error: null }; }, signInWithPassword: async () => ({ error: null }), resetPasswordForEmail: async (email, options) => { window.__resetEmail = { email, ...options }; return { error: null }; }, updateUser: async ({ password }) => { window.__updatedPassword = password; return { data: { user }, error: null }; }, onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },",
-    "    from(table) { const rows = table === 'teacher_practice_sets' ? practiceSets : events; const query = { select() { return query; }, gte() { return query; }, order() { return query; }, limit() { return query; }, then(resolve) { return Promise.resolve({ data: rows, error: null }).then(resolve); } }; return query; },",
+    "    from(table) { const rows = table === 'teacher_practice_sets' ? practiceSets : table === 'bioscope_problem_reports' ? problemReports : events; const query = { select() { return query; }, gte() { return query; }, order() { return query; }, limit() { return query; }, update(payload) { query.updatePayload = payload; return query; }, eq(column, value) { if (table === 'bioscope_problem_reports') { const row = problemReports.find(item => item.id === value); if (row) Object.assign(row, query.updatePayload); window.__problemReportUpdate = { column, value, payload: query.updatePayload }; } return Promise.resolve({ error: null }); }, then(resolve) { return Promise.resolve({ data: rows, error: null }).then(resolve); } }; return query; },",
     "    rpc(name) { if (name === 'get_teacher_practice_set_report') return Promise.resolve({ data: { set: { question_count: 12 }, participants: [{ answered_count: 4, scored_count: 3, ai_response_count: 2 }] }, error: null }); if (name === 'get_teacher_practice_set_conversation_report') return Promise.resolve({ data: [{ message_count: 2, unread_for_teacher_count: 1 }], error: null }); return Promise.resolve({ data: null, error: { message: 'Unexpected RPC ' + name } }); }",
     "  };",
     "}"
@@ -166,6 +167,17 @@ const fs = require("node:fs");
     assert.equal(await admin.page.locator("#practice-unread-count").innerText(), "1");
     assert.equal(await admin.page.locator(".practice-card h4").innerText(), "Biologie toets");
     assert.match(await admin.page.locator("#practice-dashboard-message").innerText(), /alleen aantallen/i);
+
+    await admin.page.locator("#problem-reports-list .problem-report-card").waitFor({ state: "visible" });
+    assert.equal(await admin.page.locator("#problem-report-total").innerText(), "1");
+    assert.match(await admin.page.locator("#problem-reports-list").innerText(), /De antwoordindicatie lijkt niet aan te sluiten/);
+    assert.match(await admin.page.locator("#problem-reports-list").innerText(), /havo-2025-t1-q04/);
+    await admin.page.locator("#problem-reports-list select").selectOption("in_progress");
+    await admin.page.locator("#problem-reports-list textarea").fill("Antwoordindicatie wordt nagekeken.");
+    await admin.page.locator("#problem-reports-list button").click();
+    assert.equal(await admin.page.evaluate(() => window.__problemReportUpdate?.payload?.status), "in_progress");
+    assert.equal(await admin.page.evaluate(() => window.__problemReportUpdate?.payload?.admin_note), "Antwoordindicatie wordt nagekeken.");
+
     assert.equal(await admin.page.locator("#ingest-panel").count(), 0, "De tweede exameninvoerroute moet verwijderd zijn");
     assert.equal(await admin.page.locator('input[type="file"]').count(), 0, "De beheerpagina mag geen examenbestanden uploaden");
     assert.equal(await admin.page.getByText(/ChatGPT-verwerkingspakket/i).count(), 0, "Het dubbele ChatGPT-verwerkingspakket mag niet aanwezig zijn");
