@@ -26,10 +26,16 @@ const programmeOverridesByQuestion = new Map((programmeRubricOverrides.correctio
 for (const question of sourceDataset.questions || []) {
   const current = question.classification?.programmes?.current;
   if (!current) continue;
+  const idMatch = String(question.id || '').match(/^(havo|vwo)-(20\d{2})-t([1-3])-q(\d{1,2})$/);
+  const rubricQuestionId = idMatch
+    ? (idMatch[1] === 'havo' ? 'ha' : 'vw') + idMatch[2].slice(-2) +
+      't' + idMatch[3] + '-q' + String(Number(idMatch[4])).padStart(2, '0')
+    : null;
+  if (!rubricQuestionId) continue;
   const corrections = [
-    programmeOverridesByQuestion.get([question.id, 'current', 'current'].join(':')),
+    programmeOverridesByQuestion.get([rubricQuestionId, 'current', 'current'].join(':')),
     ...(current.additional_matches || []).map(match =>
-      programmeOverridesByQuestion.get([question.id, 'additional', match.endterm_code].join(':'))
+      programmeOverridesByQuestion.get([rubricQuestionId, 'additional', match.endterm_code].join(':'))
     )
   ].filter(Boolean);
   for (const correction of corrections) {
