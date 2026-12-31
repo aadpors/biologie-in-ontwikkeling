@@ -27,7 +27,7 @@ const filename = location.pathname.split("/").filter(Boolean).at(-1) || "index.h
 const pageKey = pageKeys[filename] || "other";
 const stylesheet = document.createElement("link");
 stylesheet.rel = "stylesheet";
-stylesheet.href = new URL("./css/problem-reports.css", import.meta.url).href;
+stylesheet.href = "./assets/css/problem-reports.css";
 document.head.append(stylesheet);
 
 const element = (tag, className, text) => {
