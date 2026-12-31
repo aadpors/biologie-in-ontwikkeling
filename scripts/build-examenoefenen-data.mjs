@@ -15,6 +15,8 @@ import { resolveCorrectAnswerLetters } from "./exam-correct-answer-utils.mjs";
 import { resolveClosedAnswerGrading, resolveClosedAnswerItemCount } from "./exam-closed-answer-utils.mjs";
 import { resolveExamSourceDocuments } from "./exam-source-document-utils.mjs";
 import { resolveContextGroupQuestionNumbers } from "./exam-context-group-utils.mjs";
+import { applyExamProgrammeRubricOverrides } from "./exam-programme-rubricering-overrides.mjs";
+import { firstOfficialMasteryPair, officialSpecificationStatement } from "./cloudflare-content-review-utils.mjs";
 
 const [sourceRootArg, sourceCommit, outputArg] = process.argv.slice(2);
 if (!sourceRootArg || !sourceCommit) {
@@ -28,6 +30,7 @@ const repository = process.env.EXAM_DATA_REPOSITORY || "aadpors/biologie-in-ontw
 const sourceBranch = process.env.EXAM_DATA_SOURCE_BRANCH || "data/examenverwerker-sync";
 const rubricPath = path.resolve("scripts/exam-rubricering.json");
 const programmeRubricPath = path.resolve("scripts/exam-programme-rubricering.json");
+const programmeRubricOverridesPath = path.resolve("scripts/exam-programme-rubricering-overrides.json");
 const contextTitlesPath = path.resolve("scripts/exam-context-titles.json");
 const contextGroupOverridesPath = path.resolve("scripts/exam-context-group-overrides.json");
 const sourceDocumentOverridesPath = path.resolve("scripts/exam-source-document-overrides.json");
@@ -38,13 +41,17 @@ const manifestText = fs.readFileSync(manifestPath, "utf8");
 const learningText = fs.readFileSync(learningPath, "utf8");
 const rubricText = fs.readFileSync(rubricPath, "utf8");
 const programmeRubricText = fs.readFileSync(programmeRubricPath, "utf8");
+const programmeRubricOverridesText = fs.readFileSync(programmeRubricOverridesPath, "utf8");
 const contextTitlesText = fs.readFileSync(contextTitlesPath, "utf8");
 const contextGroupOverridesText = fs.readFileSync(contextGroupOverridesPath, "utf8");
 const sourceDocumentOverridesText = fs.readFileSync(sourceDocumentOverridesPath, "utf8");
 const manifest = JSON.parse(manifestText);
 const learning = JSON.parse(learningText);
 const rubric = JSON.parse(rubricText);
-const programmeRubric = JSON.parse(programmeRubricText);
+const programmeRubric = applyExamProgrammeRubricOverrides(
+  JSON.parse(programmeRubricText),
+  JSON.parse(programmeRubricOverridesText)
+);
 assert.equal(programmeRubric.schemaVersion, 1, "De programmarubricering heeft een onbekende schemaversie");
 assert.ok(Array.isArray(programmeRubric.questions) && Array.isArray(programmeRubric.exams),
   "De programmarubricering bevat geen volledige examen- en vraaginventaris");
@@ -369,6 +376,7 @@ const publishedFingerprint = createHash("sha256")
     files: publishedFiles,
     rubricSha: gitBlobSha(rubricText),
     programmeRubricSha: gitBlobSha(programmeRubricText),
+    programmeRubricOverridesSha: gitBlobSha(programmeRubricOverridesText),
     programmeTaxonomySha: gitBlobSha(programmeTaxonomyText),
     contextTitlesSha: gitBlobSha(contextTitlesText),
     contextGroupOverridesSha: gitBlobSha(contextGroupOverridesText),
@@ -678,10 +686,19 @@ for (const exam of sourceExams) {
               assert.ok(parsed && conceptCodes.has(parsed[1]),
                 examId + ": " + label + " bevat een ongeldige specificatieverwijzing: " + reference);
             }
-            const allowedVerbs = masteryLevels[assignment.mastery_level] || [];
-            assert.ok(allowedVerbs.some(verb =>
-              String(verb).toLowerCase() === String(assignment.mastery_verb || "").toLowerCase()
-            ), examId + ": " + label + " gebruikt een werkwoord dat niet bij het beheersingsniveau hoort");
+            const specificationText = programmeTaxonomies.rubriceringGuidance2028
+              ?.specificationTextByLevel?.[metadata.level]?.content || "";
+            const masteryInterpretation = programmeTaxonomies.rubriceringGuidance2028
+              ?.masteryVerbInterpretation2028 || {};
+            const officialPairs = references.map(reference => firstOfficialMasteryPair(
+              officialSpecificationStatement(specificationText, reference),
+              masteryLevels,
+              masteryInterpretation
+            )).filter(Boolean);
+            assert.ok(officialPairs.some(pair =>
+              pair.mastery_level === assignment.mastery_level &&
+              String(pair.mastery_verb).toLowerCase() === String(assignment.mastery_verb || "").toLowerCase()
+            ), examId + ": " + label + " gebruikt geen niveau/werkwoordcombinatie uit de exacte CvTE-specificatie");
           }
         };
         const additionalAssignments = !previousDetailedReviewPending &&
@@ -927,6 +944,8 @@ const bundle = {
     rubricSha: gitBlobSha(rubricText),
     programmeRubricPath: "scripts/exam-programme-rubricering.json",
     programmeRubricSha: gitBlobSha(programmeRubricText),
+    programmeRubricOverridesPath: "scripts/exam-programme-rubricering-overrides.json",
+    programmeRubricOverridesSha: gitBlobSha(programmeRubricOverridesText),
     contextTitlesPath: "scripts/exam-context-titles.json",
     contextTitlesSha: gitBlobSha(contextTitlesText),
     contextGroupOverridesPath: "scripts/exam-context-group-overrides.json",
