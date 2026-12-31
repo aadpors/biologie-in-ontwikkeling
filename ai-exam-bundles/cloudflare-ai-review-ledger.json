@@ -25586,14 +25586,14 @@
       }
     }
   },
-  "generatedAt": "2026-12-31T01:02:16.016Z",
+  "generatedAt": "2026-12-31T02:59:25.458Z",
   "models": {
     "primary": "@cf/google/gemma-4-26b-a4b-it",
     "verifier": "@cf/cloudflare/clef-2",
     "binasVerifier": "@cf/qwen/qwen3.8-27b"
   },
   "lastSourceSnapshot": {
-    "bundleVersion": "2026-12-30-af572c7",
+    "bundleVersion": "2026-12-31-af572c7",
     "sourceCommit": "af572c753057da60c3102a87dc7cceb444f14e02",
     "questionCount": 1189,
     "examKeys": [
@@ -25627,14 +25627,14 @@
       "vwo-2026-t2"
     ],
     "priorityExamKeys": [],
-    "manifestSha256": "10fa4cf0f6fa311b71e1dd8ede3137b150e5b5317d571a75dd02aef337159b86",
-    "binasProgressSha256": "56f5f128bf9e5b602a5ce6dfd7d19d29c5db4464e595297fc04818fb751db08c",
+    "manifestSha256": "1ae34bc7e3986dde6d188af532d3ddf09969f60d8c32b3309e0511193ba26609",
+    "binasProgressSha256": "0fdef36188f79824e1e5c7e628e1958df3f3126844c1dca93c4a0ed9bc321cb0",
     "rubricQuestionCount": 1189,
     "rubricQuestionIdsSha256": "0c7cec2997caeb2ebcad9812d455cd9b62e57da6c8bd840ed191d080739a1ed7"
   },
   "lastRun": {
     "lane": "syllabus",
-    "createdAt": "2026-12-31T01:02:14.648Z",
+    "createdAt": "2026-12-31T02:59:23.722Z",
     "selectedQuestionCount": 9,
     "processedCount": 1,
     "appliedCount": 0,
