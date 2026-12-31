@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T02:57:06.736Z",
+  "generatedAt": "2026-12-31T10:01:39.732Z",
   "purpose": "Resumable editorial workflow status; not a content approval or public deployment signal.",
   "statuses": {
     "not_started": "Vraag nog niet inhoudelijk op BiNaS gecontroleerd.",
