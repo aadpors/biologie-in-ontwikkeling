@@ -106,7 +106,6 @@ document.body.append(pageButton);
 
 let currentQuestion = null;
 let sending = false;
-let lastSubmittedAt = 0;
 
 function describeContext(questionCard) {
   if (!questionCard) return "Pagina: " + (document.title || "BioScope");
@@ -180,11 +179,6 @@ form.addEventListener("submit", async event => {
     submitButton.disabled = true;
     return;
   }
-  if (Date.now() - lastSubmittedAt < 12000) {
-    status.textContent = "Wacht even voordat je nog een melding verstuurt.";
-    status.className = "bs-problem-status is-error";
-    return;
-  }
   sending = true;
   submitButton.disabled = true;
   submitButton.textContent = "Versturen…";
@@ -193,7 +187,6 @@ form.addEventListener("submit", async event => {
   try {
     const { error } = await supabase.from("bioscope_problem_reports").insert(pageMetadata(currentQuestion));
     if (error) throw error;
-    lastSubmittedAt = Date.now();
     status.textContent = "Bedankt. Je melding is ontvangen en wordt meegenomen in de kwaliteitscontrole.";
     status.className = "bs-problem-status is-success";
     submitButton.textContent = "Verstuurd";
