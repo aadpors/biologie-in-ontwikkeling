@@ -27,4 +27,3 @@ begin
   end if;
 end
 $$;
-select 'BioScope problem-report RLS and service-role boundary OK' as result;
