@@ -1,4 +1,4 @@
-import "./problem-reports.js";
+import("./problem-reports.js").catch(error => console.warn("BioScope-meldfunctie kon niet worden geladen:", error));
 
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
 

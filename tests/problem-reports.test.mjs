@@ -29,7 +29,7 @@ test("public feedback does not collect URL query strings or learner data", () =>
 });
 
 test("the homepage, student page and teacher publication page inherit the widget safely", () => {
-  assert.match(analytics, /import "\.\/problem-reports\.js"/);
+  assert.match(analytics, /import\(["\\']\.\/problem-reports\.js/);
   for (const [file, pageName] of [
     ["contextenbibliotheek.html", "Contextenbibliotheek"],
     ["gedeelde-oefenset.html", "Gedeelde oefenset"],
