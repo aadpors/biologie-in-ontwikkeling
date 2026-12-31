@@ -31132,7 +31132,7 @@
       }
     }
   },
-  "generatedAt": "2026-12-31T12:56:14.117Z",
+  "generatedAt": "2026-12-31T13:32:38.347Z",
   "models": {
     "primary": "@cf/google/gemma-4-26b-a4b-it",
     "verifier": "@cf/cloudflare/clef-2",
@@ -31173,19 +31173,19 @@
       "vwo-2026-t2"
     ],
     "priorityExamKeys": [],
-    "manifestSha256": "1ae34bc7e3986dde6d188af532d3ddf09969f60d8c32b3309e0511193ba26609",
-    "binasProgressSha256": "154e1e7e55a51b5ebe8358ae680b3177e63202d7a3d0c792abb75f2f3c35f74a",
+    "manifestSha256": "04904aab9e6ebf8dfac8ea1874c64687cff88d9c9339ffefd488d974f0e3f725",
+    "binasProgressSha256": "24737680bcdc8bd579e2a47e5a1155ea229a2b6adf3bf50f9f1f82d7dd3b0957",
     "rubricQuestionCount": 1189,
     "rubricQuestionIdsSha256": "0c7cec2997caeb2ebcad9812d455cd9b62e57da6c8bd840ed191d080739a1ed7"
   },
   "lastRun": {
     "lane": "syllabus",
-    "createdAt": "2026-12-31T12:55:25.067Z",
-    "selectedQuestionCount": 9,
-    "processedCount": 9,
-    "appliedCount": 9,
-    "skippedCount": 0,
-    "stoppedReason": null
+    "createdAt": "2026-12-31T13:32:36.949Z",
+    "selectedQuestionCount": 16,
+    "processedCount": 1,
+    "appliedCount": 0,
+    "skippedCount": 1,
+    "stoppedReason": "cloudflare_free_quota_or_capacity"
   },
   "examPriority": {
     "schemaVersion": 1,
