@@ -9,8 +9,8 @@ begin
   if has_table_privilege('anon', v_reports, 'INSERT') or has_table_privilege('authenticated', v_reports, 'INSERT') then
     raise exception 'Browser roles must not insert directly into problem reports';
   end if;
-  if not has_table_privilege('service_role', v_reports, 'INSERT') then
-    raise exception 'Service role must be able to insert reports';
+  if not has_column_privilege('service_role', v_reports, 'category', 'INSERT') then
+    raise exception 'Service role must be able to insert reports through its granted input columns';
   end if;
   if not (select relrowsecurity from pg_catalog.pg_class where oid = v_attempts) then
     raise exception 'Rate-limit attempts table must have RLS enabled';
