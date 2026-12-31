@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "description": "Gerichte correcties op CE 2028-masteryparen die zijn afgeleid uit de exacte CvTE-specificatie. De correcties worden toegepast met controle op de verwachte oude waarden.",
+  "corrections": [
+    {
+      "question_id": "ha21t1-q04",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t1-q09",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t1-q10",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t1-q12",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t1-q28",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t1-q29",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t1-q36",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t1-q38",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t2-q05",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t2-q18",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t3-q09",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t3-q11",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t3-q15",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t3-q16",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t3-q17",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t3-q24",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t3-q25",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t3-q35",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t3-q42",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha22t1-q02",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha22t1-q05",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha22t1-q07",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha22t1-q22",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha22t1-q39",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha22t1-q41",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha22t2-q01",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha22t2-q09",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha22t2-q33",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha22t2-q36",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha22t3-q07",
+      "target": "current",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "Herkennen"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De officiële CvTE-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t1-q12",
+      "target": "additional",
+      "endterm_code": "M2",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De aanvullende M2-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha21t2-q29",
+      "target": "additional",
+      "endterm_code": "M2",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De aanvullende M2-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    },
+    {
+      "question_id": "ha22t2-q01",
+      "target": "additional",
+      "endterm_code": "M2",
+      "expected_before": {
+        "mastery_level": "benoemen",
+        "mastery_verb": "beschrijven"
+      },
+      "mastery_level": "verklaren",
+      "mastery_verb": "Beschrijven",
+      "reason": "De aanvullende M2-specificatie gebruikt 'beschrijven hoe'; de vastgelegde contextafhankelijke interpretatie plaatst dit onder verklaren."
+    }
+  ]
+}

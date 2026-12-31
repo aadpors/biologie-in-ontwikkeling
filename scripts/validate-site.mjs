@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { PUBLICATION_LOGIC_REVISION } from './exam-publication-revision.mjs';
+import { firstOfficialMasteryPair, officialSpecificationStatement } from './cloudflare-content-review-utils.mjs';
 
 const html = fs.readFileSync('bibliotheek.html', 'utf8');
 const bioscopeHome = fs.readFileSync('index.html', 'utf8');
@@ -18,6 +19,41 @@ const sourceDataset = JSON.parse(fs.readFileSync('exam-data/bioscope-examenoefen
 const sourceTotals = sourceDataset.totals || {};
 const officialContextTitles = JSON.parse(fs.readFileSync('scripts/exam-context-titles.json', 'utf8'));
 const programmeTaxonomy = JSON.parse(fs.readFileSync('examenverwerker/0.19/rubricering-taxonomy.json', 'utf8'));
+const programmeRubricOverrides = JSON.parse(fs.readFileSync('scripts/exam-programme-rubricering-overrides.json', 'utf8'));
+const programmeOverridesByQuestion = new Map((programmeRubricOverrides.corrections || []).map(item => [
+  [item.question_id, item.target, item.endterm_code || 'current'].join(':'), item
+]));
+for (const question of sourceDataset.questions || []) {
+  const current = question.classification?.programmes?.current;
+  if (!current) continue;
+  const idMatch = String(question.id || '').match(/^(havo|vwo)-(20\d{2})-t([1-3])-q(\d{1,2})$/);
+  const rubricQuestionId = idMatch
+    ? (idMatch[1] === 'havo' ? 'ha' : 'vw') + idMatch[2].slice(-2) +
+      't' + idMatch[3] + '-q' + String(Number(idMatch[4])).padStart(2, '0')
+    : null;
+  if (!rubricQuestionId) continue;
+  const corrections = [
+    programmeOverridesByQuestion.get([rubricQuestionId, 'current', 'current'].join(':')),
+    ...(current.additional_matches || []).map(match =>
+      programmeOverridesByQuestion.get([rubricQuestionId, 'additional', match.endterm_code].join(':'))
+    )
+  ].filter(Boolean);
+  for (const correction of corrections) {
+    const target = correction.target === 'current'
+      ? current
+      : (current.additional_matches || []).find(match => match.endterm_code === correction.endterm_code);
+    if (!target) throw new Error('CE-rubriceringscorrectie verwijst naar een ontbrekende datasetkoppeling: ' + question.id);
+    const alreadyApplied = target.mastery_level === correction.mastery_level &&
+      String(target.mastery_verb || '').toLowerCase() === String(correction.mastery_verb || '').toLowerCase();
+    if (alreadyApplied) continue;
+    if (target.mastery_level !== correction.expected_before?.mastery_level ||
+        String(target.mastery_verb || '').toLowerCase() !== String(correction.expected_before?.mastery_verb || '').toLowerCase()) {
+      throw new Error('CE-rubriceringscorrectie weigert onverwachte datasetwaarde: ' + question.id + ' ' + correction.target);
+    }
+    target.mastery_level = correction.mastery_level;
+    target.mastery_verb = correction.mastery_verb;
+  }
+}
 const hasLegacyUnrefreshedDataset =
   sourceDataset.source.publicationLogicRevision !== PUBLICATION_LOGIC_REVISION;
 assert.equal(sourceDataset.schemaVersion, '1.0', 'Onbekende schema-versie van de oefendatabase');
@@ -172,6 +208,10 @@ for (const question of sourceDataset.questions) {
         question.id + ': volledig herbeoordeelde specificatie ontbreekt in de status');
       const conceptCode = String(current.concept_code || '').split(' ', 1)[0];
       const mastery = programmeTaxonomy.rubriceringGuidance2028.masteryLevels[question.level] || {};
+      const specificationText = programmeTaxonomy.rubriceringGuidance2028
+        ?.specificationTextByLevel?.[question.level]?.content || '';
+      const masteryInterpretation = programmeTaxonomy.rubriceringGuidance2028
+        ?.masteryVerbInterpretation2028 || {};
       if (String(current.endterm_code || '').startsWith('A')) {
         assert.equal(current.specification_ref, current.endterm_code,
           question.id + ': domein-A-specificatie verwijst niet naar de A-code');
@@ -189,9 +229,13 @@ for (const question of sourceDataset.questions) {
           assert.ok(parsed && conceptCodes.has(parsed[1]),
             question.id + ': ongeldige specificatieverwijzing ' + reference);
         }
-        assert.ok((mastery[current.mastery_level] || []).some(verb =>
-          String(verb).toLowerCase() === String(current.mastery_verb || '').toLowerCase()),
-          question.id + ': beheersingswerkwoord komt niet voor bij het gekozen niveau');
+        const officialPairs = references.map(reference => firstOfficialMasteryPair(
+          officialSpecificationStatement(specificationText, reference), mastery, masteryInterpretation
+        )).filter(Boolean);
+        assert.ok(officialPairs.some(pair =>
+          pair.mastery_level === current.mastery_level &&
+          String(pair.mastery_verb).toLowerCase() === String(current.mastery_verb || '').toLowerCase()
+        ), question.id + ': huidige mastery-combinatie komt niet overeen met een exacte CvTE-specificatie');
       }
       assert.ok(String(current.evidence || '').trim().length >= 3,
         question.id + ': concrete brononderbouwing van de primaire koppeling ontbreekt');
@@ -230,9 +274,13 @@ for (const question of sourceDataset.questions) {
             assert.ok(parsed && allowedConceptCodes.has(parsed[1]),
               question.id + ': ongeldige aanvullende specificatieverwijzing ' + reference);
           }
-          assert.ok((mastery[match.mastery_level] || []).some(verb =>
-            String(verb).toLowerCase() === String(match.mastery_verb || '').toLowerCase()
-          ), question.id + ': aanvullend beheersingswerkwoord past niet bij het niveau');
+          const additionalOfficialPairs = refs.map(reference => firstOfficialMasteryPair(
+            officialSpecificationStatement(specificationText, reference), mastery, masteryInterpretation
+          )).filter(Boolean);
+          assert.ok(additionalOfficialPairs.some(pair =>
+            pair.mastery_level === match.mastery_level &&
+            String(pair.mastery_verb).toLowerCase() === String(match.mastery_verb || '').toLowerCase()
+          ), question.id + ': aanvullende mastery-combinatie komt niet overeen met een exacte CvTE-specificatie');
         }
       }
     } else {

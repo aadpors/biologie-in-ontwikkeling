@@ -1214,7 +1214,7 @@ function makeDecisionId(prefix, value, index) {
 }
 
 /** Maps a numbered CE 2028 syllabus action to a level, keeping contextual verbs distinct. */
-function firstOfficialMasteryPair(statement, masteryLevels, masteryInterpretation = {}) {
+export function firstOfficialMasteryPair(statement, masteryLevels, masteryInterpretation = {}) {
   const candidates = Object.entries(masteryLevels || {}).flatMap(([mastery_level, verbs]) =>
     Array.isArray(verbs) ? verbs.map(mastery_verb => ({ mastery_level, mastery_verb })) : []
   );
@@ -1296,7 +1296,7 @@ function firstOfficialMasteryPair(statement, masteryLevels, masteryInterpretatio
   };
 }
 
-function officialSpecificationStatement(specificationText, specificationRef) {
+export function officialSpecificationStatement(specificationText, specificationRef) {
   const parsed = String(specificationRef || "").match(/^([MOP]\d+\.\d+), specificatie (\d+)$/i);
   if (!parsed) return null;
   const [, subdomainCode, numberText] = parsed;

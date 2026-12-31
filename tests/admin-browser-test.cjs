@@ -64,6 +64,13 @@ const fs = require("node:fs");
     });
     await page.route("**/ai-exam-bundles/cloudflare-ai-review-ledger.json", async route => {
       const ledger = JSON.parse(fs.readFileSync("ai-exam-bundles/cloudflare-ai-review-ledger.json", "utf8"));
+      // Keep this dashboard fixture independent of real Cloudflare review history.
+      // The repository ledger grows over time, so preserve one deterministic test trace.
+      for (const entry of Object.values(ledger.questions || {})) {
+        if (entry?.syllabus && typeof entry.syllabus === "object") {
+          delete entry.syllabus.selectionTrace;
+        }
+      }
       const questionId = Object.keys(ledger.questions || {})[0] || "havo-2022-t1-q01";
       const existing = ledger.questions?.[questionId] || {};
       ledger.questions = ledger.questions || {};

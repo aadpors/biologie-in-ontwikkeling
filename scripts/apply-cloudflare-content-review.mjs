@@ -4,6 +4,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import { listManifestExamKeys } from "./create-review-batch.mjs";
+import { applyExamProgrammeRubricOverrides } from "./exam-programme-rubricering-overrides.mjs";
 import {
   CLOUDFLARE_MODELS,
   CLOUDFLARE_REVIEW_PROMPT_VERSION,
@@ -159,7 +160,12 @@ function main() {
   const binasIndex = review.lane === "binas"
     ? readJson(path.join(ROOT, "ai-exam-bundles/binas-reference-index.json"), "BiNaS-index")
     : null;
-  const rubric = review.lane === "syllabus" ? readJson(rubricPath, "CE-rubricering") : null;
+  const rubric = review.lane === "syllabus"
+    ? applyExamProgrammeRubricOverrides(
+        readJson(rubricPath, "CE-rubricering"),
+        readJson(path.join(ROOT, "scripts/exam-programme-rubricering-overrides.json"), "CE-rubriceringscorrecties")
+      )
+    : null;
   const taxonomy = review.lane === "syllabus"
     ? readJson(path.join(ROOT, "examenverwerker/0.19/rubricering-taxonomy.json"), "CvTE-taxonomie")
     : null;
