@@ -1,7 +1,7 @@
 name: Validate website
 
 concurrency:
-  group: validate-site-${{ github.ref }}
+  group: validate-site-${{ github.event.pull_request.number || github.ref_name }}
   cancel-in-progress: true
 
 on:
