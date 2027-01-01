@@ -55,7 +55,7 @@ Deze inventaris is geen verwerkersovereenkomst of beoordeling van internationale
 | Wat is de passende AVG-grondslag en het precieze doel? | Mag niet uit de technische implementatie worden afgeleid | **Niet vastgesteld** |
 | Is BioScope-gebruik voor deze meldfunctie opgenomen in het verwerkingsregister en is een verwerkersovereenkomst met de betrokken leveranciers aanwezig? | Nodig voor bestuurlijke en contractuele beoordeling | **Niet gecontroleerd** |
 | Welke bewaartermijn geldt voor open meldingen, afgehandelde meldingen en interne notities? | De huidige tabel verwijdert meldingen niet automatisch | **Nog te besluiten** |
-| Welke bewaartermijn geldt voor de HMAC-hashes en hoe wordt die onafhankelijk van nieuw gebruik afgedwongen? | Het concept stelt verwijdering na 24 uur voor en plant een taak om dit elke vijf minuten af te dwingen | **In conceptmigratie; CI-validatie vereist** |
+| Welke bewaartermijn geldt voor de HMAC-hashes en hoe wordt die onafhankelijk van nieuw gebruik afgedwongen? | Verwijdering na 24 uur, gepland om elke vijf minuten uit te voeren | **Conceptmigratie én lokale CI-rechten-/jobtest geslaagd; nog niet op productie uitgerold** |
 | Welke privacyinformatie krijgen leerlingen en docenten en bij wie kunnen zij terecht? | De bestaande formulierwaarschuwing is geen volledige privacyverklaring | **Nog te publiceren na akkoord** |
 | Zijn de leveranciers, regio's, subverwerkers en doorgiften passend beoordeeld? | De botcontrole en database hebben verschillende leveranciers | **Niet gecontroleerd** |
 | Wie behandelt inzage-, verwijder- en andere privacyverzoeken? | Er is nog geen gebruikersgerichte verwijderfunctie | **Nog te beleggen** |
@@ -89,7 +89,7 @@ Onderstaande tekst is uitsluitend een invulconcept. Publiceer hem pas nadat de v
 - [ ] Verwerkingsregister en leveranciers-/verwerkersafspraken beoordeeld.
 - [ ] Leveranciers, subverwerkers, regio's en doorgiften beoordeeld.
 - [ ] Bewaartermijnen vastgesteld en goedgekeurd.
-- [ ] Automatische opschoning voor meldingen gebouwd en getest (HMAC- en Cron-historieopruiming staat in de conceptmigratie en moet nog door CI worden gevalideerd).
+- [ ] Automatische opschoning voor de inhoud van meldingen gebouwd en getest (bewaartermijn nog niet vastgesteld). De aparte HMAC- en Cron-historieopruiming staat in de conceptmigratie; de lokale CI-controle op rechten en registratie van beide jobs is geslaagd, maar de migratie is niet op productie uitgerold.
 - [ ] Privacyverklaring aangepast en door de verantwoordelijke goedgekeurd.
 - [ ] Contactpunt en procedure voor privacyverzoeken aangewezen.
 - [ ] Echte Turnstile-widget aangemaakt voor de definitieve hostnaam; secret alleen als Supabase Function Secret.
