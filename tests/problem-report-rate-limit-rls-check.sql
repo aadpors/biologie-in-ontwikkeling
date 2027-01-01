@@ -69,6 +69,9 @@ begin
   if v_count <> 0 then
     raise exception 'An admin without an active verified factor must not read reports, even with a stale AAL2 claim';
   end if;
+  if bioscope_private.current_user_has_verified_mfa_factor() then
+    raise exception 'The current admin has no verified MFA factor but the private check returned true';
+  end if;
   update public.bioscope_problem_reports
   set status='resolved'
   where id='00000000-0000-4000-8000-000000000224';
@@ -92,6 +95,9 @@ begin
   where id='00000000-0000-4000-8000-000000000224';
   if v_count <> 0 then
     raise exception 'An admin at AAL1 must not read problem reports';
+  end if;
+  if not bioscope_private.current_user_has_verified_mfa_factor() then
+    raise exception 'The verified factor fixture must be visible to the private check';
   end if;
   update public.bioscope_problem_reports
   set status='resolved'
@@ -117,6 +123,9 @@ begin
   where id='00000000-0000-4000-8000-000000000224';
   if v_count <> 1 then
     raise exception 'A permanent non-anonymous admin must be able to read a problem report';
+  end if;
+  if not bioscope_private.current_user_has_verified_mfa_factor() then
+    raise exception 'AAL2 admin must have an active verified factor';
   end if;
   update public.bioscope_problem_reports
   set status='resolved',admin_note='RLS-test bevestigd',resolved_at=now(),updated_at=now()
@@ -155,6 +164,25 @@ declare
   v_reports regclass := 'public.bioscope_problem_reports'::regclass;
   v_attempts regclass := 'bioscope_private.problem_report_attempts'::regclass;
 begin
+  if not exists (
+    select 1
+    from pg_catalog.pg_proc p
+    join pg_catalog.pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'bioscope_private'
+      and p.proname = 'current_user_has_verified_mfa_factor'
+      and p.prosecdef
+      and pg_catalog.pg_get_userbyid(p.proowner) = 'postgres'
+      and coalesce(array_to_string(p.proconfig, ','), '') like '%search_path=""%'
+      and has_function_privilege('authenticated', p.oid, 'EXECUTE')
+      and not has_function_privilege('anon', p.oid, 'EXECUTE')
+  ) then
+    raise exception 'Private MFA check must be postgres-owned, search_path-safe and callable only by authenticated users';
+  end if;
+  if has_table_privilege('authenticated','auth.mfa_factors','SELECT')
+     or has_table_privilege('anon','auth.mfa_factors','SELECT') then
+    raise exception 'Browser roles must not get direct read access to Authenticator factor records';
+  end if;
+
   if not (select relrowsecurity from pg_catalog.pg_class where oid = v_reports) then
     raise exception 'Problem report table must have RLS enabled';
   end if;
