@@ -13,6 +13,10 @@ on:
       - 'tests/bibliotheek-output-security.test.mjs'
       - 'tests/inventory-exam-upload-security.test.mjs'
       - 'tests/exam-renderer-output-security.test.mjs'
+      - 'tests/learner-request-security.test.mjs'
+      - 'supabase/functions/bioscope-learner-accounts/index.ts'
+      - 'supabase/functions/bioscope-learner-login/index.ts'
+      - 'supabase/functions/bioscope-delete-learner-account/index.ts'
       - 'contextenbibliotheek.html'
       - 'assets/css/bioscope-shell.css'
       - 'assets/site-analytics.js'
@@ -216,6 +220,8 @@ jobs:
         run: node --test tests/inventory-exam-upload-security.test.mjs
       - name: Test exam renderer URL validation and output encoding
         run: node --test tests/exam-renderer-output-security.test.mjs
+      - name: Test learner endpoint request limits and access controls
+        run: node --test tests/learner-request-security.test.mjs
       - name: Test contextenbibliotheek indexing and curriculum links
         run: |
           node --check assets/js/contextenbibliotheek.mjs
