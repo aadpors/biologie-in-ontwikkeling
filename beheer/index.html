@@ -615,7 +615,7 @@ function renderProblemReports(){
     if(report.report_origin==="question"&&report.question_id){
       meta.append(problemReportText("span","",report.question_id));
       const repetitions=repeatCounts.get(report.question_id)||1;
-      if(repetitions>1)meta.append(problemReportText("span","problem-report-repeat",repetitions+" meldingen over deze vraag"));
+      if(repetitions>1)meta.append(problemReportText("span","problem-report-repeat",repetitions+" recente meldingen over deze vraag"));
     }
     if(report.exam_level&&report.exam_year&&report.exam_period){
       meta.append(problemReportText("span","",report.exam_level.toUpperCase()+" "+report.exam_year+" · tijdvak "+report.exam_period));
