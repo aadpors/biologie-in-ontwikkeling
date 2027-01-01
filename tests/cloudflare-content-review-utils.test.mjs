@@ -2383,7 +2383,7 @@ test("apply persists lane audit metadata for an all-deferred batch without chang
     "A deferred item must stay eligible; only audit scheduling metadata may be persisted.");
 });
 
-test("apply persists primary model claims and official specification binding in the review ledger", (t) => {
+test("apply persists model claims, official specification binding and per-batch verifier audits", (t) => {
   const { root, questionId } = createBinasApplyFixture(t);
   const reviewPath = path.join(root, "review-result.json");
   const review = JSON.parse(fs.readFileSync(reviewPath, "utf8"));
@@ -2400,8 +2400,23 @@ test("apply persists primary model claims and official specification binding in 
     matched: true,
     correctedFields: ["endterm_code", "concept_code", "mastery_level", "mastery_verb"]
   };
+  const reviewerImageBatches = [{
+    batch: 1,
+    imageIndexes: [1, 2, 4, 5],
+    valid: true,
+    errors: [],
+    usage: { inputTokens: 1200, outputTokens: 0, estimatedNeurons: 18 },
+    reviewer: {
+      questionId,
+      sourceFingerprint: question.sourceFingerprint,
+      verdict: "pass",
+      confidence: { primary_specification: 0.94, source_sufficient: 0.98 },
+      decisionEvidence: { primary_specification: { confidence: 0.94 } }
+    }
+  }];
   review.results[0].primaryModelClaims = modelClaims;
   review.results[0].primarySpecificationBinding = binding;
+  review.results[0].reviewerImageBatches = reviewerImageBatches;
   fs.writeFileSync(reviewPath, JSON.stringify(review, null, 2) + "\n");
 
   runBinasApply(root);
@@ -2410,6 +2425,8 @@ test("apply persists primary model claims and official specification binding in 
   ));
   assert.deepEqual(ledger.questions[questionId].binas.primaryModelClaims, modelClaims);
   assert.deepEqual(ledger.questions[questionId].binas.primarySpecificationBinding, binding);
+  assert.deepEqual(ledger.questions[questionId].binas.reviewerImageBatches, reviewerImageBatches,
+    "The apply step must persist each independent image-batch verdict and measured model usage.");
 });
 
 test("apply integration keeps new BiNaS table mappings as unverified private-page candidates", (t) => {
