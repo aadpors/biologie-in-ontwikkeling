@@ -51,6 +51,8 @@ De voorbereidende notificatie-Edge Function is aanvullend aangescherpt:
 - responseheaders no-store, nosniff en no-referrer;
 - geen Mailjet-responsebody of foutobjecten met mogelijk persoonlijke gegevens meer naar platformlogs schrijven.
 
+De databaseclaim voorkomt dat hetzelfde leerlingbericht meerdere e-mails kan triggeren: een notificatieclaim is eenmalig, na een mislukte providerpoging kan na tien minuten opnieuw worden geprobeerd, en na succesvolle aflevering wordt het bericht definitief als verzonden gemarkeerd. De integratietest controleert dubbele claims en replay na aflevering.
+
 Deze functie is niet in het gehoste Supabase-project gedeployed. De e-mailnotificatie blijft dus een preview-codepad.
 
 ## Releasevoorwaarden
