@@ -801,8 +801,8 @@ for (const item of scienceRecords) {
 }
 assert.ok(html.includes("x.lessonRole===value('lesson-role-filter')") && html.includes("x.themeCluster===value('cluster-filter')"),
   'De filters voor didactische lesrol en thematische cluster moeten daadwerkelijk filteren');
-assert.ok(html.includes('${x.lessonRole}') && html.includes('${x.themeCluster}'),
-  'Publicatiekaarten moeten lesrol en thematische cluster zichtbaar tonen');
+assert.ok(html.includes('${escapeHtml(x.lessonRole)}') && html.includes('${escapeHtml(x.themeCluster)}'),
+  'Publicatiekaarten moeten lesrol en thematische cluster veilig zichtbaar tonen');
 
 assert.ok(html.includes("$('science-filter-groups').hidden=p!=='science'") && html.includes("$('education-filter-group').hidden=p!=='education'"),
   'Paginawisseling moet volledige filtergroepen tonen/verbergen, niet losse filteronderdelen');
