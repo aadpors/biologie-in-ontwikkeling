@@ -757,5 +757,6 @@ const recoveryRequested=new URLSearchParams(location.hash.slice(1)).get("type")=
 if(recoveryRequested){show("recovery-view");message("Stel een nieuw wachtwoord in.");}
 else verify().catch(()=>message("De aanmeldservice is tijdelijk niet bereikbaar.","error"));
 </script>
+<footer style="max-width:1180px;margin:18px auto;padding:10px 24px;color:#66736b;font-size:12px"><a href="../privacyverklaring.html">Privacyverklaring (concept)</a></footer>
 </body>
 </html>
