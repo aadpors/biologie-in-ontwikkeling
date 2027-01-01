@@ -101,7 +101,7 @@ description.minLength = 10;
 description.maxLength = 3000;
 description.rows = 5;
 description.placeholder = "Beschrijf kort wat er niet klopt of niet werkt…";
-const helper = element("span", "bs-problem-helper", "10–3000 tekens. Vermeld geen namen of andere persoonsgegevens.");
+const helper = element("span", "bs-problem-helper", "10–3000 tekens. Deel geen namen of andere persoonsgegevens. Alleen BioScope-beheerders kunnen deze melding inzien.");
 const honeypotWrap = element("div", "bs-problem-honeypot");
 honeypotWrap.setAttribute("aria-hidden", "true");
 const honeypotLabel = element("label", "", "Laat dit veld leeg");
