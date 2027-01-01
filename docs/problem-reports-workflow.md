@@ -36,7 +36,7 @@ Meldingen lopen niet rechtstreeks via de browser naar de databasetabel. De brows
 - eist een geldige Cloudflare Turnstile-token en controleert server-side de Siteverify-uitkomst, hostname en action `problem_report`;
 - gebruikt het door de Cloudflare-edge aangeleverde `CF-Connecting-IP` voor de limiter; caller-supplied `X-Forwarded-For` wordt niet vertrouwd;
 - bewaart alleen een HMAC-SHA-256-hash van dat adres, nooit het ruwe IP-adres;
-- staat maximaal 40 geslaagde meldingen per 15 minuten en 200 per 24 uur per verbinding toe;
+- staat maximaal 40 door Turnstile geverifieerde inzendpogingen per 15 minuten en 200 per 24 uur per verbinding toe;
 - slaat het Turnstile-token niet op. De rate-limitregels ouder dan 24 uur worden bij een volgende inzending uit de private tabel opgeschoond.
 
 De aparte limiettabel staat in het niet-blootgestelde schema `bioscope_private`. Alleen de service role mag de limiter gebruiken. Anonieme en aangemelde browserrollen hebben geen INSERT-recht op de meldingentabel en kunnen de limiter niet aanroepen.
