@@ -31,12 +31,13 @@ Deze review behandelt de meldfunctie en de relevante Supabase-toegangsbeveiligin
 
 ### 3. Supabase Security Advisor
 
-De actuele Security Advisor geeft drie soorten waarschuwingen die zorgvuldig moeten worden geïnterpreteerd:
+De actuele Security Advisor geeft drie soorten waarschuwingen (naast één informatieve RLS-melding) die zorgvuldig moeten worden geïnterpreteerd:
 
 | Melding | Beoordeling |
 |---|---|
 | Drie SECURITY DEFINER-functies in public zijn aan authenticated beschikbaar | Deze functies zijn bewust de docent-API voor oefensets maken, bijwerken en publiceren. De live definities zijn postgres-owned, hebben een lege search_path, controleren auth.uid() en public.is_bioscope_teacher() en beperken updates/publicaties tot de eigenaar. De waarschuwing blijft terecht zichtbaar omdat een aangemelde gebruiker de functies kan aanroepen. Het is geen reden om ze blind te verwijderen; de autorisatie moet expliciet in lokale en Supabase-integratietests worden bewezen. |
 | Negen tabellen in bioscope_private hebben RLS zonder client policies | Dit is bewust deny-by-default. Het schema is niet opgenomen in de Data API-schema's en browserrollen hebben geen directe tabelprivileges. Privileged code gebruikt alleen de bedoelde server/RPC-paden. De RLS-zonder-policy-waarschuwing is op zichzelf geen lek, zolang schema-exposure en privileges zo blijven. |
+| Anonieme toegangspolicies op twee oefensettabellen en Realtime | Supabase Auth gebruikt voor ingelogde anonieme accounts eveneens de Postgres-rol `authenticated`, waardoor de advisor naar de policy-rol kijkt en niet zelfstandig kan vaststellen of de voorwaarden veilig zijn. De twee docenttabellen vereisen daarnaast `public.is_bioscope_teacher()` (vertrouwde `app_metadata.role` admin/teacher) en eigenaarschap. De Realtime-helper controleert of het onderwerp bij de eigenaar of bij de gekoppelde, niet-anonieme leerling hoort; anonieme sessies worden voor de leerlingroute expliciet geweigerd. De nieuwe PostgreSQL-regressietest controleert dat een ingelogde anonieme Auth-identiteit geen docentsets of items kan lezen en geen docentset kan maken. De Supabase-integratietest controleert dat een buitenstaander geen gespreksbroadcasts ontvangt. De advisor-waarschuwing blijft contextueel zichtbaar omdat de policies op `authenticated` staan; verander die rol niet zonder de bestaande leerling-/chatarchitectuur opnieuw te testen. |
 | Leaked Password Protection staat uit | Supabase documenteert deze controle als Pro-plan en hoger. Het project staat op Free; de controle kan dus niet zonder planwijziging worden ingeschakeld. Er wordt geen betaalde upgrade gedaan. Gebruik voor beheeraccounts unieke, lange wachtwoorden en beoordeel MFA binnen de bestaande planmogelijkheden. |
 
 **Niet doen:** alle SECURITY DEFINER-functies in één keer intrekken of alle private RLS-tabellen van algemene policies voorzien. Dat kan de bestaande backend en privacy juist beschadigen.
