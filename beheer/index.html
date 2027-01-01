@@ -663,7 +663,7 @@ async function ensureProblemReportMfa() {
   if (!gate || !content) return false;
   const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   if (assurance.error || !assurance.data) throw assurance.error || new Error("MFA-status ontbreekt.");
-  if (assurance.data.currentLevel === "aal2") {
+  if (assurance.data.currentLevel === "aal2" && assurance.data.nextLevel === "aal2") {
     gate.classList.add("hidden");
     content.hidden = false;
     clearProblemReportMfaSetup();
@@ -744,7 +744,7 @@ async function verifyProblemReportMfa() {
     });
     if (verified.error) throw verified.error;
     const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (assurance.error || assurance.data?.currentLevel !== "aal2") {
+    if (assurance.error || assurance.data?.currentLevel !== "aal2" || assurance.data?.nextLevel !== "aal2") {
       throw assurance.error || new Error("De sessie heeft nog geen AAL2-bevestiging.");
     }
     clearProblemReportMfaSetup();
