@@ -64,6 +64,8 @@ function isText(value, min, max) {
   return typeof value === "string" && value.trim().length >= min && value.trim().length <= max;
 }
 
+const MAX_REQUEST_BODY_BYTES = 8192;
+
 function validateReport(body) {
   const categories = new Set(["content_error", "unclear_content", "technical_issue", "image_or_source", "other"]);
   const pageKeys = new Set(["home", "practice", "teacher", "shared_practice", "teacher_report", "conversation", "other"]);
@@ -111,6 +113,37 @@ function validateReport(body) {
   }
 
   return report;
+}
+
+async function readJsonBody(req) {
+  const reader = req.body?.getReader();
+  if (!reader) return { body: null, tooLarge: false };
+
+  const chunks = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_REQUEST_BODY_BYTES) {
+        await reader.cancel();
+        return { body: null, tooLarge: true };
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const bytes = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  const source = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  return { body: JSON.parse(source), tooLarge: false };
 }
 
 async function hashIp(ip) {
@@ -178,9 +211,13 @@ Deno.serve(async req => {
   }
 
   try {
-    const contentLength = Number(req.headers.get("content-length") || "0");
-    if (contentLength > 8192) return json({ error: "De melding is te groot." }, 413, origin);
-    const body = await req.json();
+    const contentLengthHeader = req.headers.get("content-length");
+    if (contentLengthHeader !== null && Number(contentLengthHeader) > MAX_REQUEST_BODY_BYTES) {
+      return json({ error: "De melding is te groot." }, 413, origin);
+    }
+    const parsedBody = await readJsonBody(req);
+    if (parsedBody.tooLarge) return json({ error: "De melding is te groot." }, 413, origin);
+    const body = parsedBody.body;
     const report = validateReport(body);
     if (!report) return json({ error: "De melding bevat ongeldige of onvolledige gegevens." }, 400, origin);
 
