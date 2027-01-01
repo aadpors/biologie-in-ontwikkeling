@@ -71,7 +71,19 @@ select cron.schedule(
   $job$
 );
 
--- Houd de historie van de twee housekeeping-jobs begrensd.
+-- Voorstel voor retentie van meldingsinhoud: maximaal 180 dagen vanaf ontvangst.
+-- Dit is een technische concepttermijn en moet vóór vrijgave door de
+-- verwerkingsverantwoordelijke/privacy officer worden goedgekeurd.
+select cron.schedule(
+  'bioscope-problem-report-report-retention',
+  '30 3 * * *',
+  $job$
+    delete from public.bioscope_problem_reports
+     where created_at < now() - interval '180 days';
+  $job$
+);
+
+-- Houd de historie van uitsluitend de eigen housekeeping-jobs begrensd.
 select cron.schedule(
   'bioscope-problem-report-cron-history-cleanup',
   '15 3 * * *',
@@ -81,6 +93,7 @@ select cron.schedule(
      where history.jobid = scheduled.jobid
        and scheduled.jobname in (
          'bioscope-problem-report-attempt-cleanup',
+         'bioscope-problem-report-report-retention',
          'bioscope-problem-report-cron-history-cleanup'
        )
        and history.end_time < now() - interval '7 days';
