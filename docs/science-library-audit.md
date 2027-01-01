@@ -600,3 +600,12 @@ Gerichte metadata-correcties:
 Geen kaarten zijn verwijderd omdat zij specialistisch zijn: de verdiepingslaag blijft waardevol voor vwo en docentachtergrond. Wel is de standaardweergave aangepast zodat eerst de kernleskaarten verschijnen en alle andere kaarten via één expliciete keuze beschikbaar blijven.
 
 De volledige analyse en de beslisregels voor toekomstige selectie staan in [de kwaliteits- en relevantieaudit](library-quality-audit-2026-11.md).
+
+
+## Maandreview 1 januari 2027
+
+Toegevoegd:
+- **s78** – langdurige bemesting, erfelijke differentiatie in planthoogte en droogterespons; cluster Genetica en evolutie. Deze kaart vult de plantkundige kant van selectie aan naast de bestaande microbiële evolutiecasus.
+- **s79** – meta-analyse van waterlogging en plantengroei/fotosynthese; cluster Ontwikkeling en plantfysiologie. Deze kaart verbreedt de plantfysiologische dekking buiten stomatale regulatie en bodemmicrobiomen.
+
+De nieuwe kaarten zijn niet dubbel op DOI, URL of titel. De belangrijkste resterende hiaten blijven nierfunctie/osmoregulatie, schildklier/stress-as, synaptische transmissie, plantenhormonen en plantafweer, waterkwaliteit/voedselwebben en gedragsecologie. De zoekronde onderzocht plantstress, droogte, waterlogging, plantengroei, ecologische netwerken en fysiologisch redeneren; er was geen sterke kandidaat die de nier-/hormoonhiaten rechtstreeks en op een lesgeschikt niveau vulde.
