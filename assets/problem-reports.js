@@ -78,6 +78,11 @@ categoryLabel.htmlFor = "bs-problem-category";
 const category = element("select", "bs-problem-category");
 category.id = "bs-problem-category";
 category.required = true;
+const categoryPlaceholder = element("option", "", "Kies een categorie");
+categoryPlaceholder.value = "";
+categoryPlaceholder.disabled = true;
+categoryPlaceholder.selected = true;
+category.append(categoryPlaceholder);
 for (const [value, label] of Object.entries(categoryLabels)) {
   const option = element("option", "", label);
   option.value = value;
@@ -253,6 +258,11 @@ function pageMetadata(questionCard) {
 form.addEventListener("submit", async event => {
   event.preventDefault();
   if (sending) return;
+  if (!Object.hasOwn(categoryLabels, category.value)) {
+    setReportStatus("Kies eerst een categorie voor je melding.", "error");
+    category.focus();
+    return;
+  }
   const body = description.value.trim();
   if (body.length < 10 || body.length > 3000) {
     setReportStatus("Beschrijf het probleem in minimaal 10 en maximaal 3000 tekens.", "error");
