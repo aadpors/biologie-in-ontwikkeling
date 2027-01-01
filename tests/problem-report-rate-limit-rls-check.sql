@@ -1,6 +1,21 @@
 
 -- RLS authorization test: a teacher account cannot read or update reports,
 -- while a permanent non-anonymous admin can. This runs only in local disposable CI.
+-- Disposable test identities for Authenticator Assurance Level policies.
+insert into auth.users (id,aud,role,email,raw_app_meta_data,raw_user_meta_data)
+values
+ ('11111111-1111-4111-8111-111111111111','authenticated','authenticated','problem-report-admin@example.test','{"role":"admin"}'::jsonb,'{}'::jsonb),
+ ('44444444-4444-4444-8444-444444444444','authenticated','authenticated','problem-report-admin-no-factor@example.test','{"role":"admin"}'::jsonb,'{}'::jsonb)
+on conflict (id) do nothing;
+
+insert into auth.mfa_factors (id,user_id,factor_type,status,created_at,updated_at)
+values (
+ 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+ '11111111-1111-4111-8111-111111111111',
+ 'totp','verified',now(),now()
+)
+on conflict (id) do nothing;
+
 insert into public.bioscope_problem_reports (
   id,category,description,page_key,page_path,page_title,report_origin
 ) values (
@@ -39,6 +54,30 @@ begin
   end if;
 end;
 $teacher_report_access$;
+reset role;
+
+set role authenticated;
+select set_config('request.jwt.claim.sub','44444444-4444-4444-8444-444444444444',false);
+select set_config('request.jwt.claims','{"sub":"44444444-4444-4444-8444-444444444444","role":"authenticated","is_anonymous":false,"aal":"aal2","app_metadata":{"role":"admin"}}',false);
+do $admin_aal2_without_factor$
+declare
+  v_count integer;
+  v_rows integer;
+begin
+  select count(*) into v_count from public.bioscope_problem_reports
+  where id='00000000-0000-4000-8000-000000000224';
+  if v_count <> 0 then
+    raise exception 'An admin without an active verified factor must not read reports, even with a stale AAL2 claim';
+  end if;
+  update public.bioscope_problem_reports
+  set status='resolved'
+  where id='00000000-0000-4000-8000-000000000224';
+  get diagnostics v_rows = row_count;
+  if v_rows <> 0 then
+    raise exception 'An admin without an active verified factor must not update reports';
+  end if;
+end;
+$admin_aal2_without_factor$;
 reset role;
 
 set role authenticated;
@@ -105,6 +144,11 @@ reset role;
 
 delete from public.bioscope_problem_reports
 where id='00000000-0000-4000-8000-000000000224';
+delete from auth.mfa_factors where id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+delete from auth.users where id in (
+ '11111111-1111-4111-8111-111111111111',
+ '44444444-4444-4444-8444-444444444444'
+);
 
 do $report_rate_limit_check$
 declare
