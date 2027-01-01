@@ -90,7 +90,7 @@ De actuele databasepolicies zijn afzonderlijk read-only gecontroleerd:
 
 Daarmee zijn de tijdelijke brede policies uit de oorspronkelijke ingest-migratie in de live database aantoonbaar vervangen. Het resterende risico zit niet in een anonieme tabeltoegang, maar in de niet-geverifieerde inhoud van de actieve v4 Edge Function en de toegestane ZIP-upload/afhandeling.
 
-De productie-database bevatte tijdens de read-only controle 28 historische uploadjobs. Alle 28 waren PDF's; er waren geen ZIP-jobs. De grootste geregistreerde PDF was 6.818.994 bytes (circa 6,5 MiB); het 95e percentiel was circa 6,1 MiB. De meest recente job dateerde van 17 november 2026.
+De productie-database bevatte tijdens de read-only controle 28 historische uploadjobs. Alle 28 waren PDF's; er waren geen ZIP-jobs. De private bucket bevatte 56 objecten: 28 PDF's en 28 JSON-inventarisbestanden, geen ZIP- of binaire objecten. Het grootste object was 6.818.994 bytes (circa 6,5 MiB); het 95e percentiel van de uploads was circa 6,1 MiB. De meest recente job dateerde van 17 november 2026.
 
 De previewbranch bevat nu een aangescherpte versie:
 - exacte allowlist voor de BioScope-productie-origin, met localhost uitsluitend in een niet-gehoste ontwikkelruntime;
@@ -100,7 +100,8 @@ De previewbranch bevat nu een aangescherpte versie:
 - atomische statusclaim, zodat alleen één verzoek een job van `uploaded` of `failed` naar `processing` kan zetten;
 - generieke foutmeldingen en no-store/nosniff/no-referrer-headers;
 - Supabase-JS SDK vastgezet op versie 2.121.0;
-- ZIP-inventarisatie tijdelijk uitgeschakeld. Deze wordt pas opnieuw ingeschakeld nadat streamingdecompressie met harde grenzen op gecomprimeerde én uitgepakte bytes en een test op zip-bombs is geïmplementeerd.
+- ZIP-inventarisatie tijdelijk uitgeschakeld. Deze wordt pas opnieuw ingeschakeld nadat streamingdecompressie met harde grenzen op gecomprimeerde én uitgepakte bytes en een test op zip-bombs is geïmplementeerd;
+- een nieuwe preview-migratie verkleint de Storage-bucketlimiet van 500 MiB naar 16 MiB, houdt de bucket privé en staat alleen `application/pdf` en `application/json` toe. De 28 bestaande PDF's en 28 JSON-manifesten vallen binnen deze limiet.
 
 De 16 MiB-grens ligt boven alle 28 historische PDF-uploads, maar is een nieuwe functionele limiet die vóór vrijgave moet worden beoordeeld. De ZIP-uitzetting is bewust een tijdelijke beperking in de preview. De live Storage-bucket staat ZIP-bestanden nog toe tot 500 MiB; zolang de deployed functie niet kon worden vergeleken, is niet bewezen dat de live handler ZIP's weigert of veilig begrenst. De combinatie van een private bucket en admin-only policies beschermt tegen anonieme toegang, maar voorkomt geen te grote geheugenbelasting door een geautoriseerde adminupload.
 
