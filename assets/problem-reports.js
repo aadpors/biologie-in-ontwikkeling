@@ -152,6 +152,12 @@ function setReportStatus(message, kind = "") {
   status.textContent = message;
   status.className = "bs-problem-status" + (kind ? " is-" + kind : "");
 }
+const missingCategoryMessage = "Kies eerst een categorie voor je melding.";
+category.addEventListener("change", () => {
+  if (status.classList.contains("is-error") && status.textContent === missingCategoryMessage) {
+    setReportStatus("");
+  }
+});
 function onTurnstileToken(token) {
   turnstileToken = typeof token === "string" ? token : "";
   submitButton.disabled = !turnstileToken || sending || reportSubmitted;
@@ -268,7 +274,7 @@ form.addEventListener("submit", async event => {
   event.preventDefault();
   if (sending) return;
   if (!Object.hasOwn(categoryLabels, category.value)) {
-    setReportStatus("Kies eerst een categorie voor je melding.", "error");
+    setReportStatus(missingCategoryMessage, "error");
     category.focus();
     return;
   }
