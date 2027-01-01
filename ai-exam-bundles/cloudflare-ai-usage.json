@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "dayUtc": "2027-01-01",
-  "estimatedNeuronsReserved": 10959,
+  "estimatedNeuronsReserved": 12054,
   "calls": 29,
-  "requestAttempts": 33,
-  "lastUpdatedAt": "2027-01-01T19:05:54.186Z",
-  "quotaBlockedUntil": "2027-01-01T20:35:54.186Z",
+  "requestAttempts": 34,
+  "lastUpdatedAt": "2027-01-01T23:34:33.771Z",
+  "quotaBlockedUntil": "2027-01-02T01:04:33.932Z",
   "modelAccessBlocked": false,
   "modelAccessBlockReason": "Cloudflare Workers AI daily free allocation exhausted; retry after a 90-minute quiet period.",
   "measuredUsage": {
