@@ -705,7 +705,10 @@ async function startProblemReportMfaEnrollment() {
     }
     problemReportMfaFactorId = data.id;
     problemReportMfaMode = "enroll";
-    $("problem-report-mfa-qr").src = data.totp.qr_code;
+    const qrCode = String(data.totp.qr_code);
+    $("problem-report-mfa-qr").src = qrCode.startsWith("data:image/")
+      ? qrCode
+      : "data:image/svg+xml;charset=utf-8," + encodeURIComponent(qrCode);
     $("problem-report-mfa-secret").textContent = data.totp.secret;
     $("problem-report-mfa-enroll-setup").classList.remove("hidden");
     $("problem-report-mfa-enroll-code").focus();
