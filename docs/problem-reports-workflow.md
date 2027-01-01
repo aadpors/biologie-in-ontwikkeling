@@ -52,3 +52,7 @@ Zolang één van deze configuratiegegevens ontbreekt, weigert de Edge Function d
 - Bepaal vóór publieke activering een bewaartermijn voor de meldingsinhoud en voer die termijn ook technisch uit. De huidige beheerinbox heeft geen verwijderactie of automatische opschoning voor meldingen; afgehandelde meldingen blijven dus in de tabel staan totdat ze via een bevoegde databasebeheerhandeling worden verwijderd. De afzonderlijke IP-hashes in de limiter worden wel ouder dan 24 uur verwijderd bij een volgende geverifieerde inzending.
 - Werk vóór activering de privacyverklaring bij. Beschrijf daarin de gegevens in de melding, het doel, de beperkte beheerderstoegang, de bewaartermijn en de tijdelijke HMAC-hash voor misbruikbeperking. De invoer waarschuwt gebruikers om geen persoonsgegevens te vermelden, maar kan dat niet technisch afdwingen.
 - Controleer bij de eerste gehoste test dat `CF-Connecting-IP` niet door een aanroeper kan worden vervalst. De lokale CI draait zonder de publieke Supabase/Cloudflare-ingangslaag en bewijst die netwerk-eigenschap dus niet.
+
+## Privacyreview
+
+Lees vóór vrijgave ook het [privacyreviewdocument](problem-reports-privacy-review.md). Daarin staan de gegevensinventaris, de externe gegevensstromen en de besluiten die door de privacyverantwoordelijke moeten worden bevestigd. Dit document is een concept en vervangt geen formele privacybeoordeling.
