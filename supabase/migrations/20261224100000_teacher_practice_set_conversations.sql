@@ -322,13 +322,14 @@ as $fn$
 declare
  v_result jsonb;
  v_claimed_at timestamptz;
+ v_sent_at timestamptz;
 begin
  if (auth.jwt()->>'role') is distinct from 'service_role' then raise exception 'Trusted notification backend required'; end if;
 
  -- Lock and claim the exact learner-authored message. A successful claim can be
  -- consumed once; a failed provider attempt may be retried after ten minutes.
  select m.notification_claimed_at,m.notification_sent_at
- into v_claimed_at
+ into v_claimed_at,v_sent_at
  from bioscope_private.teacher_practice_set_conversations c
  join bioscope_private.teacher_practice_set_messages m on m.conversation_id=c.id
  join public.teacher_practice_sets s on s.id=c.practice_set_id
@@ -337,7 +338,7 @@ begin
    and m.sender_role='learner' and s.status in ('published','archived')
  for update of m;
 
- if not found then return null; end if;
+ if not found or v_sent_at is not null then return null; end if;
  if v_claimed_at is not null and v_claimed_at > pg_catalog.clock_timestamp() - interval '10 minutes' then
   return null;
  end if;
@@ -432,11 +433,20 @@ grant execute on function public.get_teacher_practice_set_conversation_report(uu
 create or replace function public.get_practice_set_message_notification(
  p_conversation_id uuid,p_message_id uuid,p_learner_id uuid
 )
-returns jsonb language sql stable security invoker set search_path='' as $fn$
+returns jsonb language sql volatile security invoker set search_path='' as $fn$
  select bioscope_private.get_practice_set_message_notification($1,$2,$3);
 $fn$;
 revoke all on function public.get_practice_set_message_notification(uuid,uuid,uuid) from public,anon,authenticated;
 grant execute on function public.get_practice_set_message_notification(uuid,uuid,uuid) to service_role;
+
+create or replace function public.mark_practice_set_message_notification_sent(
+ p_conversation_id uuid,p_message_id uuid,p_learner_id uuid
+)
+returns boolean language sql volatile security invoker set search_path='' as $fn$
+ select bioscope_private.mark_practice_set_message_notification_sent($1,$2,$3);
+$fn$;
+revoke all on function public.mark_practice_set_message_notification_sent(uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function public.mark_practice_set_message_notification_sent(uuid,uuid,uuid) to service_role;
 
 
 -- Live updates use two private, set-scoped topics:
