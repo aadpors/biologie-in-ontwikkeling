@@ -19,6 +19,8 @@ const fs = require("node:fs");
       render(container, options) {
         const id = ++nextId;
         widgets.set(id, options);
+        container.textContent = "Testweergave: botcontrole gesimuleerd (geen echte controle).";
+        container.style.cssText = "font:11px/1.4 Arial,sans-serif;color:#66736b;padding:8px 0;";
         window.__turnstileOptions = { sitekey: options.sitekey, action: options.action };
         queueMicrotask(() => options.callback("test-turnstile-token-" + id));
         return id;
@@ -72,6 +74,7 @@ const fs = require("node:fs");
     await page.locator("#bs-problem-category").selectOption("technical_issue");
     await page.locator("#bs-problem-description").fill("De bronlink opent niet wanneer ik erop klik.");
     await page.waitForFunction(() => !document.querySelector(".bs-problem-submit").disabled);
+    await page.screenshot({ path: "artifacts/problem-report-page-form.png", fullPage: true });
     await page.locator(".bs-problem-submit").click();
     await page.waitForFunction(() => window.__problemReportWrites?.length === 1);
     const pageReport = await page.evaluate(() => window.__problemReportWrites[0]);
@@ -85,8 +88,6 @@ const fs = require("node:fs");
     assert.equal(Object.hasOwn(pageReport.body, "learner_answer"), false);
     assert.ok(await page.evaluate(() => window.__turnstileResets >= 1), "Na verzending moet het Turnstile-token worden gereset.");
     assert.equal(await page.locator(".bs-problem-submit").isDisabled(), true, "Een verzonden melding mag niet dubbel worden verstuurd.");
-    await page.screenshot({ path: "artifacts/problem-report-page-form.png", fullPage: true });
-
     const resetsBeforeEscape = await page.evaluate(() => window.__turnstileResets || 0);
     await page.keyboard.press("Escape");
     assert.equal(await page.locator(".bs-problem-dialog").isVisible(), false, "Escape moet het meldvenster sluiten.");
@@ -101,6 +102,7 @@ const fs = require("node:fs");
       "De vraagmeldknop moet naar hetzelfde dialoogvenster verwijzen.");
     await page.locator("#bs-problem-category").selectOption("content_error");
     await page.locator("#bs-problem-description").fill("De bronverwijzing bij deze examenvraag ontbreekt.");
+    await page.screenshot({ path: "artifacts/problem-report-question-form.png", fullPage: true });
     await page.locator(".bs-problem-submit").click();
     await page.waitForFunction(() => window.__problemReportWrites?.length === 2);
     const questionReport = await page.evaluate(() => window.__problemReportWrites[1].body);
@@ -113,8 +115,6 @@ const fs = require("node:fs");
     assert.equal(questionReport.context_label, "Celbiologie · Stofwisseling");
     assert.equal(questionReport.page_path, "/tests/fixtures/problem-reports.html");
     assert.ok(questionReport.turnstileToken.startsWith("test-turnstile-token-"));
-    await page.screenshot({ path: "artifacts/problem-report-question-form.png", fullPage: true });
-
     await page.setViewportSize({ width: 390, height: 844 });
     const dimensions = await page.evaluate(() => ({
       width: document.documentElement.scrollWidth,
