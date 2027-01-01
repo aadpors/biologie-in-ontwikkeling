@@ -81,6 +81,7 @@ category.required = true;
 const categoryPlaceholder = element("option", "", "Kies een categorie");
 categoryPlaceholder.value = "";
 categoryPlaceholder.disabled = true;
+categoryPlaceholder.defaultSelected = true;
 categoryPlaceholder.selected = true;
 category.append(categoryPlaceholder);
 for (const [value, label] of Object.entries(categoryLabels)) {
