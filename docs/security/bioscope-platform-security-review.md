@@ -85,3 +85,10 @@ Aanwezige veldnamen omvatten:
 Van de 765 events hadden alle een client-IP-header, User-Agent en JA4-veld; 735 hadden een Referer, 58 hadden Auth-/subject-/sessievelden en 89 hadden een querystring. Dit zijn aantallen voor alle API Gateway-events in de projectlogperiode, geen tellingen van meldingen. De meld-Edge Function is nog niet gedeployed en maakt dus geen deel uit van deze meting.
 
 **Beveiligingsimplicatie:** behandel API Gateway-URL's en querystrings als potentieel gelogde metadata. Plaats geen toegangscodes, tokens, leerlingantwoorden of andere geheimen in requestqueryparameters. Gebruik POST-body's waar het endpoint dit ondersteunt en log request-/responsebody's nooit in de eigen functie. De API-/databaselogretentie op Free is volgens Supabase één dag; de aparte retentie van Function invocation logs moet nog worden bevestigd.
+
+
+### 6. Tweede factor voor meldingenbeheer
+
+De inbox verwerkt vrije tekst en interne notities. Een permanente adminrol met alleen een wachtwoordsessie is daarom niet voldoende. De meldingtabel vereist nu AAL2 via restrictive RLS-policies voor SELECT en UPDATE. De beheerinterface gebruikt Supabase Auth TOTP enrollment/challenge/verify en toont de inbox pas nadat Supabase de sessie naar AAL2 heeft opgewaardeerd. TOTP wordt door Supabase Auth beheerd; de TOTP-secret wordt niet in BioScope-tabellen opgeslagen of gelogd.
+
+Dit is beperkt tot de meldingeninbox. Het is geen algemene AAL2-verplichting voor de volledige beheeromgeving. De browserproef test zowel eerste TOTP-inrichting als verificatie met een bestaande factor; de lokale SQL-proef test dat een admin op AAL1 geen meldingen kan lezen/wijzigen en op AAL2 wel.
