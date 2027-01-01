@@ -64,6 +64,8 @@ closeButton.type = "button";
 closeButton.setAttribute("aria-label", "Melding sluiten");
 header.append(headingGroup, closeButton);
 const intro = element("p", "bs-problem-intro", "Beschrijf wat er niet klopt of niet werkt. BioScope voegt de pagina- en vraaggegevens automatisch toe.");
+intro.id = "bs-problem-intro";
+dialog.setAttribute("aria-describedby", "bs-problem-intro bs-problem-context");
 const context = element("p", "bs-problem-context");
 context.setAttribute("aria-live", "polite");
 const turnstileContainer = element("div", "bs-problem-turnstile");
@@ -214,7 +216,7 @@ function openReport(questionCard = null) {
   context.textContent = describeContext(questionCard);
   if (typeof dialog.showModal === "function") dialog.showModal();
   else dialog.setAttribute("open", "");
-  description.focus();
+  category.focus();
   prepareTurnstile();
 }
 
