@@ -48,6 +48,7 @@ const element = (tag, className, text) => {
 };
 
 const dialog = element("dialog", "bs-problem-dialog");
+dialog.id = "bs-problem-dialog";
 dialog.setAttribute("aria-labelledby", "bs-problem-title");
 const form = element("form", "bs-problem-form");
 form.noValidate = true;
@@ -128,7 +129,7 @@ document.body.append(dialog);
 const pageButton = element("button", "bs-problem-page-trigger", "Meld een probleem");
 pageButton.type = "button";
 pageButton.setAttribute("aria-haspopup", "dialog");
-pageButton.setAttribute("aria-controls", "bs-problem-title");
+pageButton.setAttribute("aria-controls", "bs-problem-dialog");
 document.body.append(pageButton);
 
 let currentQuestion = null;
@@ -323,6 +324,7 @@ function attachQuestionButton(card) {
   const match = questionId.match(/-q(\d{1,2})$/i);
   button.type = "button";
   button.setAttribute("aria-haspopup", "dialog");
+  button.setAttribute("aria-controls", "bs-problem-dialog");
   button.setAttribute("aria-label", "Meld een probleem bij " + (match ? "vraag " + Number(match[1]) : "deze examenvraag"));
   button.addEventListener("click", () => openReport(card));
   footer.append(button);
