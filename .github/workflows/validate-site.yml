@@ -12,6 +12,7 @@ on:
       - 'bibliotheek.html'
       - 'tests/bibliotheek-output-security.test.mjs'
       - 'tests/inventory-exam-upload-security.test.mjs'
+      - 'tests/exam-renderer-output-security.test.mjs'
       - 'contextenbibliotheek.html'
       - 'assets/css/bioscope-shell.css'
       - 'assets/site-analytics.js'
@@ -213,6 +214,8 @@ jobs:
         run: node --test tests/bibliotheek-output-security.test.mjs
       - name: Test exam upload Edge Function security boundaries
         run: node --test tests/inventory-exam-upload-security.test.mjs
+      - name: Test exam renderer URL validation and output encoding
+        run: node --test tests/exam-renderer-output-security.test.mjs
       - name: Test contextenbibliotheek indexing and curriculum links
         run: |
           node --check assets/js/contextenbibliotheek.mjs
