@@ -142,8 +142,12 @@ Deno.serve(async req => {
       p_message_id: messageId,
       p_learner_id: user.id
     });
-    if (notification.error || !notification.data) {
-      return json({ error: "De bijbehorende leerlingvraag kon niet worden gecontroleerd." }, 404, origin);
+    if (notification.error) {
+      console.error("BioScope notification message lookup failed.");
+      return json({ error: "De bijbehorende leerlingvraag kon niet worden gecontroleerd." }, 503, origin);
+    }
+    if (!notification.data) {
+      return json({ error: "Voor dit bericht is al een notificatie verwerkt of het bericht komt niet in aanmerking." }, 409, origin);
     }
 
     const mailjetApiKey = (Deno.env.get("MAILJET_API_KEY") || "").trim();
@@ -203,6 +207,16 @@ Deno.serve(async req => {
       // Do not log provider response bodies: they can contain recipient or message metadata.
       console.error("BioScope teacher notification provider returned a non-success status:", mailResponse.status);
       return json({ error: "Het bericht is opgeslagen, maar de e-mail aan de docent kon niet worden verstuurd." }, 502, origin);
+    }
+
+    const marked = await ADMIN.rpc("mark_practice_set_message_notification_sent", {
+      p_conversation_id: conversationId,
+      p_message_id: messageId,
+      p_learner_id: user.id
+    });
+    if (marked.error || marked.data !== true) {
+      // The email was delivered; do not make the browser retry the send operation.
+      console.error("BioScope teacher notification delivery marker could not be confirmed.");
     }
     return json({ sent: true }, 200, origin);
   } catch (error) {
