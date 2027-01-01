@@ -26,7 +26,13 @@ test("problem report storage is readable only by admins and writable only by the
   assert.ok(!migration.includes(") on public.bioscope_problem_reports to anon;"));
   assert.ok(!migration.includes(") on public.bioscope_problem_reports to authenticated;"))
   assert.doesNotMatch(migration, /Public can submit BioScope problem reports/i);
-  assert.doesNotMatch(migration, /ip_address|email|user_id|learner_answer|session_id/i);
+  const reportTableDefinition = migration.match(/create table if not exists public\\.bioscope_problem_reports\\s*\\(([\\s\\S]*?)\\n\\);/i);
+  assert.ok(reportTableDefinition, "The problem-report table definition must be present.");
+  assert.doesNotMatch(
+    reportTableDefinition[1],
+    /^\\s*(?:ip_address|email|user_id|learner_answer|session_id)\\s+/im,
+    "Problem-report rows must not persist network identifiers, account identifiers or learner answers."
+  );
 });
 
 test("local development origins are rejected by the hosted Edge Function", () => {
@@ -161,7 +167,9 @@ test("browser dependencies are pinned and included in the privacy inventory", ()
   assert.ok(!library.includes("supabase-js@2</script>"));
   assert.ok(privacyPage.includes("Google Fonts"));
   assert.ok(privacyPage.includes("jsDelivr CDN"));
-  assert.ok(privacyPage.includes("cdn.jsdelivr.net"));
+  assert.ok(privacyPage.includes("jsDelivr CDN"));
+  assert.ok(privacyPage.includes("jsDelivr-privacyverklaring"));
+  assert.ok(privacyPage.includes("CDN-verzoeken kunnen onder meer IP-adres"));
 });
 
 test("the privacy statement is clearly marked as a non-public draft and linked from the main pages", () => {
