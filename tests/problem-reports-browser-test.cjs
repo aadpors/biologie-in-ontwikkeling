@@ -74,6 +74,8 @@ const fs = require("node:fs");
     assert.ok(await page.evaluate(() => window.__turnstileResets || 0) > resetsBeforeEscape,
       "Sluiten met Escape moet de Turnstile-token resetten.");
     await page.locator(".bs-problem-question-trigger").click();
+    assert.equal(await page.locator("#bs-problem-category").inputValue(), "",
+      "Na form.reset() moet de melder opnieuw een categorie kiezen.");
     await page.waitForFunction(() => !document.querySelector(".bs-problem-submit").disabled);
     assert.match(await page.locator(".bs-problem-context").innerText(), /vraag 4/i);
     await page.locator("#bs-problem-category").selectOption("content_error");
