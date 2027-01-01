@@ -1020,6 +1020,7 @@ async function main() {
             // No exact BiNaS page was supplied to this worker; never call this fully validated.
             resultRecord.status = "candidate_requires_private_binas_page";
           }
+        }
       } catch (error) {
         settleMeasuredReservation();
         if (reviewerMeasuredUsages.length) {
