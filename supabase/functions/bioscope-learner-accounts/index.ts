@@ -2,7 +2,9 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 
 const SUPABASE_URL = (Deno.env.get("SUPABASE_URL") || "").replace(/\/$/, "");
-const HOSTED_EDGE_RUNTIME = Boolean(Deno.env.get("SB_REGION"));
+const HOSTED_EDGE_RUNTIME = Boolean(
+  Deno.env.get("SB_REGION") || Deno.env.get("DENO_DEPLOYMENT_ID")
+);
 
 function getDefaultApiKey(envName: string, prefix: string, localFallbackNames: string[]) {
   try {
@@ -91,15 +93,21 @@ async function readJsonBody(req: Request) {
   }
 }
 
-const ALLOWED_ORIGINS = new Set([
+const PRODUCTION_ORIGINS = new Set([
   "https://bioscope.edu.eu.org",
-  "https://aadpors.github.io",
+  "https://aadpors.github.io"
+]);
+const LOCAL_DEVELOPMENT_ORIGINS = new Set([
   "http://localhost:3000",
   "http://127.0.0.1:3000"
 ]);
+function isAllowedOrigin(origin: string) {
+  return PRODUCTION_ORIGINS.has(origin) ||
+    (!HOSTED_EDGE_RUNTIME && LOCAL_DEVELOPMENT_ORIGINS.has(origin));
+}
 
 function json(body: unknown, status = 200, origin = "") {
-  const allowedOrigin = ALLOWED_ORIGINS.has(origin) ? origin : "null";
+  const allowedOrigin = isAllowedOrigin(origin) ? origin : "null";
   return new Response(JSON.stringify(body), {
     status,
     headers: {
@@ -135,7 +143,7 @@ async function hashIp(ip: string) {
 Deno.serve(async req => {
   const origin = req.headers.get("origin") || "";
   if (req.method === "OPTIONS") return json({ ok: true }, 200, origin);
-  if (!ALLOWED_ORIGINS.has(origin)) return json({ error: "Deze website mag geen leerlingaccount aanmaken." }, 403, origin);
+  if (!isAllowedOrigin(origin)) return json({ error: "Deze website mag geen leerlingaccount aanmaken." }, 403, origin);
   if (req.method !== "POST") return json({ error: "Gebruik POST." }, 405, origin);
   if (!ADMIN || !SECRET_API_KEY || !SUPABASE_URL ||
       (HOSTED_EDGE_RUNTIME && !SECRET_API_KEY.startsWith("sb_secret_"))) {
