@@ -36,6 +36,26 @@ Technische configuratie op het moment van schrijven:
 - Cloudflare Turnstile wordt voorzien als botcontrole; de productie-sitekey en geheime sleutel ontbreken nog bewust.
 - De eerste gehoste test moet nog aantonen dat de Cloudflare-edge de header `CF-Connecting-IP` betrouwbaar aanlevert en dat een aanroeper deze niet kan vervalsen.
 
+### Extra aandachtspunt: logging door Supabase zelf
+
+Ook wanneer de BioScope-code geen IP-adres of user-agent in de meldingentabel opslaat, kan de infrastructuur van Supabase aanvraagmetadata verwerken en loggen. Dit is een afzonderlijke gegevensstroom naast de gegevens die BioScope zelf opslaat.
+
+De actuele Supabase-documentatie maakt onderscheid tussen:
+- **Edge Function-invocationlogs** (`function_edge_logs`): deze bevatten onder meer methode, pad, host, status, uitvoeringstijd en een beperkte set requestheaders, waaronder `user-agent`. Supabase vermeldt dat request- en responsebody's niet in deze invocationlogs worden opgeslagen.
+- **API Gateway-logs** (`edge_logs`): de gepubliceerde lijst met gelogde requestheaders bevat onder meer `cf-connecting-ip`, `x-real-ip` en `user-agent`.
+
+De meldfunctie wordt via de Supabase Functions-route aangeroepen. De documentatie alleen stelt niet vast of elke aanroep van deze specifieke route in beide logbronnen terechtkomt. Dat moet vóór vrijgave met Supabase worden bevestigd of met een gecontroleerde test worden vastgesteld. Lees daarvoor geen IP-adressen van andere bezoekers uit; beperk een test tot een eigen testaanroep en controleer uitsluitend welke velden aanwezig zijn.
+
+De actuele Supabase-documentatie vermeldt voor het Free-plan één dag retentie voor API- en databaselogs. Bevestig afzonderlijk welke retentie voor `function_edge_logs` geldt; neem niet zonder bewijs aan dat dezelfde termijn van toepassing is. Supabase biedt daarnaast een bèta-instelling **Errors Only**. Deze is projectbreed: ze filtert niet-foutieve Postgres- en API Gateway-events, maar Edge Function-logs blijven volgens de documentatie wel worden verwerkt. Deze instelling kan dus niet als volledige oplossing voor alle requestmetadata worden beschouwd en mag alleen na beoordeling van de gevolgen voor de overige BioScope-functies worden gewijzigd.
+
+Dit betekent concreet:
+- De meldingentabel en de eigen Edge Function kunnen vrij blijven van naam, e-mail, account-ID, ruwe IP-adressen en user-agent.
+- Dat betekent niet dat de totale verwerking door de hosting- en API-infrastructuur anoniem is.
+- De HMAC-hash in `bioscope_private.problem_report_attempts` is een extra verwerking binnen BioScope, bovenop eventuele platformlogs. De noodzaak, proportionaliteit en bewaartermijn daarvan moeten afzonderlijk worden afgewogen; de hash mag niet als anoniem worden aangeduid.
+- Er worden geen headers of requestbody's via eigen debuglogs weggeschreven. Foutmeldingen blijven generiek.
+- De privacybeoordeling moet ook de platformlogs, de feitelijke retentie en de toegangsrechten van Supabase omvatten.
+
+Bronnen: [Supabase — Edge Functions logging](https://supabase.com/docs/guides/functions/logging), [Supabase — logbronnen en vastgelegde headers](https://supabase.com/docs/guides/observability/log-field-reference), [Supabase — logretentie](https://supabase.com/docs/guides/observability/logs) en [Supabase — Log Volume Control](https://supabase.com/docs/guides/platform/manage-your-usage/logs-ingest).
 ### Extra aandachtspunt: Cloudflare en de EER-grens
 
 De openbare [privacyverklaring van Calvijn College](https://www.calvijncollege.nl/privacy-en-cookieverklaring/privacyverklaring/) vermeldt dat de school geen clouddiensten gebruikt waarbij gegevens op servers buiten de EER worden opgeslagen. De online verklaring geeft als laatste wijzigingsdatum 2 juni 2021 aan.
@@ -98,6 +118,7 @@ Onderstaande tekst is uitsluitend een invulconcept. Publiceer hem pas nadat de v
 - [ ] Verwerkingsverantwoordelijke, doel en AVG-grondslag schriftelijk bevestigd.
 - [ ] Verwerkingsregister en leveranciers-/verwerkersafspraken beoordeeld.
 - [ ] Leveranciers, subverwerkers, regio's en doorgiften beoordeeld, met expliciete schriftelijke bevestiging van de privacy officer over Supabase, Cloudflare Turnstile en mogelijke verwerking buiten de EER.
+- [ ] Supabase-platformlogs beoordeeld: vastgesteld welke logbronnen de Functions-route vastleggen, welke netwerk-/browserheaders daarin staan, de retentie voor elke relevante logbron en wie toegang heeft. De projectbrede instelling Errors Only is alleen aangepast na beoordeling van de gevolgen voor overige BioScope-functies.
 - [ ] Bewaartermijnen vastgesteld en goedgekeurd.
 - [ ] Automatische opschoning voor de inhoud van meldingen gebouwd en getest (bewaartermijn nog niet vastgesteld). De aparte HMAC- en Cron-historieopruiming staat in de conceptmigratie; de lokale CI-controle op rechten en registratie van beide jobs is geslaagd, maar de migratie is niet op productie uitgerold.
 - [ ] Privacyverklaring aangepast en door de verantwoordelijke goedgekeurd.
