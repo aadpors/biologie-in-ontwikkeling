@@ -38,17 +38,17 @@ const fs = require("node:fs");
     await page.waitForURL(/bibliotheek\.html$/);
     assert.ok(await page.locator(".bs-topbar").isVisible(), "De docentomgeving moet dezelfde BioScope-navigatie tonen");
     assert.equal(await page.locator("iframe").count(), 0, "De docentbibliotheek mag niet in een iframe zijn ingebed");
-    await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("36"));
+    await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("37"));
     assert.ok(await page.locator("#tab-education").isVisible(), "De pedagogisch-didactische bibliotheek moet bereikbaar zijn");
     await page.locator("#tab-education").click();
     await page.waitForFunction(() => Number(document.querySelector("#count")?.textContent.match(/\d+/)?.[0] || 0) > 0);
     const educationCount = Number((await page.locator("#count").innerText()).match(/\d+/)[0]);
     assert.ok(educationCount > 0, "De pedagogisch-didactische publicaties moeten geladen worden");
     await page.locator("#tab-science").click();
-    await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("36"));
+    await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("37"));
     const initialCount = await page.locator("#count").innerText();
-    assert.match(initialCount, /36 publicatie/);
-    assert.match(await page.locator("#library-view-note").innerText(), /37 verdiepingen/);
+    assert.match(initialCount, /37 publicatie/);
+    assert.match(await page.locator("#library-view-note").innerText(), /38 verdiepingen/);
     assert.match(await page.locator("#library-view-note").innerText(), /4 docentachtergrondkaarten/);
     await page.screenshot({ path: "artifacts/bioscope-library-desktop.png", fullPage: true });
 
@@ -69,22 +69,22 @@ const fs = require("node:fs");
 
     // Search must include curriculum codes and biological classification, not just titles.
     await page.locator("#lesson-role-filter").selectOption("all");
-    await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("77"));
+    await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("79"));
     await page.locator("#search").fill("M5 DNA-replicatie");
     await page.waitForFunction(() => Number(document.querySelector("#count")?.textContent.match(/\d+/)?.[0] || 0) > 0);
     const curriculumSearchCount = Number((await page.locator("#count").innerText()).match(/\d+/)[0]);
-    assert.ok(curriculumSearchCount > 0 && curriculumSearchCount < 77, "Zoeken op syllabuscode moet een gerichte selectie opleveren");
+    assert.ok(curriculumSearchCount > 0 && curriculumSearchCount < 79, "Zoeken op syllabuscode moet een gerichte selectie opleveren");
 
     await page.locator("#search").fill("DNA replicatie");
     await page.waitForFunction(() => Number(document.querySelector("#count")?.textContent.match(/\d+/)?.[0] || 0) > 0);
     const multiWordSearchCount = Number((await page.locator("#count").innerText()).match(/\d+/)[0]);
-    assert.ok(multiWordSearchCount > 0 && multiWordSearchCount < 77, "Combinatie van losse zoektermen moet een gerichte selectie opleveren");
+    assert.ok(multiWordSearchCount > 0 && multiWordSearchCount < 79, "Combinatie van losse zoektermen moet een gerichte selectie opleveren");
     await page.locator("#search").fill("");
     await page.locator("#lesson-role-filter").selectOption("all");
-    await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("77"));
-    assert.match(await page.locator("#library-view-note").innerText(), /alle 77 kaarten/);
+    await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("79"));
+    assert.match(await page.locator("#library-view-note").innerText(), /alle 79 kaarten/);
     await page.locator("#lesson-role-filter").selectOption("Kernleskaart");
-    await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("36"));
+    await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("37"));
 
     await page.locator("#search").fill("");
     await page.locator("#study-type").selectOption({ label: "Review / synthese" });
@@ -95,12 +95,12 @@ const fs = require("node:fs");
     await page.locator("#concept").selectOption({ label: "Biodiversiteit en ecosystemen" });
     await page.waitForTimeout(100);
     const themeCount = Number((await page.locator("#count").innerText()).match(/\d+/)[0]);
-    assert.ok(themeCount >= 5 && themeCount < 77, "Hoofdthemafilter moet meerdere, maar niet alle publicaties tonen");
+    assert.ok(themeCount >= 5 && themeCount < 79, "Hoofdthemafilter moet meerdere, maar niet alle publicaties tonen");
 
     await page.locator("#level-filter").selectOption("Vwo");
     await page.locator("#evidence-filter").selectOption("Ondersteunend bewijs");
     await page.locator("#clear").click();
-    await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("36"));
+    await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("37"));
     assert.equal(await page.locator("#search").inputValue(), "");
     assert.equal(await page.locator("#concept").inputValue(), "all");
     assert.equal(await page.locator("#study-type").inputValue(), "all");
