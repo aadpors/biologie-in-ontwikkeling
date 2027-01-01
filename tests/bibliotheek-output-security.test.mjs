@@ -53,8 +53,8 @@ test("dynamic publication fields and URLs are escaped in the card renderer", () 
   assert.ok(renderer.includes("${escapeHtml(programmeLabel)}"));
   assert.ok(renderer.includes("${escapeHtml(date)}"));
   assert.ok(renderer.includes("${escapeHtml(audience)}"));
-  assert.match(renderer, /href="\\$\\{escapeHtml\\(safeExternalUrl\\(x\\.article\\)\\)\\}"/);
-  assert.match(renderer, /href="\\$\\{escapeHtml\\(safeExternalUrl\\(x\\.pdf\\)\\)\\}"/);
+  assert.ok(renderer.includes('href="${escapeHtml(safeExternalUrl(x.article))}"'));
+  assert.ok(renderer.includes('href="${escapeHtml(safeExternalUrl(x.pdf))}"'));
 });
 
 test("stored audience preference is restricted to known choices", () => {
