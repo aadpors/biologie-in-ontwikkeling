@@ -644,7 +644,7 @@ function showProblemReportMfaGate(messageText, mode) {
   $("problem-report-mfa-gate").classList.remove("hidden");
   $("problem-reports-content").hidden = true;
   $("problem-report-mfa-copy").textContent = messageText;
-  $("problem-report-mfa-enroll-controls").classList.toggle("hidden", mode !== "enroll");
+  $("problem-report-mfa-enroll-controls").classList.toggle("hidden", mode !== "enroll" && mode !== "incomplete");
   $("problem-report-mfa-enroll-setup").classList.add("hidden");
   $("problem-report-mfa-incomplete").classList.toggle("hidden", mode !== "incomplete");
   $("problem-report-mfa-challenge").classList.toggle("hidden", mode !== "challenge");
