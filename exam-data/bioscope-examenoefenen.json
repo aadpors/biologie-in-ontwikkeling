@@ -9,7 +9,7 @@
     "manifestSha": "7ef96f2181ca6877f9a08e50877a9c18dc2851b7",
     "manifestFileCount": 8084,
     "publicationLogicRevision": "2026-12-23.current-ce-rubric-2028-v3-context-boundaries",
-    "publishedFingerprint": "95df500f01b20dbe0f12cbedd0fada85c70644101afde57a13294e6abc64c414",
+    "publishedFingerprint": "d03c09175372d2b3d23933629d30534fea29da8cd54304df5e34659fcb7fe088",
     "publishedExamKeys": [
       "02bc2c7b77e88f1a4a02",
       "04315bb45dd3ca224cf1",
@@ -45,7 +45,7 @@
     "rubricPath": "scripts/exam-rubricering.json",
     "rubricSha": "abec444911919db865484077602da339f1ec3460",
     "programmeRubricPath": "scripts/exam-programme-rubricering.json",
-    "programmeRubricSha": "d9dba9965ee0a9c5fd512f9a0a71f8140cda0616",
+    "programmeRubricSha": "1fecfc464bb09c03d978d2499d407780288cb3e1",
     "programmeRubricOverridesPath": "scripts/exam-programme-rubricering-overrides.json",
     "programmeRubricOverridesSha": "169630ae75b9038767afeb2673cad33ca87227eb",
     "contextTitlesPath": "scripts/exam-context-titles.json",
@@ -32703,10 +32703,10 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "reviewed_against_ce_2028_specifications"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "complete"
+          "detailed_2028_review": "pending"
         }
       },
       "classificationConflict": false,
@@ -36095,10 +36095,10 @@
             "source": "CvTE, Syllabus biologie havo 2028, versie 2 (april 2026)",
             "reviewed": true,
             "previous_framework_id": "havo-current-ce-2024",
-            "revalidation_status": "reviewed_against_ce_2028_specifications"
+            "revalidation_status": "detail_review_pending_control_required"
           },
           "review_status": "ai_reviewed",
-          "detailed_2028_review": "complete"
+          "detailed_2028_review": "pending"
         }
       },
       "classificationConflict": false,
