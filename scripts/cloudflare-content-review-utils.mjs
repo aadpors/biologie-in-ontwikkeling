@@ -544,9 +544,9 @@ export function validateSyllabusVerifierImageBatches(item, {
   maxImages = REVIEW_LIMITS.maxVerifierImages
 } = {}) {
   const batches = item?.reviewerImageBatches;
-  const imageCount = Number(item?.imageCount);
+  const imageCount = item?.imageCount;
   if (!Array.isArray(batches) || batches.length === 0 ||
-      !Number.isInteger(imageCount) || imageCount < 0 ||
+      !Number.isSafeInteger(imageCount) || imageCount < 0 ||
       !Number.isInteger(maxImages) || maxImages < 1) return false;
 
   const coveredIndexes = new Set();
