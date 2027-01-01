@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 
 const apiUrl = process.env.API_URL;
 const publishableKey = process.env.PUBLISHABLE_KEY;
@@ -87,7 +87,10 @@ assert.equal((await good.json()).ok, true);
 // Seed the rate limiter directly with the service role. The production Edge
 // Function uses the same server-held key and HMAC algorithm for the client IP.
 const limitedIp = "198.51.100.22";
-const ipHash = createHmac("sha256", secretKey).update(limitedIp).digest("hex");
+const limiterKey = createHash("sha256")
+  .update("bioscope:problem-reports:ip-rate-limit:v1\\n" + secretKey)
+  .digest();
+const ipHash = createHmac("sha256", limiterKey).update(limitedIp).digest("hex");
 for (let index = 0; index < 40; index++) {
   const response = await fetch(baseUrl + "/rest/v1/rpc/consume_bioscope_problem_report_slot", {
     method: "POST",
