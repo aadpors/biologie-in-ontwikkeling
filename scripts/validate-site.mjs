@@ -907,7 +907,7 @@ assert.ok(shellCss.includes('.bs-topbar') && shellCss.includes('.bs-page-hero') 
 const inlineScripts = [html, examPage, assessmentPage, contextLibraryPage, sharedPracticePage, practiceSetReportPage, adminPage]
   .flatMap(page => [...page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match => match[1]))
   .map(source => source
-    .replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', '')
+    .replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm";', '')
     .replace('import { mountContextenbibliotheek } from "./assets/js/contextenbibliotheek.mjs";', ''))
   .filter(source => source.trim());
 assert.ok(inlineScripts.length, 'Geen inline JavaScript gevonden');
@@ -930,7 +930,7 @@ assert.ok(adminPage.includes('function isAdmin(user)') && adminPage.includes('us
 assert.ok(adminPage.includes('signInWithPassword') && !adminPage.includes('signUp('), 'Beheeromgeving mag geen openbare registratie aanbieden');
 assert.ok(adminPage.includes('WORKFLOW_API') && adminPage.includes('site_usage_events'), 'Beheeromgeving moet de actuele Examenverwerker-download en gebruiksstatistieken tonen');
 assert.ok(!/exam_ingest_jobs|inventory-exam-upload|ChatGPT-verwerkingspakket|id="files"/i.test(adminPage), 'Beheeromgeving mag geen tweede exameninvoerroute bevatten');
-const usageScript = fs.readFileSync('assets/site-analytics.js', 'utf8').replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', '');
+const usageScript = fs.readFileSync('assets/site-analytics.js', 'utf8').replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm";', '');
 new Function(usageScript);
 const usageMigration = fs.readFileSync('supabase/migrations/20261215205158_site_usage_analytics.sql', 'utf8');
 assert.ok(usageMigration.includes('enable row level security') && usageMigration.includes('Permanent BioScope admins can read usage events'), 'Gebruiksregistratie moet RLS en admin-only inzage afdwingen');
