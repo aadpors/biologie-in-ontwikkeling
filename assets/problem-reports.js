@@ -227,6 +227,10 @@ function closeReport() {
 }
 
 pageButton.addEventListener("click", () => openReport());
+dialog.addEventListener("cancel", event => {
+  event.preventDefault();
+  closeReport();
+});
 closeButton.addEventListener("click", closeReport);
 cancelButton.addEventListener("click", closeReport);
 dialog.addEventListener("click", event => {
