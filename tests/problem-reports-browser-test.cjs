@@ -50,6 +50,9 @@ const fs = require("node:fs");
 
     await page.getByRole("button", { name: "Meld een probleem", exact: true }).click();
     assert.equal(await page.locator(".bs-problem-dialog").isVisible(), true);
+    assert.equal(await page.locator(".bs-problem-dialog").getAttribute("id"), "bs-problem-dialog");
+    assert.equal(await page.getByRole("button", { name: "Meld een probleem", exact: true }).getAttribute("aria-controls"), "bs-problem-dialog",
+      "De paginameldknop moet het dialoogvenster zelf besturen.");
     assert.equal(await page.evaluate(() => document.activeElement?.id), "bs-problem-category",
       "Bij openen moet de focus op de verplichte categoriekeuze staan.");
     assert.equal(await page.locator(".bs-problem-dialog").getAttribute("aria-describedby"),
@@ -94,6 +97,8 @@ const fs = require("node:fs");
       "Na form.reset() moet de melder opnieuw een categorie kiezen.");
     await page.waitForFunction(() => !document.querySelector(".bs-problem-submit").disabled);
     assert.match(await page.locator(".bs-problem-context").innerText(), /vraag 4/i);
+    assert.equal(await page.locator(".bs-problem-question-trigger").getAttribute("aria-controls"), "bs-problem-dialog",
+      "De vraagmeldknop moet naar hetzelfde dialoogvenster verwijzen.");
     await page.locator("#bs-problem-category").selectOption("content_error");
     await page.locator("#bs-problem-description").fill("De bronverwijzing bij deze examenvraag ontbreekt.");
     await page.locator(".bs-problem-submit").click();
