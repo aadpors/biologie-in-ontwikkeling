@@ -37,7 +37,7 @@ Meldingen lopen niet rechtstreeks via de browser naar de databasetabel. De brows
 - gebruikt het door de Cloudflare-edge aangeleverde `CF-Connecting-IP` voor de limiter; caller-supplied `X-Forwarded-For` wordt niet vertrouwd;
 - bewaart alleen een HMAC-SHA-256-hash van dat adres, nooit het ruwe IP-adres;
 - staat maximaal 40 door Turnstile geverifieerde inzendpogingen per 15 minuten en 200 per 24 uur per verbinding toe;
-- slaat het Turnstile-token niet op. De rate-limitregels ouder dan 24 uur worden bij een volgende inzending uit de private tabel opgeschoond.
+- slaat het Turnstile-token niet op. De conceptmigratie plant verwijdering van HMAC-hashes ouder dan 24 uur elke vijf minuten; de bestaande limiter ruimt ze ook op bij een volgende geverifieerde inzending.
 
 De aparte limiettabel staat in het niet-blootgestelde schema `bioscope_private`. Alleen de service role mag de limiter gebruiken. Anonieme en aangemelde browserrollen hebben geen INSERT-recht op de meldingentabel en kunnen de limiter niet aanroepen.
 
@@ -49,7 +49,7 @@ Zolang één van deze configuratiegegevens ontbreekt, weigert de Edge Function d
 
 ## Aanvullende vrijgavevoorwaarden
 
-- Bepaal vóór publieke activering een bewaartermijn voor de meldingsinhoud en voer die termijn ook technisch uit. De huidige beheerinbox heeft geen verwijderactie of automatische opschoning voor meldingen; afgehandelde meldingen blijven dus in de tabel staan totdat ze via een bevoegde databasebeheerhandeling worden verwijderd. De afzonderlijke IP-hashes in de limiter worden wel ouder dan 24 uur verwijderd bij een volgende geverifieerde inzending.
+- Bepaal vóór publieke activering een bewaartermijn voor de meldingsinhoud en voer die termijn ook technisch uit. De huidige beheerinbox heeft geen verwijderactie of automatische opschoning voor meldingen; afgehandelde meldingen blijven dus in de tabel staan totdat ze via een bevoegde databasebeheerhandeling worden verwijderd. De conceptmigratie voegt wel een onafhankelijke opschoontaak toe voor HMAC-hashes ouder dan 24 uur.
 - Werk vóór activering de privacyverklaring bij. Beschrijf daarin de gegevens in de melding, het doel, de beperkte beheerderstoegang, de bewaartermijn en de tijdelijke HMAC-hash voor misbruikbeperking. De invoer waarschuwt gebruikers om geen persoonsgegevens te vermelden, maar kan dat niet technisch afdwingen.
 - Controleer bij de eerste gehoste test dat `CF-Connecting-IP` niet door een aanroeper kan worden vervalst. De lokale CI draait zonder de publieke Supabase/Cloudflare-ingangslaag en bewijst die netwerk-eigenschap dus niet.
 
