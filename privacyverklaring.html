@@ -100,6 +100,12 @@ a{color:var(--green)}
 <p>De leerlinggerichte BioScope AI-coach staat in de huidige configuratie uit. De huidige database kan bij een toekomstig gebruik wel beperkte metadata vastleggen, zoals dat voor een bepaalde leerling en examenvraag succesvol AI-antwoord is geleverd en hoe vaak dat is gebeurd. De metadata bevat geen prompt of leerlingantwoord. Voordat de AI-coach wordt ingeschakeld, moet afzonderlijk worden vastgelegd welke inhoud naar welke AI-dienst gaat, waar die wordt verwerkt en onder welke voorwaarden.</p>
 </section>
 
+<section class="panel">
+<h3>Examenbronnen en bestandsinventarisatie</h3>
+<p>Een permanente BioScope-beheerder kan officiële examenbronbestanden (PDF's) uploaden om deze te inventariseren. Het bestand, de bestandsnaam, bestandsgrootte, opslaglocatie, verwerkingsstatus en de uit de PDF afgeleide tekst- en paginametadata kunnen daarvoor in de private Supabase-opslag en database worden verwerkt. Dit proces is bedoeld voor examenbronmateriaal en niet voor leerlingantwoorden, leerlingwerk of documenten met persoonsgegevens. Upload geen bestanden met namen, leerlinggegevens of andere persoonlijke informatie.</p>
+<p>De bestandsverwerking verloopt via een beveiligde Supabase Edge Function. De concrete bewaartermijn voor bronbestanden en inventarisgegevens moet vóór publicatie worden vastgesteld. De mogelijkheid om ZIP-bestanden te inventariseren is in de ontwikkelversie tijdelijk uitgeschakeld; deze functie wordt pas na een afzonderlijke beveiligingscontrole opnieuw beschikbaar.</p>
+</section>
+
 <h2>3. Waarom worden gegevens verwerkt?</h2>
 <p>De beoogde doelen zijn:</p>
 <ul>
@@ -115,7 +121,7 @@ a{color:var(--green)}
 <table>
 <thead><tr><th>Partij</th><th>Rol in het platform</th><th>Wat moet worden bevestigd?</th></tr></thead>
 <tbody>
-<tr><td>Supabase</td><td>Database, accountbeheer, authenticatie en Edge Functions.</td><td>De primaire projectregio is Stockholm (EU-noord). Ook platformlogs, accountmetadata, telemetrie en support kunnen andere verwerkingslocaties hebben. Controleer de actuele verwerkersovereenkomst, subverwerkers en internationale doorgiften.</td></tr>
+<tr><td>Supabase</td><td>Database, accountbeheer, authenticatie, Edge Functions en private opslag van examenbronbestanden.</td><td>De primaire projectregio is Stockholm (EU-noord). Ook platformlogs, accountmetadata, telemetrie en support kunnen andere verwerkingslocaties hebben. Controleer de actuele verwerkersovereenkomst, subverwerkers en internationale doorgiften.</td></tr>
 <tr><td>GitHub Pages / GitHub</td><td>Publicatie van de statische website en hosting van de broncode. De docent-/beheeromgeving vraagt daarnaast via de browser openbare repository- en workflowmetadata op bij de GitHub API.</td><td>Controleer de actuele hosting- en API-voorwaarden, technische logverwerking en toepasselijke afspraken.</td></tr>
 <tr><td>Google Fonts</td><td>Levert de lettertypen DM Sans, Manrope en DM Mono aan de browser via de stylesheet.</td><td>De browser maakt daarvoor verzoeken naar Google. Het IP-adres en technische requestinformatie zijn nodig om de lettertypen af te leveren. Google stelt dat de Fonts API niet wordt gebruikt om bezoekersprofielen te maken of advertenties te personaliseren. De verantwoordelijke moet de leveranciers- en doorgiftebeoordeling bevestigen.</td></tr>
 <tr><td>jsDelivr CDN</td><td>Levert de JavaScriptbibliotheek `@supabase/supabase-js` aan verschillende BioScope-pagina's.</td><td>Bij CDN-verzoeken kunnen onder meer IP-adres, browsertype/-versie, verwijzende domeinnaam, aangevraagde URL en tijdstip worden verwerkt. jsDelivr gebruikt ook externe CDN-aanbieders die toegang hebben tot IP-adres en browserinformatie. Controleer de actuele privacyverklaring, subverwerkers en internationale doorgiften.</td></tr>
@@ -138,6 +144,7 @@ a{color:var(--green)}
 <tbody>
 <tr><td>Leerlingprofiel en voortgang</td><td>Gekoppeld aan het account; er bestaat een functie om een leerlingaccount te verwijderen.</td><td><span class="placeholder">[termijn en verwijderproces bevestigen]</span></td></tr>
 <tr><td>Docentaccount en oefensets</td><td>Gekoppeld aan het docentaccount.</td><td><span class="placeholder">[termijn en verwijderproces bevestigen]</span></td></tr>
+<tr><td>Examenbronbestanden en inventarisgegevens</td><td>Private Supabase-opslag en bijbehorende inventaris-/statusmetadata; verwijderen en opruimen moeten als proces worden ingericht.</td><td><span class="placeholder">[termijn en verwijderproces vaststellen]</span></td></tr>
 <tr><td>Gebruiksstatistieken</td><td>Gebeurtenissen met tijdstip; automatische opruiming moet worden beoordeeld.</td><td><span class="placeholder">[termijn vaststellen]</span></td></tr>
 <tr><td>Probleemmeldingen</td><td>Voorgestelde automatische verwijdering na 180 dagen vanaf ontvangst; nog niet goedgekeurd of geactiveerd.</td><td><span class="placeholder">[privacy officer moet 180 dagen goedkeuren of aanpassen]</span></td></tr>
 <tr><td>HMAC-hash voor meldingen</td><td>Voorgestelde automatische verwijdering na 24 uur; alleen wanneer de meldfunctie wordt geactiveerd.</td><td>24 uur voorgesteld; goedkeuring vereist</td></tr>
