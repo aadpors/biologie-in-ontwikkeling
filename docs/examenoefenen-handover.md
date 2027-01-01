@@ -1,31 +1,44 @@
 # Handover — BioScope examenoefenen en Examenverwerker
 
-Laatst bijgewerkt: 14 december 2026
+Laatst bijgewerkt: 1 januari 2027
 
-## Hoofdstatus
+## Plaats in de totale BioScope-verwerkingsvolgorde
 
-De nieuwe examenoefenmodule en Examenverwerker 0.19.39 zijn naar `main` gemerged. De actuele onderhoudsbranch is PR #55; deze bevat vervolgreparaties en is nog niet gemerged. De GitHub Pages-deployment van de hoofdmerge is geslaagd. De publicatieworkflow heeft daarna de actuele examendatabase opnieuw opgebouwd en naar `main` geschreven.
+Dit handoverdocument beschrijft de examenoefenmodule en Examenverwerker. De inhoudelijke afhankelijkheden voor heel BioScope staan leidend in [de vierfasen-roadmap](bioscope-ai-release-roadmap.md). De volgorde is strikt:
 
-- BioScope-integratie: PR [#51](https://github.com/aadpors/biologie-in-ontwikkeling/pull/51), mergecommit `d2f141cf87c96f54c92418f6a38cc07624adb750`.
-- Examenverwerker 0.19.39: PR [#53](https://github.com/aadpors/biologie-in-ontwikkeling/pull/53), mergecommit `f51c8968e010c0b334a4b966bfb0f6dff2106b10`.
-- Actuele gepubliceerde dataset: commit `fd2ae188234e3fef6b437ce6591b1223630525de`.
-- Actuele Examenverwerker-synchronisatiebron: branch `data/examenverwerker-sync`, commit `af572c753057da60c3102a87dc7cceb444f14e02`.
-- Actuele applicatiepatch op main: Examenverwerker **1.0.1**; bestaande installaties migreren de oude syncconfiguratie bij het laden zonder de lokale database of sleutelkluis te vervangen.
+1. syllabi 2028 koppelen aan examenvragen voor deze oefenmodule — **huidige actieve fase**;
+2. de privé-BiNaS 7 volledig inlezen en indexeren;
+3. BiNaS aan examenvragen koppelen;
+4. syllabi koppelen aan de Contextenbibliotheek en de wetenschappelijke bibliotheek.
+
+Geen parallelle uitvoering of vooruitlopen op latere fasen. De leerling-AI-vrijgave is een afzonderlijke beslissing nadat alle vier fasen zijn afgerond en aanvullende controles en expliciete docenttoestemming zijn verkregen.
+
+## Hoofdstatus — 1 januari 2027
+
+De examenoefenmodule en publicatieketen staan op `main`. De actuele publicatie bevat 28 examens en 1.189 vragen voor havo/vwo, 2021–2026. De dataset is opnieuw opgebouwd uit de vastgepinde Examenverwerker-synchronisatiebron en door de volledige dataset- en Chromium-validatie gekomen.
+
+- Actuele Examenverwerker-synchronisatiebron: branch `data/examenverwerker-sync`, broncommit `af572c753057da60c3102a87dc7cceb444f14e02` (8.084 manifestbestanden).
 - Runtimebestand: `exam-data/bioscope-examenoefenen.json`.
+- Actuele rubriceringsbasis: 1.179 geclassificeerde vragen, 10 vragen zonder directe syllabusmatch en 0 ongeclassificeerde vragen.
+- Officiële antwoordmodel-snippets: 1.189/1.189 aanwezig.
+- Publicatie op `main`: workflow [#1366](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/53113792212), geslaagd.
+- Website- en browservalidatie op `main`: workflow [#6784](https://github.com/aadpors/biologie-in-ontwikkeling/actions/runs/53113792189), geslaagd.
+- Laatste relevante code-integratie: PR [#226](https://github.com/aadpors/biologie-in-ontwikkeling/pull/226), mergecommit `f8bfa6a0b9b36cfbde72b953e847150045d37e58`; de daaropvolgende Cloudflare-reviewledger-/usage-update staat in commit `305f0675adecf7702885ceb305d968fc3af9832d`.
 - Oude exports `exam-open.json` en `exam-mcq.json` zijn uit de actieve root gehaald en ongewijzigd bewaard in `archive/legacy-exam-exports/`. Ze zijn geen runtimebron.
 
-## Dataset die nu online staat
+De syllabusdetailreview in fase 1 loopt nog. De gepubliceerde rubriceringsbasis is niet hetzelfde als inhoudelijke afronding van de vierfasen-roadmap; zie de actuele voortgang onderaan bij de totale verwerkingsvolgorde en in `docs/bioscope-ai-release-roadmap.md`.
 
-- 16 examens: havo en vwo, 2023–2026.
-- 691 vragen en antwoordmodellen.
-- 346 contextfragmenten, samengevoegd tot 97 logische contextgroepen.
-- 691 geselecteerde vraagafbeeldingen.
-- 691/691 vragen volledig gerubriceerd; 0 ongeclassificeerde vragen.
-- 93 gesloten interacties met gecontroleerde antwoordvorm en aantal onderdelen.
-- 19 bronverschillen tussen herkend vraagtype en antwoordtype blijven als auditmetadata zichtbaar.
-- 36 gekoppelde bron-PDF's.
+## Dataset die nu online staat — 1 januari 2027
 
-De builder leest de actuele gesynchroniseerde Examenverwerker-leerdataset, niet de oude zelfstandige exports. Vragen zonder eigen contextfragment worden als zelfstandige contextgroep aangeboden, zodat geen vraag uit de oefenmodule verdwijnt.
+- 28 examens: havo en vwo, 2021–2026.
+- 1.189 examenvragen met officiële antwoordmodel-snippets.
+- 1.179 vragen geclassificeerd in de rubriceringsbasis.
+- 10 vragen zonder directe syllabusmatch; deze blijven expliciet herkenbaar en worden niet geforceerd gekoppeld.
+- 0 ongeclassificeerde vragen.
+- 1.189/1.189 officiële antwoordmodel-snippets aanwezig.
+- De actuele publicatiedataset is opgebouwd vanaf Examenverwerker-broncommit `af572c753057da60c3102a87dc7cceb444f14e02` (datafingerprint en manifestmetadata staan in `exam-data/bioscope-examenoefenen.json`). De latere commit `305f0675adecf7702885ceb305d968fc3af9832d` bevat de Cloudflare-reviewledger-/usage-update en is geen afzonderlijke datasetbroncommit.
+
+De builder leest de actuele gesynchroniseerde Examenverwerker-leerdataset, niet de oude zelfstandige exports. Vragen zonder eigen contextfragment worden als zelfstandige contextgroep aangeboden, zodat geen vraag uit de oefenmodule verdwijnt. De afzonderlijke syllabusdetailreview in fase 1 loopt nog; de bestaande rubriceringsbasis alleen betekent niet dat fase 1 volledig is afgerond.
 
 ## Nieuwe examens: rubricering en automatische publicatie
 

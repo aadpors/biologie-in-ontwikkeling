@@ -4,6 +4,19 @@
 
 De gebruiker levert geen batches aan en hoeft geen terugkerende opdrachten te starten. GitHub Actions beheert de wachtrij en hervat de verwerking. Cloudflare Workers AI voert de inhoudelijke modelstappen uit. De keten verwerkt de bestaande vragen en start daarna automatisch na iedere Examenverwerker-publicatie.
 
+## Leidende fasevolgorde en scope van deze worker
+
+BioScope hanteert de vaste vierfasenvolgorde in `docs/bioscope-ai-release-roadmap.md`:
+
+1. Syllabi 2028 havo/vwo koppelen aan alle examenvragen voor de oefenmodule.
+2. De privé-BiNaS 7 volledig inlezen en indexeren.
+3. De gevalideerde BiNaS-pagina's koppelen aan examenvragen.
+4. De syllabi koppelen aan de Contextenbibliotheek en de wetenschappelijke bibliotheek.
+
+Deze fasen worden strikt opeenvolgend uitgevoerd. **Deze Cloudflare-reviewworkflow mag op dit moment uitsluitend fase 1 uitvoeren (syllabus-lane).** De BiNaS-lane en alle volgende bibliotheekkoppelingen blijven buiten de actieve queue totdat de voorafgaande fasen aantoonbaar zijn afgerond. Het bestaan van een BiNaS-verifier, index, oudere tabelkandidaten of historische pilotnotities is geen toestemming om fase 2 of 3 te starten. Er worden geen latere fasen parallel voorbereid of verwerkt.
+
+Leerling-AI-vrijgave is een aparte beslissing na afronding en controle van alle vier fasen, plus aanvullende privacy-, beveiligings- en praktijktests en expliciete toestemming van de docent. Een interne AI-reviewstatus is nooit een leerlingvrijgave.
+
 ## Voorgestelde opzet
 
 1. De bestaande workflow `.github/workflows/publish-examenoefenen.yml` bouwt de actuele oefendataset en complete bronbundels.
@@ -24,7 +37,7 @@ BiNaS-verifier: `@cf/qwen/qwen3.8-27b`; de BiNaS-lane blijft bovendien gebonden 
 
 De gebruiker heeft bevestigd dat het account Workers Free gebruikt en toestemming gegeven voor Workers AI binnen dat gratis plan. De actuele Cloudflare-prijsdocumentatie vermeldt 10.000 neurons per account per UTC-dag. Op Workers Free worden verdere verzoeken na het bereiken van de limiet geweigerd; er is geen betaalde overloop. Op Workers Paid wordt extra gebruik wel afgerekend. Het tegoed is accountbreed, niet per model of Worker. De workflow gebruikt geen lokale stopgrens op basis van geschatte of gemeten neurons. Token- en Neuron-telemetrie wordt uitsluitend als auditinformatie vastgelegd; Cloudflare zelf bepaalt of een verzoek binnen het accountquotum past. De workflow mag nooit upgraden, betaalde overages activeren of een betaald model selecteren.
 
-De actuele Workers AI-prijspagina (bijgewerkt op 23 december 2026) noemt expliciet de modellen waarvoor Workers Paid vereist is. `@cf/qwen/qwen3.8-27b` staat niet op die lijst; de modelpagina bevestigt vision-ondersteuning en de bijbehorende neuronprijzen. Op basis van deze actuele officiële model- en prijsdocumentatie is Qwen 3.8 27B beschikbaar binnen Workers Free. De primaire Gemma 4 26B A4B staat bovendien expliciet in Cloudflares voorbeelden van Free-modellen. De runner blijft fail-closed: 403/paid-only- of 429/quota-responses stoppen verdere verwerking; er is geen betaalde fallback of upgrade. Er is nog geen modelaanroep op examendata uitgevoerd.
+De actuele Workers AI-prijspagina (bijgewerkt op 23 december 2026) noemt expliciet de modellen waarvoor Workers Paid vereist is. `@cf/qwen/qwen3.8-27b` staat niet op die lijst; de modelpagina bevestigt vision-ondersteuning en de bijbehorende neuronprijzen. Op basis van deze actuele officiële model- en prijsdocumentatie is Qwen 3.8 27B beschikbaar binnen Workers Free. De primaire Gemma 4 26B A4B staat bovendien expliciet in Cloudflares voorbeelden van Free-modellen. De runner blijft fail-closed: 403/paid-only- of quota-/capacity-responses stoppen verdere verwerking; er is geen betaalde fallback of upgrade. Er zijn inmiddels modelaanroepen op examendata uitgevoerd binnen de interne syllabusreview. De reviewledger bevat op 1 januari 2027 11 `machine_verified`- en 93 `control_required`-resultaten; alle 1.189 leerlingbronbundels blijven `pending`. De laatste automatische run (#100) werd door Cloudflare's dagelijkse gratis quotum geweigerd en heeft 0 resultaten toegepast.
 
 ## Geen leerling-AI
 
