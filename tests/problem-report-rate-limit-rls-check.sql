@@ -25,5 +25,26 @@ begin
   if not has_function_privilege('service_role', 'public.consume_bioscope_problem_report_slot(text)', 'EXECUTE') then
     raise exception 'Service role must execute the rate-limit function';
   end if;
+  if not exists (select 1 from pg_catalog.pg_extension where extname = 'pg_cron') then
+    raise exception 'pg_cron must be enabled for independent rate-limit cleanup';
+  end if;
+  if not exists (
+    select 1 from cron.job
+     where jobname = 'bioscope-problem-report-attempt-cleanup'
+       and schedule = '*/5 * * * *'
+       and command ilike '%delete from bioscope_private.problem_report_attempts%'
+       and command ilike '%interval ''24 hours''%'
+  ) then
+    raise exception 'The 24-hour rate-limit cleanup must run every five minutes';
+  end if;
+  if not exists (
+    select 1 from cron.job
+     where jobname = 'bioscope-problem-report-cron-history-cleanup'
+       and schedule = '15 3 * * *'
+       and command ilike '%delete from cron.job_run_details%'
+       and command ilike '%interval ''7 days''%'
+  ) then
+    raise exception 'Cron job history must be limited to seven days';
+  end if;
 end
 $$;
