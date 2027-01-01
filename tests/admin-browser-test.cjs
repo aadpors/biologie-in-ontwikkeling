@@ -32,7 +32,7 @@ const fs = require("node:fs");
     const page = await context.newPage();
     const githubUrls = [];
     page.on("pageerror", error => errors.push(role + ": " + error.message));
-    await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm", route => route.fulfill({
+    await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm", route => route.fulfill({
       status: 200, contentType: "application/javascript",
       headers: { "Access-Control-Allow-Origin": "*" }, body: mockModule
     }));
