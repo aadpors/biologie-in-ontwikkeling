@@ -1474,7 +1474,7 @@ export function buildSyllabusSpecificationChoices(level, taxonomy) {
   return result;
 }
 
-export function buildSyllabusCandidateLonglist(level, taxonomy, evidenceText, limit = 30) {
+export function buildSyllabusCandidateLonglist(level, taxonomy, evidenceText, limit = REVIEW_LIMITS.maxSyllabusSpecificationCandidates) {
   const choices = buildSyllabusSpecificationChoices(level, taxonomy)
     .filter(choice => choice.mastery_pair);
   const stop = new Set([
