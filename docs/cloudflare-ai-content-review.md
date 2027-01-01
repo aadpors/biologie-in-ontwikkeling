@@ -4,6 +4,19 @@
 
 De gebruiker levert geen batches aan en hoeft geen terugkerende opdrachten te starten. GitHub Actions beheert de wachtrij en hervat de verwerking. Cloudflare Workers AI voert de inhoudelijke modelstappen uit. De keten verwerkt de bestaande vragen en start daarna automatisch na iedere Examenverwerker-publicatie.
 
+## Leidende fasevolgorde en scope van deze worker
+
+BioScope hanteert de vaste vierfasenvolgorde in `docs/bioscope-ai-release-roadmap.md`:
+
+1. Syllabi 2028 havo/vwo koppelen aan alle examenvragen voor de oefenmodule.
+2. De privé-BiNaS 7 volledig inlezen en indexeren.
+3. De gevalideerde BiNaS-pagina's koppelen aan examenvragen.
+4. De syllabi koppelen aan de Contextenbibliotheek en de wetenschappelijke bibliotheek.
+
+Deze fasen worden strikt opeenvolgend uitgevoerd. **Deze Cloudflare-reviewworkflow mag op dit moment uitsluitend fase 1 uitvoeren (syllabus-lane).** De BiNaS-lane en alle volgende bibliotheekkoppelingen blijven buiten de actieve queue totdat de voorafgaande fasen aantoonbaar zijn afgerond. Het bestaan van een BiNaS-verifier, index, oudere tabelkandidaten of historische pilotnotities is geen toestemming om fase 2 of 3 te starten. Er worden geen latere fasen parallel voorbereid of verwerkt.
+
+Leerling-AI-vrijgave is een aparte beslissing na afronding en controle van alle vier fasen, plus aanvullende privacy-, beveiligings- en praktijktests en expliciete toestemming van de docent. Een interne AI-reviewstatus is nooit een leerlingvrijgave.
+
 ## Voorgestelde opzet
 
 1. De bestaande workflow `.github/workflows/publish-examenoefenen.yml` bouwt de actuele oefendataset en complete bronbundels.
