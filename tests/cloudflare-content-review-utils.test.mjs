@@ -2773,6 +2773,27 @@ test("prior review terminality retries only repaired v11-v13 contracts", () => {
   }), true);
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
+    reviewPromptVersion: 14,
+    errors: ["clef_verifier_image_limit_exceeded"]
+  }), false, "Prompt v15 can retry a v14 result blocked only by the four-image schema limit.");
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 14,
+    errors: ["selection_trace_final_not_in_longlist"]
+  }), false, "Prompt v15 can retry a v14 result blocked only by the old candidate-list bound.");
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 14,
+    errors: ["clef_verifier_image_limit_exceeded", "clef_specification_confidence_low"]
+  }), true, "A substantive confidence problem remains terminal when combined with a technical limitation.");
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 14,
+    errors: ["unknown_ce_2028_endterm_code"]
+  }), true, "Unknown official codes are not retried automatically.");
+
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
     reviewPromptVersion: 11,
     errors: ["selection_trace_final_not_in_longlist", "primary_mastery_pair_not_bound_to_specification"]
   }), false);
