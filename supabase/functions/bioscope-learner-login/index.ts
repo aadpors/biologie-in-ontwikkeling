@@ -91,6 +91,7 @@ async function readJsonBody(req: Request) {
 }
 
 const ALLOWED_ORIGINS = new Set([
+  "https://bioscope.edu.eu.org",
   "https://aadpors.github.io",
   "http://localhost:3000",
   "http://127.0.0.1:3000"
