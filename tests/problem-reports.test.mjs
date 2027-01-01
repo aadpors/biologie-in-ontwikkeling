@@ -130,6 +130,8 @@ test("the teacher-notification Edge Function limits input and keeps message/prov
   assert.ok(!notificationEdge.includes("responseText"));
   assert.ok(!notificationEdge.includes("mailResponse.text()"));
   assert.ok(!notificationEdge.includes('console.error("Practice-set message notification failed:", error)'));
+  assert.ok(notificationEdge.includes("mark_practice_set_message_notification_sent"));
+  assert.ok(notificationEdge.includes("Voor dit bericht is al een notificatie verwerkt"));
 });
 
 test("the privacy statement is clearly marked as a non-public draft and linked from the main pages", () => {
