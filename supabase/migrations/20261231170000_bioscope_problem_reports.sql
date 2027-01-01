@@ -90,6 +90,29 @@ create policy "Permanent BioScope admins can update problem reports"
     and ((select auth.jwt()) ->> 'is_anonymous')::boolean = false
   );
 
+-- Auth MFA-factor records are intentionally not directly readable by browser roles.
+-- This private SECURITY DEFINER helper reveals only whether the current caller has
+-- a verified factor; it accepts no user ID and is not exposed through the Data API.
+create or replace function bioscope_private.current_user_has_verified_mfa_factor()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $fn$
+  select (select auth.uid()) is not null
+    and exists (
+      select 1
+      from auth.mfa_factors factor
+      where factor.user_id = (select auth.uid())
+        and factor.status = 'verified'
+    );
+$fn$;
+
+revoke all on function bioscope_private.current_user_has_verified_mfa_factor() from public, anon, authenticated;
+grant usage on schema bioscope_private to authenticated;
+grant execute on function bioscope_private.current_user_has_verified_mfa_factor() to authenticated;
+
 -- A permanent admin role alone is insufficient for the sensitive report inbox.
 -- These restrictive policies require a verified second factor (AAL2) in the JWT.
 drop policy if exists "Problem reports require AAL2 for reading" on public.bioscope_problem_reports;
@@ -100,12 +123,7 @@ create policy "Problem reports require AAL2 for reading"
   to authenticated
   using (
     (select auth.jwt()) ->> 'aal' = 'aal2'
-    and exists (
-      select 1
-      from auth.mfa_factors factor
-      where factor.user_id = (select auth.uid())
-        and factor.status = 'verified'
-    )
+    and (select bioscope_private.current_user_has_verified_mfa_factor())
   );
 
 drop policy if exists "Problem reports require AAL2 for updates" on public.bioscope_problem_reports;
@@ -116,21 +134,11 @@ create policy "Problem reports require AAL2 for updates"
   to authenticated
   using (
     (select auth.jwt()) ->> 'aal' = 'aal2'
-    and exists (
-      select 1
-      from auth.mfa_factors factor
-      where factor.user_id = (select auth.uid())
-        and factor.status = 'verified'
-    )
+    and (select bioscope_private.current_user_has_verified_mfa_factor())
   )
   with check (
     (select auth.jwt()) ->> 'aal' = 'aal2'
-    and exists (
-      select 1
-      from auth.mfa_factors factor
-      where factor.user_id = (select auth.uid())
-        and factor.status = 'verified'
-    )
+    and (select bioscope_private.current_user_has_verified_mfa_factor())
   );
 
 comment on table public.bioscope_problem_reports is
