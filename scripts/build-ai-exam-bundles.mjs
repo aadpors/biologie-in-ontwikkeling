@@ -391,12 +391,7 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       standalone: context.standalone === true,
       standaloneEvidence: standaloneContextEvidence,
       questionNumbers: context.questionNumbers || [],
-      fragments: relevantFragments.map(fragment => ({
-        id: fragment.id,
-        title: fragment.title || "",
-        order: fragment.order,
-        pageNumber: fragment.pageNumber ?? null
-      }))
+      fragments: relevantFragments.map(fragment => sourceContextFragmentDescriptor(fragment, question.number))
     },
     question: {
       id: question.id,
