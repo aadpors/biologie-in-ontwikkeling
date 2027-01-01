@@ -725,7 +725,7 @@ export function selectQuestionContextFragments(group, question) {
   const parsed = fragments.map((fragment, index) => {
     const id = String(fragment?.id || "");
     const direct = id.match(/(?:^|[-_])q(\d+)$/i);
-    const range = id.match(/-(\d+)-(\d+)$/);
+    const range = id.match(/(?:^|[-_])between[-_]p?\d+[-_](\d+)[-_](\d+)$/i);
     // "between-p9-14-15" is the gap after question 14 and before question 15.
     // The new context therefore applies from the following question (15).
     const explicitQuestionNumbers = fragment?.questionNumbers;
