@@ -245,21 +245,35 @@ function addContextImages(group, bundle) {
   }
 
   const fragments = Array.isArray(group.context.fragments) ? group.context.fragments : [];
-  const fragmentKeys = new Set(fragments.map(fragment => fragment.id || [
+  const fragmentByKey = new Map(fragments.map(fragment => [fragment.id || [
     fragment.title || "", fragment.order ?? "", fragment.pageNumber ?? ""
-  ].join("|")));
+  ].join("|"), fragment]));
   for (const fragment of Array.isArray(bundle.context?.fragments) ? bundle.context.fragments : []) {
     const normalized = {
       id: fragment.id || null,
       title: fragment.title || null,
       order: fragment.order ?? null,
-      pageNumber: fragment.pageNumber ?? null
+      pageNumber: fragment.pageNumber ?? null,
+      ...(Array.isArray(fragment.questionNumbers)
+        ? { questionNumbers: [...new Set(fragment.questionNumbers.map(Number).filter(number =>
+            Number.isInteger(number) && number > 0
+          ))].sort((a, b) => a - b) }
+        : {})
     };
     const key = normalized.id || [
       normalized.title || "", normalized.order ?? "", normalized.pageNumber ?? ""
     ].join("|");
-    if (!fragmentKeys.has(key)) {
-      fragmentKeys.add(key);
+    const existing = fragmentByKey.get(key);
+    if (existing) {
+      if (Array.isArray(normalized.questionNumbers)) {
+        const merged = new Set([
+          ...(Array.isArray(existing.questionNumbers) ? existing.questionNumbers : []),
+          ...normalized.questionNumbers
+        ]);
+        existing.questionNumbers = [...merged].sort((a, b) => a - b);
+      }
+    } else {
+      fragmentByKey.set(key, normalized);
       fragments.push(normalized);
     }
   }
@@ -389,7 +403,12 @@ export function buildReviewBatch({
             id: fragment.id || null,
             title: fragment.title || null,
             order: fragment.order ?? null,
-            pageNumber: fragment.pageNumber ?? null
+            pageNumber: fragment.pageNumber ?? null,
+            ...(Array.isArray(fragment.questionNumbers)
+              ? { questionNumbers: [...new Set(fragment.questionNumbers.map(Number).filter(number =>
+                  Number.isInteger(number) && number > 0
+                ))].sort((a, b) => a - b) }
+              : {})
           }))
         },
         contextImages: [],
