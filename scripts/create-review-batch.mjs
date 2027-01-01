@@ -155,7 +155,7 @@ function isSyllabusReviewComplete(question, manifestEntry) {
     if (detail.status === "control_required") {
       return !(
         isRetryableModelOutputFailure(detail.issues) ||
-        isRetryableLegacySyllabusPromptMismatch(detail.issues, detail.reviewPromptVersion)
+        isRetryableLegacySyllabusPromptMismatch(detail.issues, detail.reviewPromptVersion, detail.selectionTrace)
       );
     }
     return false;

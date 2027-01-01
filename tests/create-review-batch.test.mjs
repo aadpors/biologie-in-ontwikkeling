@@ -402,6 +402,71 @@ test("syllabus planner requeues historical control_required records caused only 
   assert.deepEqual(result.groups.flatMap(group => group.questions.map(item => item.questionId)), [id]);
 });
 
+test("syllabus planner requeues only exact v15 50-entry longlist-cap false rejections", () => {
+  const makeTrace = () => ({
+    longlist: Array.from({ length: 50 }, (_, index) => ({
+      rank: index + 1,
+      specification_ref: `M2.3, specificatie ${index + 1}`
+    })),
+    primaryShortlist: [
+      {
+        specification_ref: "M2.3, specificatie 1",
+        rationale: "Dit is de gekozen officiële specificatie uit de gegenereerde kandidatenlijst."
+      },
+      {
+        specification_ref: "M2.3, specificatie 2",
+        rationale: "Dit is een serieuze alternatieve specificatie uit dezelfde officiële lijst."
+      }
+    ],
+    primaryFinal: { specification_ref: "M2.3, specificatie 1" }
+  });
+
+  const prepare = () => {
+    const data = fixture();
+    const fingerprint = data.manifest.questions["havo-2022-t1-q01"].sourceFingerprint;
+    data.rubric.questions[0].detailed_2028_review = {
+      status: "control_required",
+      sourceFingerprint: fingerprint,
+      reviewPromptVersion: 15,
+      issues: ["selection_trace_longlist_invalid"],
+      selectionTrace: makeTrace()
+    };
+    data.rubric.questions[1].detailed_2028_review = {
+      status: "complete",
+      sourceFingerprint: data.manifest.questions["havo-2022-t1-q02"].sourceFingerprint
+    };
+    data.rubric.questions[2].detailed_2028_review = {
+      status: "complete",
+      sourceFingerprint: data.manifest.questions["havo-2022-t1-q03"].sourceFingerprint
+    };
+    return data;
+  };
+
+  const eligible = prepare();
+  const retried = build(eligible, "syllabus");
+  assert.equal(retried.selectedQuestionCount, 1);
+  assert.deepEqual(
+    retried.groups.flatMap(group => group.questions.map(item => item.questionId)),
+    ["havo-2022-t1-q01"]
+  );
+
+  const duplicate = prepare();
+  duplicate.rubric.questions[0].detailed_2028_review.selectionTrace.longlist[49].specification_ref =
+    duplicate.rubric.questions[0].detailed_2028_review.selectionTrace.longlist[48].specification_ref;
+  assert.equal(build(duplicate, "syllabus").selectedQuestionCount, 0,
+    "A duplicate candidate keeps the old control_required record terminal.");
+
+  const mixed = prepare();
+  mixed.rubric.questions[0].detailed_2028_review.issues.push("unknown_ce_2028_endterm_code");
+  assert.equal(build(mixed, "syllabus").selectedQuestionCount, 0,
+    "A substantive or additional validation error must not be hidden by this retry.");
+
+  const missingTrace = prepare();
+  delete missingTrace.rubric.questions[0].detailed_2028_review.selectionTrace;
+  assert.equal(build(missingTrace, "syllabus").selectedQuestionCount, 0,
+    "No stored candidate evidence means no automatic retry.");
+});
+
 test("syllabus planner requeues the exact legacy prompt failures once and records prompt versions", () => {
   const legacyIssues = [
     "primary_invalid_mastery_level",

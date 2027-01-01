@@ -131,8 +131,68 @@ test("prompt v15 retries only verifier-image and expanded-retrieval coverage fai
   assert.equal(isRetryableLegacySyllabusPromptMismatch(["clef_verifier_image_limit_exceeded"], 15), false);
 });
 
+test("prompt v16 requeues only exact v15 50-candidate longlist-cap false rejections", () => {
+  const longlist = Array.from(
+    { length: REVIEW_LIMITS.maxSyllabusSpecificationCandidates },
+    (_, index) => ({
+      rank: index + 1,
+      specification_ref: `M2.3, specificatie ${index + 1}`
+    })
+  );
+  const trace = {
+    longlist,
+    primaryShortlist: [
+      {
+        specification_ref: "M2.3, specificatie 1",
+        rationale: "Dit is de gekozen officiële specificatie uit de gegenereerde kandidatenlijst."
+      },
+      {
+        specification_ref: "M2.3, specificatie 2",
+        rationale: "Dit is een serieuze alternatieve specificatie uit dezelfde officiële lijst."
+      },
+      {
+        specification_ref: "M2.3, specificatie 3",
+        rationale: "Ook deze specificatie is als inhoudelijk alternatief meegenomen."
+      }
+    ],
+    primaryFinal: { specification_ref: "M2.3, specificatie 1" }
+  };
+
+  const issue = ["selection_trace_longlist_invalid"];
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issue, 15, trace), true);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issue, 15), false,
+    "No stored runner-generated longlist evidence means no automatic retry.");
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([
+    ...issue, "unknown_ce_2028_endterm_code"
+  ], 15, trace), false, "Mixed substantive findings remain terminal.");
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issue, 16, trace), false,
+    "A prompt-v16 result must not be retried by the same rule.");
+
+  const duplicate = structuredClone(trace);
+  duplicate.longlist[49].specification_ref = duplicate.longlist[48].specification_ref;
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issue, 15, duplicate), false);
+
+  const outOfOrder = structuredClone(trace);
+  outOfOrder.longlist[0].rank = 2;
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issue, 15, outOfOrder), false);
+
+  const invalidShortlist = structuredClone(trace);
+  invalidShortlist.primaryShortlist[2].specification_ref = "not-in-longlist";
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issue, 15, invalidShortlist), false);
+
+  const missingFinal = structuredClone(trace);
+  missingFinal.primaryFinal.specification_ref = "not-in-longlist";
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(issue, 15, missingFinal), false);
+
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(
+    ["selection_trace_longlist_invalid", "selection_trace_shortlist_candidate_not_in_longlist"],
+    15,
+    trace
+  ), false, "A shortlist retrieval miss must not be hidden by retrying the cap error.");
+});
+
 test("version 12 retries only v11 longlist-contract and primary mastery-binding failures", () => {
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 15);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 16);
   assert.equal(isRetryableLegacySyllabusPromptMismatch([
     "selection_trace_shortlist_candidate_not_in_longlist",
     "selection_trace_final_not_in_longlist"
@@ -467,7 +527,7 @@ test("Gemma returns bounded JSON for independent Clef verification; Qwen remains
     reasoning_effort: "low",
     chat_template_kwargs: { enable_thinking: false }
   });
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 15);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 16);
   assert.throws(() => cloudflareModelRequestOptions("unknown-model"), /Onbekend Cloudflare-model/);
 });
 
@@ -2888,7 +2948,7 @@ test("prompt v14 retries only repaired v12/v13 output-contract failures", () => 
     "primary_invalid_skill_specification_ref",
     "primary_invalid_skill_mastery_fields"
   ];
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 15);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 16);
   for (let version = 1; version <= 10; version += 1) {
     assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, version), true);
     assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], version), true);
