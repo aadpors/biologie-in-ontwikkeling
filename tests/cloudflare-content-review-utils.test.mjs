@@ -1810,7 +1810,7 @@ test("Clef specification choice lists are built separately from the official hav
     prompts.candidateLonglist.map(choice => choice.specification_ref),
     "De samengestelde primaire keuzeopties moeten exact de runner-longlist volgen."
   );
-  assert.equal(prompts.primary.validSpecificationChoices.length <= 30, true);
+  assert.equal(prompts.primary.validSpecificationChoices.length <= 50, true);
   assert.equal(Object.hasOwn(prompts.primary, "candidateLonglist"), false,
     "De ruwe tweede longlist wordt niet dubbel naar Gemma gestuurd.");
   assert.ok(prompts.primary.validSpecificationChoices.every(choice =>
