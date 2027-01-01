@@ -1379,6 +1379,68 @@ test("syllabus result is accepted only with exact 2028 code, concept and specifi
   }).errors.includes("unknown_ce_2028_endterm_code"));
 });
 
+test("syllabus selection-trace validator accepts the configured 50-candidate longlist limit", () => {
+  const makeTaxonomyWithSpecificationCount = count => {
+    const statements = Array.from({ length: count }, (_, index) =>
+      `${index + 1} beoordelen hoe voedselproductie en ecosysteemgevolgen samenhangen.`
+    );
+    const specificationText = [
+      "P3.2 Duurzame ontwikkeling (D4.2)",
+      "Specificatie",
+      "De kandidaat kan in een context:",
+      ...statements
+    ].join("\\n");
+    return {
+      taxonomy: {
+        ...taxonomy,
+        rubriceringGuidance2028: {
+          ...taxonomy.rubriceringGuidance2028,
+          specificationTextByLevel: { havo: { content: specificationText } }
+        }
+      },
+      specificationText
+    };
+  };
+
+  const limit = REVIEW_LIMITS.maxSyllabusSpecificationCandidates;
+  assert.equal(limit, 50, "The generator's configured syllabus shortlist limit is 50.");
+
+  const exactlyAtLimit = makeTaxonomyWithSpecificationCount(limit);
+  const choicesAtLimit = buildSyllabusSpecificationChoices("havo", exactlyAtLimit.taxonomy)
+    .filter(choice => choice.mastery_pair);
+  assert.equal(choicesAtLimit.length, limit);
+
+  const accepted = validateSyllabusResult(result, {
+    question,
+    taxonomy: exactlyAtLimit.taxonomy,
+    level: "havo",
+    specificationText: exactlyAtLimit.specificationText,
+    candidateLonglist: choicesAtLimit.map(choice => ({
+      specification_ref: choice.specification_ref
+    })),
+    requireSelectionTrace: true
+  });
+  assert.equal(accepted.valid, true, accepted.errors.join(", "));
+
+  const overLimit = makeTaxonomyWithSpecificationCount(limit + 1);
+  const choicesOverLimit = buildSyllabusSpecificationChoices("havo", overLimit.taxonomy)
+    .filter(choice => choice.mastery_pair);
+  assert.equal(choicesOverLimit.length, limit + 1);
+
+  const rejected = validateSyllabusResult(result, {
+    question,
+    taxonomy: overLimit.taxonomy,
+    level: "havo",
+    specificationText: overLimit.specificationText,
+    candidateLonglist: choicesOverLimit.map(choice => ({
+      specification_ref: choice.specification_ref
+    })),
+    requireSelectionTrace: true
+  });
+  assert.equal(rejected.valid, false);
+  assert.deepEqual(rejected.errors, ["selection_trace_longlist_invalid"]);
+});
+
 test("missing primary uncertainties are tolerated only in verifier-gated runner mode", () => {
   const result = {
     status: "ready",
