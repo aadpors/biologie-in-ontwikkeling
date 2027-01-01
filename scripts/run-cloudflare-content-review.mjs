@@ -1011,8 +1011,6 @@ async function main() {
           resultRecord.reviewerUsage = aggregateReviewerUsage();
           resultRecord.reviewer = parseModelOutput(second.payload, verifierModel, "verifier");
           settleMeasuredReservation();
-        } else {
-          resultRecord.reviewer = parseModelOutput(second.payload, verifierModel, "verifier");
           if (!reviewerResultMatches(resultRecord.reviewer, question, selectedLane, resultRecord.primary)) {
             resultRecord.errors.push("independent_model_review_failed_or_disagreed");
             resultRecord.status = "control_required";
@@ -1022,7 +1020,6 @@ async function main() {
             // No exact BiNaS page was supplied to this worker; never call this fully validated.
             resultRecord.status = "candidate_requires_private_binas_page";
           }
-        }
       } catch (error) {
         settleMeasuredReservation();
         if (reviewerMeasuredUsages.length) {
