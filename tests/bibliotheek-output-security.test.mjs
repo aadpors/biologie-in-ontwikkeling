@@ -43,6 +43,7 @@ test("dynamic publication fields and URLs are escaped in the card renderer", () 
   ]) {
     assert.ok(
       renderer.includes("${escapeHtml(x." + field + ")}") ||
+        (field === "evidenceLevel" && renderer.includes("evidenceLabels[x.evidenceLevel]")) ||
         (field === "article" && renderer.includes("safeExternalUrl(x.article)")) ||
         (field === "pdf" && renderer.includes("safeExternalUrl(x.pdf)")) ||
         (field === "doi" && renderer.includes('safeExternalUrl("https://doi.org/"')),
