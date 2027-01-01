@@ -81,6 +81,15 @@ test("the report inbox requires a verified TOTP second factor before the UI is s
   assert.match(admin, /problem-reports-content/);
 });
 
+test("verified MFA factor lookup stays private and grants no Auth-table read access to browser roles", () => {
+  assert.ok(migration.includes("create or replace function bioscope_private.current_user_has_verified_mfa_factor()"));
+  assert.ok(migration.includes("security definer"));
+  assert.ok(migration.includes("set search_path = ''"));
+  assert.ok(migration.includes("revoke all on function bioscope_private.current_user_has_verified_mfa_factor() from public, anon, authenticated;"));
+  assert.ok(migration.includes("grant execute on function bioscope_private.current_user_has_verified_mfa_factor() to authenticated;"));
+  assert.ok(!config.includes('"bioscope_private"'), "The private schema must not be exposed through the Supabase Data API.");
+});
+
 test("admin review panel is wired to the existing protected admin session", () => {
   assert.match(admin, /id="problem-reports-list"/);
   assert.match(admin, /loadProblemReports\(\)/);
