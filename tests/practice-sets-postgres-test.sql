@@ -298,6 +298,31 @@ BEGIN
 END $$;
 RESET ROLE;
 
+\echo 'Signed-in anonymous Supabase account cannot use teacher-only policies'
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','44444444-4444-4444-8444-444444444444',false);
+SELECT set_config('request.jwt.claims','{"sub":"44444444-4444-4444-8444-444444444444","role":"authenticated","is_anonymous":true,"app_metadata":{}}',false);
+DO $signed_in_anon$
+DECLARE
+  v_count integer;
+BEGIN
+  IF (SELECT count(*) FROM public.teacher_practice_sets) <> 0 THEN
+    RAISE EXCEPTION 'A signed-in anonymous account unexpectedly read teacher practice sets';
+  END IF;
+  IF (SELECT count(*) FROM public.teacher_practice_set_items) <> 0 THEN
+    RAISE EXCEPTION 'A signed-in anonymous account unexpectedly read teacher practice items';
+  END IF;
+  BEGIN
+    PERFORM public.create_teacher_practice_set(
+      'Anonymous must not create','','{}','[{"question_id":"x"}]'
+    );
+    RAISE EXCEPTION 'A signed-in anonymous account unexpectedly created a teacher practice set';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM = 'A signed-in anonymous account unexpectedly created a teacher practice set' THEN RAISE; END IF;
+  END;
+END $;
+RESET ROLE;
+
 \echo 'Anonymous database role cannot use share-code RPC without an Auth session'
 SET ROLE anon;
 SELECT set_config('request.jwt.claim.sub','',false);
