@@ -101,8 +101,19 @@ function build(data, lane, limit = 8, priorityExamKeys = []) {
   });
 }
 
-test("shared context group merges every context fragment and image before question-specific filtering", () => {
+test("shared context group merges every context fragment and explicit question scopes", () => {
   const data = fixture();
+  const firstId = "havo-2022-t1-q01";
+  const firstEntry = data.manifest.questions[firstId];
+  const firstBundle = data.bundles[firstEntry.bundlePath];
+  firstBundle.context.fragments.push({
+    id: "fragment-manually-selected-p2",
+    title: "Handmatig geselecteerde context",
+    order: 3,
+    pageNumber: 2,
+    questionNumbers: [1]
+  });
+
   const secondId = "havo-2022-t1-q02";
   const secondEntry = data.manifest.questions[secondId];
   const secondBundle = data.bundles[secondEntry.bundlePath];
@@ -111,6 +122,13 @@ test("shared context group merges every context fragment and image before questi
     title: "Tweede contextfragment",
     order: 2,
     pageNumber: 3
+  });
+  secondBundle.context.fragments.push({
+    id: "fragment-manually-selected-p2",
+    title: "Handmatig geselecteerde context",
+    order: 3,
+    pageNumber: 2,
+    questionNumbers: [2]
   });
   secondBundle.images.push({
     kind: "context",
@@ -125,7 +143,12 @@ test("shared context group merges every context fragment and image before questi
   const result = build(data, "syllabus");
   const sharedGroup = result.groups.find(group => group.context.id === "shared-context");
   assert.ok(sharedGroup);
-  assert.deepEqual(sharedGroup.context.fragments.map(fragment => fragment.order), [1, 2]);
+  assert.deepEqual(sharedGroup.context.fragments.map(fragment => fragment.order), [1, 2, 3]);
+  assert.deepEqual(
+    sharedGroup.context.fragments.find(fragment => fragment.id === "fragment-manually-selected-p2").questionNumbers,
+    [1, 2],
+    "Question-specific manual context scope must be unioned when the group merges source bundles."
+  );
   assert.equal(sharedGroup.context.questionNumbers.includes(1), true);
   assert.equal(sharedGroup.context.questionNumbers.includes(2), true);
   assert.equal(sharedGroup.contextImages.length, 2);
