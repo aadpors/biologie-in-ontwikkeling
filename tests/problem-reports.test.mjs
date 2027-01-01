@@ -69,6 +69,16 @@ test("the homepage, student page and teacher publication page inherit the widget
   }
 });
 
+test("the report inbox requires a verified TOTP second factor before the UI is shown", () => {
+  assert.match(admin, /mfa\\.getAuthenticatorAssuranceLevel\\(\\)/);
+  assert.match(admin, /mfa\\.listFactors\\(\\)/);
+  assert.match(admin, /mfa\\.enroll\\(/);
+  assert.match(admin, /mfa\\.challenge\\(/);
+  assert.match(admin, /mfa\\.verify\\(/);
+  assert.match(admin, /problem-report-mfa-gate/);
+  assert.match(admin, /problem-reports-content/);
+});
+
 test("admin review panel is wired to the existing protected admin session", () => {
   assert.match(admin, /id="problem-reports-list"/);
   assert.match(admin, /loadProblemReports\(\)/);
