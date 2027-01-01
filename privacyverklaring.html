@@ -79,7 +79,8 @@ a{color:var(--green)}
 
 <section class="panel">
 <h3>Gebruiksstatistieken</h3>
-<p>BioScope registreert beperkte gebruiksgebeurtenissen, zoals een paginaweergave of het openen van een onderdeel. De eigen statistiektabel bevat het gebeurtenistype, een pagina-indeling en een tijdstip. De tabel bevat geen naam, account-ID, cookie-ID, apparaat-ID of IP-adres.</p>
+<p>BioScope bevat een beperkte gebruiksmeting voor gebeurtenissen zoals paginaweergaven en het openen van onderdelen. De openbare browserrol heeft momenteel echter geen schrijfrecht op de statistiektabel. Nieuwe gebeurtenissen worden daardoor niet via de publieke website opgeslagen. In de ontwikkelversie zijn de publieke schrijfverzoeken uitgeschakeld totdat doel, wettelijke grondslag, bewaartermijn en bescherming tegen misbruik formeel zijn vastgesteld.</p>
+<p>De database bevat nog historische gebruiksrecords. De tabel bevat uitsluitend een numerieke rij-ID, gebeurtenistype, pagina-indeling en tijdstip; geen naam, account-ID, cookie-ID, apparaat-ID of IP-adres. De bewaartermijn en het opruimproces voor deze historische records moeten nog worden vastgesteld.</p>
 <p>Dit betekent niet dat hosting- en beveiligingsleveranciers geen technische verzoekgegevens verwerken. Hun platformlogs zijn een afzonderlijke gegevensstroom.</p>
 </section>
 
@@ -112,7 +113,7 @@ a{color:var(--green)}
 <li>leerlingen toegang geven tot hun profiel en hun eigen oefenvoortgang;</li>
 <li>docenten hun eigen oefensets laten maken, delen en begeleiden;</li>
 <li>de beveiliging, beschikbaarheid en betrouwbaarheid van BioScope bewaken;</li>
-<li>beperkte gebruiksstatistieken maken om de werking en bruikbaarheid van het platform te verbeteren;</li>
+<li>de werking en bruikbaarheid van het platform verbeteren; beperkte gebruiksmeting is in de huidige ontwikkelversie uitgeschakeld totdat doel, grondslag en bewaartermijn zijn vastgesteld;</li>
 <li>na activering meldingen onderzoeken en fouten verbeteren.</li>
 </ul>
 <p>De juridische grondslag voor elk doel moet door de verwerkingsverantwoordelijke worden vastgesteld en in deze verklaring worden ingevuld: <span class="placeholder">[per doel de bevestigde AVG-grondslag invullen]</span>. Deze grondslag wordt niet afgeleid uit de technische inrichting.</p>
@@ -134,7 +135,7 @@ a{color:var(--green)}
 <p>De keuze voor een EU-regio van de database betekent niet automatisch dat alle verwerking door een leverancier uitsluitend binnen de EER plaatsvindt. De bevoegde organisatie moet dit per leverancier en dienst beoordelen.</p>
 
 <h2>5. Cookies en opslag op je apparaat</h2>
-<p>BioScope gebruikt geen advertentiecookies en de eigen gebruiksstatistieken zijn niet ingericht om bezoekers over websites heen te volgen. Voor functies zoals inloggen en het tijdelijk bewaren of herstellen van een docentbewerking kan functionele browseropslag (zoals local storage of session storage) worden gebruikt. Deze opslag is bedoeld voor de werking van de dienst, niet voor advertentietracking.</p>
+<p>BioScope gebruikt geen advertentiecookies. De publieke gebruiksmeting is in de huidige ontwikkelversie uitgeschakeld; er is geen cross-site advertentietracking ingericht. Voor functies zoals inloggen en het tijdelijk bewaren of herstellen van een docentbewerking kan functionele browseropslag (zoals local storage of session storage) worden gebruikt. Deze opslag is bedoeld voor de werking van de dienst, niet voor advertentietracking.</p>
 <p>De definitieve inventaris van cookies, local storage en session storage moet vóór publicatie met een browsercontrole worden bevestigd.</p>
 
 <h2>6. Hoe lang bewaren we gegevens?</h2>
@@ -145,7 +146,7 @@ a{color:var(--green)}
 <tr><td>Leerlingprofiel en voortgang</td><td>Gekoppeld aan het account; er bestaat een functie om een leerlingaccount te verwijderen.</td><td><span class="placeholder">[termijn en verwijderproces bevestigen]</span></td></tr>
 <tr><td>Docentaccount en oefensets</td><td>Gekoppeld aan het docentaccount.</td><td><span class="placeholder">[termijn en verwijderproces bevestigen]</span></td></tr>
 <tr><td>Examenbronbestanden en inventarisgegevens</td><td>Private Supabase-opslag en bijbehorende inventaris-/statusmetadata; verwijderen en opruimen moeten als proces worden ingericht.</td><td><span class="placeholder">[termijn en verwijderproces vaststellen]</span></td></tr>
-<tr><td>Gebruiksstatistieken</td><td>Gebeurtenissen met tijdstip; automatische opruiming moet worden beoordeeld.</td><td><span class="placeholder">[termijn vaststellen]</span></td></tr>
+<tr><td>Gebruiksstatistieken</td><td>De publieke schrijfroute staat uit. Er bestaan historische records met gebeurtenistype, pagina en tijdstip; opruiming moet worden ingericht.</td><td><span class="placeholder">[termijn voor historische gegevens vaststellen]</span></td></tr>
 <tr><td>Probleemmeldingen</td><td>Voorgestelde automatische verwijdering na 180 dagen vanaf ontvangst; nog niet goedgekeurd of geactiveerd.</td><td><span class="placeholder">[privacy officer moet 180 dagen goedkeuren of aanpassen]</span></td></tr>
 <tr><td>HMAC-hash voor meldingen</td><td>Voorgestelde automatische verwijdering na 24 uur; alleen wanneer de meldfunctie wordt geactiveerd.</td><td>24 uur voorgesteld; goedkeuring vereist</td></tr>
 <tr><td>Technische platformlogs</td><td>De bewaartermijn verschilt per leverancier en logsoort.</td><td><span class="placeholder">[per leverancier en logsoort bevestigen]</span></td></tr>
