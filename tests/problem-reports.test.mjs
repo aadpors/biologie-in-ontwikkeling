@@ -75,6 +75,7 @@ test("admin review panel is wired to the existing protected admin session", () =
 
 test("the Edge Function requires Turnstile, trusted host and server-side validation", () => {
   assert.match(edge, /siteverify/);
+  assert.doesNotMatch(edge, /remoteip/, "The optional client IP must not be sent separately to Siteverify.");
   assert.match(edge, /result\?\.success !== true/);
   assert.match(edge, /result\.hostname === expectedHostname/);
   assert.match(edge, /result\.action === "problem_report"/);
