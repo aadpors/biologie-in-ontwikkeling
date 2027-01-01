@@ -34,6 +34,8 @@ test("public feedback does not collect URL query strings or learner data", () =>
   assert.doesNotMatch(reporter, /\.from\("bioscope_problem_reports"\)\.insert/);
   assert.match(reporter, /turnstile\.render/);
   assert.match(reporter, /turnstile\.reset/);
+  assert.match(reporter, /categoryPlaceholder\.selected = true/);
+  assert.match(reporter, /Kies eerst een categorie voor je melding/);
   assert.match(reporter, /heading\.id = "bs-problem-title"/);
   assert.match(reporter, /stylesheet\.href = new URL\("css\/problem-reports\.css", assetRoot\)\.href/);
   assert.match(reporter, /\.bs-problem-question-trigger/);
