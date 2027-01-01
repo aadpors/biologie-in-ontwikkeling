@@ -357,7 +357,7 @@ body.practice-set-mode .exam-intro,body.practice-set-mode #examFilters{display:n
 <script src="./scripts/exam-content-sequence-utils.js"></script>
 <script type="module">
 const localPreview = (() => { try { return localStorage.getItem("bioscope-local-preview") === "1"; } catch { return false; } })();
-const { createClient } = await (localPreview ? import("./preview/practice-set-conversations/supabase-preview-mock.js") : import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm"));
+const { createClient } = await (localPreview ? import("./preview/practice-set-conversations/supabase-preview-mock.js") : import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm"));
 
 "use strict";
 const { buildExamContentSequence } = window.BioScopeExamContentSequence;
