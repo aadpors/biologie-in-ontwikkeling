@@ -1,0 +1,100 @@
+# Privacyreview — meldingen in BioScope
+
+> **Status: concept voor beoordeling. Niet publiceren en niet als privacygoedkeuring beschouwen.**
+>
+> Dit document beschrijft de technische verwerking van de meldfunctie. Het stelt geen juridische grondslag, verantwoordelijke, bewaartermijn of verwerkersovereenkomst vast. Die punten moeten vóór activering door de bevoegde privacyverantwoordelijke worden bevestigd.
+
+## 1. Doel en werking
+
+De meldfunctie laat leerlingen en docenten een inhoudelijke of technische fout op een BioScope-pagina of examenvraag melden. Een melding komt in een afgeschermde beheerinbox en wordt daar door een permanente BioScope-beheerder beoordeeld. Een melding leidt niet automatisch tot een wijziging van examenmateriaal of code.
+
+## 2. Gegevensinventaris
+
+| Gegeven | Waarom verwerkt? | Waar opgeslagen? |
+|---|---|---|
+| Categorie en vrije tekst (10–3000 tekens) | Begrijpen en onderzoeken van de melding | `public.bioscope_problem_reports` |
+| Paginatitel en pad, zonder querystring of hash | De gemelde plaats kunnen terugvinden | Dezelfde meldingentabel |
+| Vraag-ID, vraagnummer, niveau, examenjaar en tijdvak (alleen bij een examenvraag) | De juiste examenvraag identificeren | Dezelfde meldingentabel |
+| Contextlabel | De pagina of context herkennen | Dezelfde meldingentabel |
+| Status, interne notitie en tijdstempels | Beoordeling en opvolging | Dezelfde meldingentabel |
+| HMAC-SHA-256-hash van het door de Cloudflare-edge aangeleverde IP-adres | Misbruik en herhaalde inzendingen beperken | Afgeschermde tabel `bioscope_private.problem_report_attempts` |
+
+De meldingentabel bevat geen afzonderlijk veld voor naam, e-mailadres, leerlingaccount-ID, leerlingantwoord, chatbericht, user-agent of onversleuteld IP-adres. Er is geen uploadfunctie. De vrije tekst kan desondanks persoonsgegevens bevatten wanneer een melder die zelf invoert; de waarschuwing in het formulier kan dat niet technisch uitsluiten. Interne beheerdersnotities kunnen eveneens persoonsgegevens bevatten en moeten daarom dezelfde zorgvuldigheid krijgen als meldingen.
+
+De HMAC-hash is **gepseudonimiseerde en niet anonieme** verbindingsinformatie. De Edge Function stuurt het IP-adres daarnaast mee als `remoteip` in het server-side verzoek aan Cloudflare Turnstile Siteverify. Cloudflare verwerkt deze gegevens dus bij de botcontrole. De hash wordt ouder dan 24 uur verwijderd bij een volgende succesvolle, geverifieerde inzending; zonder een volgende inzending kan een oude hash langer blijven staan. Er is nog geen afzonderlijke dagelijkse opschoontaak.
+
+## 3. Gegevensstroom en partijen
+
+1. De browser verstuurt de melding via de Supabase Edge Function `bioscope-submit-problem-report`. De browser schrijft niet rechtstreeks naar de database.
+2. De Edge Function controleert de Origin, valideert de velden en laat de Turnstile-token server-side door Cloudflare controleren.
+3. Na een geslaagde botcontrole wordt de verbindingshash gecontroleerd en wordt de melding in Supabase opgeslagen.
+4. Een permanente BioScope-beheerder leest en behandelt meldingen via de bestaande beheeromgeving.
+
+Technische configuratie op het moment van schrijven:
+- Supabase-project: `biologie-in-ontwikkeling`, regio `eu-north-1` (Stockholm).
+- Het gekoppelde Supabase-account staat op het Free-plan. De meldtabellen en Edge Function zijn nog niet op productie uitgerold.
+- Cloudflare Turnstile wordt voorzien als botcontrole; de productie-sitekey en geheime sleutel ontbreken nog bewust.
+- De eerste gehoste test moet nog aantonen dat de Cloudflare-edge de header `CF-Connecting-IP` betrouwbaar aanlevert en dat een aanroeper deze niet kan vervalsen.
+
+Deze inventaris is geen verwerkersovereenkomst of beoordeling van internationale doorgifte. Controleer de actuele contracten, subverwerkers, regio-instellingen, bewaartermijnen en eventuele doorgifte buiten de EER voor zowel Supabase als Cloudflare.
+
+## 4. Toegang en beveiliging
+
+- De browserrollen hebben geen rechtstreeks INSERT-recht op de meldingentabel.
+- Alleen de serverrol kan via de Edge Function een melding toevoegen.
+- Alleen accounts met de permanent door de server ingestelde `app_metadata.role=admin` mogen meldingen lezen of afhandelen.
+- De rate-limittabel staat in het niet-blootgestelde schema `bioscope_private`; browserrollen hebben daar geen lees- of schrijfrechten.
+- De Edge Function accepteert alleen de expliciete toegestane Origins, controleert Turnstile server-side en weigert bij ontbrekende configuratie of onbetrouwbare verbindingsinformatie (fail closed).
+- Foutlogs bevatten generieke foutmeldingen; de inhoud van meldingen en tokens hoort niet in logs terecht te komen.
+
+## 5. Besluiten die vóór activering nodig zijn
+
+| Besluit | Waarom dit nodig is | Huidige status |
+|---|---|---|
+| Wie is de verwerkingsverantwoordelijke: Calvijn College, de rechtspersoon achter de school, of een andere partij? | Bepaalt wie doel, grondslag en rechtenverzoeken formeel beheert | **Niet bevestigd** |
+| Wat is de passende AVG-grondslag en het precieze doel? | Mag niet uit de technische implementatie worden afgeleid | **Niet vastgesteld** |
+| Is BioScope-gebruik voor deze meldfunctie opgenomen in het verwerkingsregister en is een verwerkersovereenkomst met de betrokken leveranciers aanwezig? | Nodig voor bestuurlijke en contractuele beoordeling | **Niet gecontroleerd** |
+| Welke bewaartermijn geldt voor open meldingen, afgehandelde meldingen en interne notities? | De huidige tabel verwijdert meldingen niet automatisch | **Nog te besluiten** |
+| Welke bewaartermijn geldt voor de HMAC-hashes en hoe wordt die onafhankelijk van nieuw gebruik afgedwongen? | De huidige verwijdering vindt alleen plaats bij een volgende geldige inzending | **Technische verbetering nodig** |
+| Welke privacyinformatie krijgen leerlingen en docenten en bij wie kunnen zij terecht? | De bestaande formulierwaarschuwing is geen volledige privacyverklaring | **Nog te publiceren na akkoord** |
+| Zijn de leveranciers, regio's, subverwerkers en doorgiften passend beoordeeld? | De botcontrole en database hebben verschillende leveranciers | **Niet gecontroleerd** |
+| Wie behandelt inzage-, verwijder- en andere privacyverzoeken? | Er is nog geen gebruikersgerichte verwijderfunctie | **Nog te beleggen** |
+
+Calvijn College heeft een openbare [privacyverklaring](https://www.calvijncollege.nl/privacy-en-cookieverklaring/privacyverklaring/). Die algemene verklaring mag niet zonder bevestiging worden geïnterpreteerd als een specifieke goedkeuring van deze BioScope-verwerking. Laat de privacyverantwoordelijke beoordelen of een aanvulling of verwijzing nodig is en of BioScope onder de bestaande verwerkingsverantwoordelijke en afspraken valt.
+
+## 6. Technische retentie — nog niet geactiveerd
+
+Er is nog geen bewaartermijn geprogrammeerd voor meldingen. Stel die niet stilzwijgend in op basis van een willekeurig aantal dagen.
+
+Na een formeel besluit kan een dagelijkse database-opschoontaak worden ingericht met Supabase Cron (`pg_cron`). De taak moet:
+- de vastgestelde termijn toepassen op `created_at` (of op een expliciet vastgelegde andere datum);
+- afgehandelde en nog openstaande meldingen volgens het goedgekeurde beleid behandelen;
+- interne notities samen met de bijbehorende melding verwijderen;
+- een aparte korte termijn voor de HMAC-limiter afdwingen, zodat verwijdering niet afhankelijk is van een volgende inzending;
+- aantoonbaar getest zijn op grensdatums en op het behoud van recente meldingen.
+
+Supabase-documentatie: [Cron](https://supabase.com/docs/guides/cron) en [installatie](https://supabase.com/docs/guides/cron/install). De extensie `pg_cron` is op het project beschikbaar maar op het moment van schrijven nog niet geïnstalleerd. Er is geen cronjob aangemaakt en er zijn geen databasewijzigingen op productie uitgevoerd.
+
+## 7. Voorstel voor tekst in de privacyinformatie
+
+Onderstaande tekst is uitsluitend een invulconcept. Publiceer hem pas nadat de verantwoordelijke, grondslag, leveranciersafspraken en bewaartermijn zijn vastgesteld.
+
+> **Meldingen in BioScope**
+>
+> In BioScope kun je een inhoudelijke of technische fout melden. We verwerken de categorie, je toelichting en technische gegevens over de betreffende pagina of examenvraag om de melding te onderzoeken en BioScope te verbeteren. Vul geen namen of andere persoonsgegevens in. Meldingen zijn toegankelijk voor bevoegde BioScope-beheerders. Voor misbruikbeperking wordt tijdelijk een gepseudonimiseerde hash van verbindingsinformatie verwerkt; de botcontrole wordt uitgevoerd met Cloudflare Turnstile. De database wordt gehost door Supabase in [bevestigde regio]. De bewaartermijn is [goedgekeurde termijn]. De verwerkingsverantwoordelijke is [bevestigde rechtspersoon]. Voor vragen of privacyverzoeken kun je terecht bij [bevestigd contactpunt].
+
+## 8. Vrijgavechecklist
+
+- [ ] Verwerkingsverantwoordelijke, doel en AVG-grondslag schriftelijk bevestigd.
+- [ ] Verwerkingsregister en leveranciers-/verwerkersafspraken beoordeeld.
+- [ ] Leveranciers, subverwerkers, regio's en doorgiften beoordeeld.
+- [ ] Bewaartermijnen vastgesteld en goedgekeurd.
+- [ ] Automatische opschoning voor meldingen én HMAC-hashes gebouwd en getest.
+- [ ] Privacyverklaring aangepast en door de verantwoordelijke goedgekeurd.
+- [ ] Contactpunt en procedure voor privacyverzoeken aangewezen.
+- [ ] Echte Turnstile-widget aangemaakt voor de definitieve hostnaam; secret alleen als Supabase Function Secret.
+- [ ] Gehoste test uitgevoerd van Origin, Turnstile-hostname/action en betrouwbaarheid van `CF-Connecting-IP`.
+- [ ] Beheerdersrechten en database-RLS in de gehoste omgeving gecontroleerd.
+- [ ] Gebruikerspreview opnieuw beoordeeld vóór samenvoegen of publiceren.
+
+**Huidige vrijgavestatus: niet vrijgeven.** De PR is uitsluitend een concept ter beoordeling. De database-migraties, Edge Function en Turnstile-configuratie zijn niet op productie toegepast.
