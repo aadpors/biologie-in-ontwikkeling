@@ -110,7 +110,7 @@ De toepasstap is aangescherpt in PR #179 (commit `fcdb886452c19cd670797ec37b7772
 
 Hiermee wordt een gemanipuleerd, verouderd of verkeerd gekoppeld reviewresultaat niet automatisch toegepast alleen omdat het een statusveld `machine_verified` bevat. Dit is een aanvullende deterministische controle, geen garantie dat modelinhoud inhoudelijk foutloos is.
 
-De verifier `@cf/qwen/qwen3.8-27b` is op basis van de actuele officiële Cloudflare-prijspagina en modelpagina als Workers-Free-geschikt beoordeeld. De AI-workflow blijft niettemin uitgeschakeld totdat de expliciete repository-gates en benodigde credentials bewust zijn ingesteld. Er is geen modelaanroep op examendata uitgevoerd.
+Het model `@cf/qwen/qwen3.8-27b` wordt uitsluitend voor de BiNaS-lane gebruikt. Op basis van de actuele officiële Cloudflare-prijs- en modeldocumentatie is het geschikt voor Workers Free. De CE-2028-verifier is `@cf/cloudflare/clef-2`.
 
 ## Aanvullende bronintegriteit en apply-binding — 24 december 2026
 
@@ -171,7 +171,7 @@ De reviewer werkt bron-only en produceert een eigen beoordeling; runner en apply
 
 ## Herbeoordeling Workers AI Free-modeltoegang — 25 december 2026
 
-De actuele officiële Cloudflare-prijspagina is bijgewerkt op 23 december 2026. Zij noemt expliciet de modellen die een Workers Paid-plan vereisen. De verifier `@cf/qwen/qwen3.8-27b` staat niet op die lijst; de afzonderlijke modelpagina vermeldt vision-ondersteuning en de modelprijzen. De primaire `@cf/google/gemma-4-26b-a4b-it` staat expliciet bij Cloudflares Free-modelvoorbeelden. Daarmee is de gekozen modelcombinatie op basis van de actuele gepubliceerde regels geschikt voor Workers Free.
+De actuele officiële Cloudflare-prijspagina is bijgewerkt op 23 december 2026. Zij noemt expliciet de modellen die een Workers Paid-plan vereisen. De BiNaS-verifier `@cf/qwen/qwen3.8-27b` staat niet op die lijst; de afzonderlijke modelpagina vermeldt vision-ondersteuning en de modelprijzen. De primaire CE-kandidaat `@cf/google/gemma-4-26b-a4b-it` staat expliciet bij Cloudflares Free-modelvoorbeelden. De CE-2028-verifier is `@cf/cloudflare/clef-2`. Daarmee is de voor deze lanes gekozen modelcombinatie op basis van de gepubliceerde regels geschikt voor Workers Free.
 
 - Free-toewijzing: 10.000 neurons per account per UTC-dag, gedeeld over Workers AI-gebruik. Verdere verzoeken na uitputting worden geweigerd; boven het Free-quotum is een Workers Paid-plan nodig en dat is hier niet toegestaan.
 - Interne reserve: maximaal 7.000 geschatte neurons per UTC-dag; de workflow moet stoppen bij 429/quota-uitputting, 403/paid-only of onbekende uitvoeringsfouten.
