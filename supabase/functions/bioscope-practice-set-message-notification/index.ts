@@ -205,8 +205,14 @@ Deno.serve(async req => {
       return json({ error: "Het bericht is opgeslagen, maar de e-mail aan de docent kon niet worden verstuurd." }, 502, origin);
     }
     return json({ sent: true }, 200, origin);
-  } catch {
+  } catch (error) {
     // Keep exception details and request data out of platform logs.
+    if (error instanceof Error && error.message === "request_too_large") {
+      return json({ error: "De notificatie is te groot." }, 413, origin);
+    }
+    if (error instanceof SyntaxError) {
+      return json({ error: "De notificatie bevat ongeldige JSON." }, 400, origin);
+    }
     console.error("BioScope teacher notification could not be completed.");
     return json({ error: "Het bericht is opgeslagen, maar de e-mailnotificatie kon niet worden verstuurd." }, 503, origin);
   }
