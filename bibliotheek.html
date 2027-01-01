@@ -107,7 +107,7 @@ main{max-width:1160px;margin:25px auto;padding:0 22px 55px} .btn,.rate{cursor:po
 <div class="filter-group-heading"><span class="filter-step">02</span><div><h4 id="science-assessment-title">Doelgroep, lesrol en bewijskracht</h4><p>Maak onderscheid tussen lesklare casussen, vwo-verdieping en docentachtergrond.</p></div></div>
 <div class="filters science-filter-grid" id="science-assessment-filters">
 <div class="field"><label for="level-filter" data-tip="Filter op de onderwijsniveaus waarop de publicatie inhoudelijk aansluit.">Doelgroep publicatie</label><select id="level-filter"><option value="all">Alle niveaus</option><option value="Havo">Havo</option><option value="Vwo">Vwo</option><option value="Havo/vwo">Havo én vwo</option></select></div>
-<div class="field"><label for="evidence-filter" data-tip="Geeft aan hoeveel de onderzoeksopzet en beperkingen toelaten om te concluderen.">Bewijssterkte</label><select id="evidence-filter"><option value="all">Alle sterktes</option><option>Breed onderbouwd</option><option>Ondersteunend bewijs</option><option>Achtergrondbron</option><option>Voorzichtig interpreteren</option><option>Voorlopig bewijs</option></select></div>
+<div class="field"><label for="evidence-filter" data-tip="Geeft aan hoeveel de onderzoeksopzet en beperkingen toelaten om te concluderen.">Bewijssterkte</label><select id="evidence-filter"><option value="all">Alle sterktes</option><option>Breed onderbouwd</option><option>Ondersteunend bewijs</option><option>Achtergrondbron</option><option>Voorzichtig interpreteren</option><option>Voorlopig bewijs</option><option>Kennisoverzicht</option><option>Praktijkbron</option></select></div>
 <div class="field"><label for="relevance-filter" data-tip="Geeft aan hoe direct de publicatie aansluit op de examenstof.">Curriculumrelevantie</label><select id="relevance-filter"><option value="all">Alle niveaus</option><option>Direct</option><option>Aansluitend</option><option>Verdieping</option></select></div>
 <div class="field"><label for="lesson-role-filter" data-tip="Filter tussen kernleskaarten, vwo-verdieping en achtergrondinformatie voor docenten.">Didactische lesrol</label><select id="lesson-role-filter"><option value="Kernleskaart" selected>Kernleskaarten</option><option value="all">Alle kaarten</option><option value="Vwo-verdieping">Vwo-verdieping</option><option value="Docentachtergrond">Docentachtergrond</option></select></div>
 <div class="field"><label for="cluster-filter">Thematische cluster</label><select id="cluster-filter"><option value="all">Alle clusters</option><option>Afweer en gezondheid</option><option>Biotechnologie en genetische geneeskunde</option><option>Ecologie en biodiversiteit</option><option>Gedrag en voortplanting</option><option>Genetica en evolutie</option><option>Hart en bloedsomloop</option><option>Menselijke en dierlijke fysiologie</option><option>Moleculaire biologie en celprocessen</option><option>Ontwikkeling en plantfysiologie</option><option>Stofwisseling en fysiologie</option><option>Zintuigen en prikkelverwerking</option></select></div>
@@ -321,13 +321,13 @@ $('clear').onclick=resetFilters;
 document.querySelectorAll('select').forEach(el=>el.addEventListener('change',()=>{saveUiPreferences();render();}));
 document.querySelectorAll('input[type=search]').forEach(el=>el.addEventListener('input',()=>{saveUiPreferences();render();}));
 showPage(requestedView==='education'?'education':requestedView==='science'?'science':page);
-fetch('./publicaties.json?v=2026-12-09T13:02:00Z')
+fetch('./publicaties.json?v=2027-01-01T07:20:00Z')
   .then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json();})
   .then(publications=>{if(!Array.isArray(publications))throw new Error('Ongeldig databaseformaat');data=publications;render();})
   .then(()=>initFeedback())
   .catch(error=>{$('cards').innerHTML='<div class="empty"><b>De publicatiedatabase kon niet worden geladen.</b><br>Ververs de pagina later of controleer of publicaties.json in de hoofdmap van de website staat.</div>';console.error(error);});
 
-const currentSiteVersion='2026-12-09T13:02:00.000Z';
+const currentSiteVersion='2027-01-01T07:20:00.000Z';
 async function checkSiteVersion(){
  try{
   const response=await fetch('./site-version.json?check='+Date.now(),{cache:'no-store'});
