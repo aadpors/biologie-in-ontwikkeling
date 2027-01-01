@@ -67,6 +67,7 @@ const intro = element("p", "bs-problem-intro", "Beschrijf wat er niet klopt of n
 intro.id = "bs-problem-intro";
 dialog.setAttribute("aria-describedby", "bs-problem-intro bs-problem-context");
 const context = element("p", "bs-problem-context");
+context.id = "bs-problem-context";
 context.setAttribute("aria-live", "polite");
 const turnstileContainer = element("div", "bs-problem-turnstile");
 turnstileContainer.id = "bs-problem-turnstile";
