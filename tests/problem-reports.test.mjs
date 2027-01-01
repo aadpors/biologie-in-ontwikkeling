@@ -26,11 +26,22 @@ test("problem report storage is readable only by admins and writable only by the
   assert.ok(!migration.includes(") on public.bioscope_problem_reports to anon;"));
   assert.ok(!migration.includes(") on public.bioscope_problem_reports to authenticated;"))
   assert.doesNotMatch(migration, /Public can submit BioScope problem reports/i);
-  const reportTableDefinition = migration.match(/create table if not exists public\\.bioscope_problem_reports\\s*\\(([\\s\\S]*?)\\n\\);/i);
-  assert.ok(reportTableDefinition, "The problem-report table definition must be present.");
-  assert.doesNotMatch(
-    reportTableDefinition[1],
-    /^\\s*(?:ip_address|email|user_id|learner_answer|session_id)\\s+/im,
+  const reportTableStart = migration.indexOf(
+    "create table if not exists public.bioscope_problem_reports ("
+  );
+  const reportTableEnd = migration.indexOf("\n);", reportTableStart);
+  assert.ok(reportTableStart >= 0 && reportTableEnd > reportTableStart,
+    "The problem-report table definition must be present.");
+  const reportTableDefinition = migration.slice(reportTableStart, reportTableEnd);
+  const reportColumns = reportTableDefinition
+    .split("\n")
+    .slice(1)
+    .map((line) => line.trim().split(/\s+/, 1)[0].replace(/,$/, ""));
+  assert.equal(
+    ["ip_address", "email", "user_id", "learner_answer", "session_id"].some((column) =>
+      reportColumns.includes(column)
+    ),
+    false,
     "Problem-report rows must not persist network identifiers, account identifiers or learner answers."
   );
 });
