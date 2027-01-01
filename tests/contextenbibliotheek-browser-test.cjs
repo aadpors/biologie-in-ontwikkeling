@@ -35,7 +35,7 @@ const mockModule = [
       if (request.url().includes("/exam-data/bioscope-examenoefenen.json")) examDatasetRequested = true;
     });
 
-    await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm", route => route.fulfill({
+    await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm", route => route.fulfill({
       status: 200,
       contentType: "application/javascript",
       headers: { "Access-Control-Allow-Origin": "*" },
