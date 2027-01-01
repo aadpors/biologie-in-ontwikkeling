@@ -46,3 +46,9 @@ De aparte limiettabel staat in het niet-blootgestelde schema `bioscope_private`.
 De publieke sitekey is nog bewust leeg in `assets/problem-reports-config.js`. Voor een productie-uitrol moet eerst een Cloudflare Turnstile-widget worden aangemaakt voor de definitieve BioScope-hostnaam. De publieke sitekey wordt daarna in het configbestand gezet; de bijbehorende geheime sleutel wordt uitsluitend als Supabase Function Secret `CLOUDFLARE_TURNSTILE_SECRET_KEY` opgeslagen. Gebruik nooit de officiële testkeys in productie.
 
 Zolang één van deze configuratiegegevens ontbreekt, weigert de Edge Function de inzending (fail closed). De testsecret en testmodus worden uitsluitend in de tijdelijke omgeving van de lokale CI-test geladen. De database-migraties en Edge Function in deze PR zijn alleen bronbestanden; ze zijn niet op productie toegepast of gedeployed.
+
+## Aanvullende vrijgavevoorwaarden
+
+- Bepaal vóór publieke activering een bewaartermijn voor de meldingsinhoud en voer die termijn ook technisch uit. De huidige beheerinbox heeft geen verwijderactie of automatische opschoning voor meldingen; afgehandelde meldingen blijven dus in de tabel staan totdat ze via een bevoegde databasebeheerhandeling worden verwijderd. De afzonderlijke IP-hashes in de limiter worden wel ouder dan 24 uur verwijderd bij een volgende geverifieerde inzending.
+- Werk vóór activering de privacyverklaring bij. Beschrijf daarin de gegevens in de melding, het doel, de beperkte beheerderstoegang, de bewaartermijn en de tijdelijke HMAC-hash voor misbruikbeperking. De invoer waarschuwt gebruikers om geen persoonsgegevens te vermelden, maar kan dat niet technisch afdwingen.
+- Controleer bij de eerste gehoste test dat `CF-Connecting-IP` niet door een aanroeper kan worden vervalst. De lokale CI draait zonder de publieke Supabase/Cloudflare-ingangslaag en bewijst die netwerk-eigenschap dus niet.
