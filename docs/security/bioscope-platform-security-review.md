@@ -112,6 +112,12 @@ Dit is beperkt tot de meldingeninbox. Het is geen algemene AAL2-verplichting voo
 - The teacher-notification Edge Function now has separate production and local-development Origin allowlists. Localhost is accepted only when the function detects a non-hosted runtime; it is rejected in the hosted Supabase runtime.
 - A future minimization pass could self-host the SDK and use local/system fonts. That has not been done because it changes asset delivery and typographic rendering and needs a separate visual review.
 
+### Aanvullende bevinding: gebruiksmeting
+
+De live tabel `public.site_usage_events` bevat vier velden: numerieke ID, gebeurtenistype, pagina-indeling en tijdstip. Een read-only controle vond 8.293 historische records (eerste record 15 december 2026; laatste record 1 januari 2027). Er staan geen account-ID, naam, cookie-ID, apparaat-ID of IP-adres in deze tabel. De beheerpagina kan de bestaande records lezen.
+
+De live policy noemt een INSERT-pad voor `anon`, maar de werkelijke tabelrechten geven `anon` geen INSERT-privilege. De publieke browsercode probeerde toch rechtstreeks events te schrijven; die verzoeken kunnen daardoor niet als werkende opslagroute worden beschouwd. In de preview zijn die publieke schrijfverzoeken uitgezet. Er is geen publieke INSERT-grant toegevoegd: dat zou de eventtabel zonder afzonderlijke rate-limit en bewaarbeleid openstellen voor spam/volumemisbruik. Historische rijen zijn niet verwijderd; de bewaartermijn moet nog door de verantwoordelijke worden vastgesteld.
+
 ### 9. Live RLS- en tabelrechteninventarisatie
 
 Een read-only controle van alle negen gewone tabellen in het `public`-schema liet zien:
