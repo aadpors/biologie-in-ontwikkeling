@@ -1,4 +1,4 @@
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm";
 import { PROBLEM_REPORTS_TURNSTILE_SITE_KEY } from "./problem-reports-config.js";
 
 const SUPABASE_URL = "https://xhlkjruauimxrjyvqiac.supabase.co";
