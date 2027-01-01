@@ -21,7 +21,7 @@ De meldfunctie laat leerlingen en docenten een inhoudelijke of technische fout o
 
 De meldingentabel bevat geen afzonderlijk veld voor naam, e-mailadres, leerlingaccount-ID, leerlingantwoord, chatbericht, user-agent of onversleuteld IP-adres. Er is geen uploadfunctie. De vrije tekst kan desondanks persoonsgegevens bevatten wanneer een melder die zelf invoert; de waarschuwing in het formulier kan dat niet technisch uitsluiten. Interne beheerdersnotities kunnen eveneens persoonsgegevens bevatten en moeten daarom dezelfde zorgvuldigheid krijgen als meldingen.
 
-De HMAC-hash is **gepseudonimiseerde en niet anonieme** verbindingsinformatie. De Edge Function stuurt het IP-adres daarnaast mee als `remoteip` in het server-side verzoek aan Cloudflare Turnstile Siteverify. Cloudflare verwerkt deze gegevens dus bij de botcontrole. De hash wordt ouder dan 24 uur verwijderd bij een volgende succesvolle, geverifieerde inzending; zonder een volgende inzending kan een oude hash langer blijven staan. Er is nog geen afzonderlijke dagelijkse opschoontaak.
+De HMAC-hash is **gepseudonimiseerde en niet anonieme** verbindingsinformatie. De Edge Function stuurt het IP-adres daarnaast mee als `remoteip` in het server-side verzoek aan Cloudflare Turnstile Siteverify. Cloudflare verwerkt deze gegevens dus bij de botcontrole. De hash wordt ouder dan 24 uur verwijderd bij een volgende geverifieerde inzending; zonder een volgende inzending kan een oude hash langer blijven staan. Er is nog geen afzonderlijke dagelijkse opschoontaak.
 
 ## 3. Gegevensstroom en partijen
 
