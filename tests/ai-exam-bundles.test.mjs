@@ -609,6 +609,22 @@ test("a missing relevant context fragment or question image keeps the bundle inc
   assert.deepEqual(bundle.images.map(image=>image.kind),[
     "context","context","question","question","official_answer_model"
   ]);
+  assert.deepEqual(
+    bundle.context.fragments.map(fragment => fragment.questionNumbers),
+    [[1], [1]],
+    "Unanchored/manual fragment identifiers retain their explicit question scope in the immutable bundle."
+  );
+  const firstSourceFingerprint = manifest.questions[questionId].sourceFingerprint;
+  dataset.contextGroups[0].fragments[1].questionNumbers = [1, 2];
+  fs.writeFileSync(datasetPath, JSON.stringify(dataset));
+  manifest = await buildAiBundles({datasetPath,sourceRoot,outputDir,repositoryRoot,reviewPath});
+  assert.notEqual(
+    manifest.questions[questionId].sourceFingerprint,
+    firstSourceFingerprint,
+    "Changing explicit question scope must invalidate the source fingerprint."
+  );
+  const revisedBundle = JSON.parse(fs.readFileSync(path.join(outputDir,manifest.questions[questionId].bundlePath),"utf8"));
+  assert.deepEqual(revisedBundle.context.fragments.map(fragment => fragment.questionNumbers), [[1], [1, 2]]);
 
   fs.rmSync(root,{recursive:true,force:true});
 });
