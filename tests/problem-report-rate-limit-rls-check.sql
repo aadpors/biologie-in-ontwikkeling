@@ -62,6 +62,14 @@ begin
   if v_rows <> 1 then
     raise exception 'A permanent non-anonymous admin must be able to update report workflow fields';
   end if;
+  begin
+    update public.bioscope_problem_reports
+    set description='Tampering must not be possible'
+    where id='00000000-0000-4000-8000-000000000224';
+    raise exception 'An admin unexpectedly changed immutable report content';
+  exception when insufficient_privilege then
+    null;
+  end;
   select description into v_description from public.bioscope_problem_reports
   where id='00000000-0000-4000-8000-000000000224';
   if v_description <> 'Local RLS authorization fixture' then
