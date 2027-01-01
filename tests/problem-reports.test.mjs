@@ -69,6 +69,10 @@ test("the Edge Function requires Turnstile, trusted host and server-side validat
   assert.match(edge, /TURNSTILE_TEST_TOKEN = "XXXX\.DUMMY\.TOKEN\.XXXX"/);
   assert.match(edge, /token === TURNSTILE_TEST_TOKEN/);
   assert.match(edge, /cf-connecting-ip/);
+  assert.match(edge, /MAX_REQUEST_BODY_BYTES = 8192/);
+  assert.match(edge, /reader\.read\(\)/);
+  assert.match(edge, /reader\.cancel\(\)/);
+  assert.doesNotMatch(edge, /req\.json\(\)/);
   assert.doesNotMatch(edge, /headers\.get\(["']x-forwarded-for["']\)/i);
   assert.match(edge, /consume_bioscope_problem_report_slot/);
   assert.match(edge, /bioscope_problem_reports/);
