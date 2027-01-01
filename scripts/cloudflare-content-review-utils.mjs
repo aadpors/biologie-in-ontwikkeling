@@ -1265,7 +1265,7 @@ export function validateSyllabusResult(result, {
 
     const longlistRefs = suppliedLonglist.map(candidate => candidate?.specification_ref);
     const longlistSet = new Set(longlistRefs);
-    if (longlistRefs.length < 1 || longlistRefs.length > 30 ||
+    if (longlistRefs.length < 1 || longlistRefs.length > REVIEW_LIMITS.maxSyllabusSpecificationCandidates ||
         longlistRefs.some(ref => typeof ref !== "string" || !officialChoiceByRef.has(ref)) ||
         longlistSet.size !== longlistRefs.length) {
       errors.push("selection_trace_longlist_invalid");

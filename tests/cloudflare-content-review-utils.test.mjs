@@ -1379,6 +1379,102 @@ test("syllabus result is accepted only with exact 2028 code, concept and specifi
   }).errors.includes("unknown_ce_2028_endterm_code"));
 });
 
+test("syllabus selection-trace validator accepts the configured 50-candidate longlist limit", () => {
+  const makeTaxonomyWithSpecificationCount = count => {
+    const statements = Array.from({ length: count }, (_, index) =>
+      `${index + 1} beoordelen hoe voedselproductie en ecosysteemgevolgen samenhangen.`
+    );
+    const specificationText = [
+      "P3.2 Duurzame ontwikkeling (D4.2)",
+      "Specificatie",
+      "De kandidaat kan in een context:",
+      ...statements
+    ].join("\n");
+    return {
+      taxonomy: {
+        ...taxonomy,
+        rubriceringGuidance2028: {
+          ...taxonomy.rubriceringGuidance2028,
+          specificationTextByLevel: { havo: { content: specificationText } }
+        }
+      },
+      specificationText
+    };
+  };
+
+  const syllabusResult = {
+    status: "ready",
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    selection_trace: {
+      shortlist: [
+        {
+          specification_ref: "P3.2, specificatie 1",
+          rationale: "Deze officiële specificatie sluit rechtstreeks aan op de gevraagde beoordeling van voedselproductie."
+        },
+        {
+          specification_ref: "P3.2, specificatie 2",
+          rationale: "Deze tweede officiële specificatie vormt een plausibele inhoudelijke alternatieve kandidaat."
+        },
+        {
+          specification_ref: "P3.2, specificatie 3",
+          rationale: "Deze derde officiële specificatie is eveneens relevant genoeg om onafhankelijk te vergelijken."
+        }
+      ]
+    },
+    current: {
+      endterm_code: "P3",
+      endterm_label: "P3 · Interactie in ecosystemen",
+      concept_code: "P3.2 Duurzame ontwikkeling",
+      rationale: "De vraag vraagt om een inhoudelijke afweging van duurzame productie.",
+      specification_ref: "P3.2, specificatie 1",
+      mastery_level: "beargumenteren",
+      mastery_verb: "Beoordelen",
+      evidence: "De vraag en het correctievoorschrift vragen expliciet om een duurzaamheidsargument.",
+      additional_matches: []
+    },
+    uncertainties: []
+  };
+
+  const limit = REVIEW_LIMITS.maxSyllabusSpecificationCandidates;
+  assert.equal(limit, 50, "The generator's configured syllabus shortlist limit is 50.");
+
+  const exactlyAtLimit = makeTaxonomyWithSpecificationCount(limit);
+  const choicesAtLimit = buildSyllabusSpecificationChoices("havo", exactlyAtLimit.taxonomy)
+    .filter(choice => choice.mastery_pair);
+  assert.equal(choicesAtLimit.length, limit);
+
+  const accepted = validateSyllabusResult(syllabusResult, {
+    question,
+    taxonomy: exactlyAtLimit.taxonomy,
+    level: "havo",
+    specificationText: exactlyAtLimit.specificationText,
+    candidateLonglist: choicesAtLimit.map(choice => ({
+      specification_ref: choice.specification_ref
+    })),
+    requireSelectionTrace: true
+  });
+  assert.equal(accepted.valid, true, accepted.errors.join(", "));
+
+  const overLimit = makeTaxonomyWithSpecificationCount(limit + 1);
+  const choicesOverLimit = buildSyllabusSpecificationChoices("havo", overLimit.taxonomy)
+    .filter(choice => choice.mastery_pair);
+  assert.equal(choicesOverLimit.length, limit + 1);
+
+  const rejected = validateSyllabusResult(syllabusResult, {
+    question,
+    taxonomy: overLimit.taxonomy,
+    level: "havo",
+    specificationText: overLimit.specificationText,
+    candidateLonglist: choicesOverLimit.map(choice => ({
+      specification_ref: choice.specification_ref
+    })),
+    requireSelectionTrace: true
+  });
+  assert.equal(rejected.valid, false);
+  assert.deepEqual(rejected.errors, ["selection_trace_longlist_invalid"]);
+});
+
 test("missing primary uncertainties are tolerated only in verifier-gated runner mode", () => {
   const result = {
     status: "ready",
