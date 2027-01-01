@@ -704,7 +704,13 @@ jobs:
       - name: Verify private learner rate-limit RLS against the local database
         run: supabase db query --file tests/learner-rate-limit-rls-check.sql --output json
       - name: Verify report table and rate-limit function permissions
-        run: supabase db query --file tests/problem-report-rate-limit-rls-check.sql --output json
+        run: |
+          # This multi-statement authorization fixture cannot run through supabase db query,
+          # which submits the file as one prepared statement. Use psql in the isolated DB container.
+          docker exec -i supabase_db_bioscope-practice-sets-test \
+            psql --username postgres --dbname postgres \
+              --set ON_ERROR_STOP=1 --no-psqlrc \
+              < tests/problem-report-rate-limit-rls-check.sql
       - name: Test Auth, RLS ownership, role exclusions, data constraints and signup limits
         run: node tests/learner-profiles-supabase-e2e.mjs
       - name: Test provisioning, forwarded-IP login and account deletion Edge Functions locally
