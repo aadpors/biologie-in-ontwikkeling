@@ -1407,10 +1407,20 @@ test("syllabus selection-trace validator accepts the configured 50-candidate lon
     questionId: question.questionId,
     sourceFingerprint: question.sourceFingerprint,
     selection_trace: {
-      shortlist: [{
-        specification_ref: "P3.2, specificatie 1",
-        rationale: "Deze officiële specificatie sluit rechtstreeks aan op de gevraagde beoordeling van voedselproductie."
-      }]
+      shortlist: [
+        {
+          specification_ref: "P3.2, specificatie 1",
+          rationale: "Deze officiële specificatie sluit rechtstreeks aan op de gevraagde beoordeling van voedselproductie."
+        },
+        {
+          specification_ref: "P3.2, specificatie 2",
+          rationale: "Deze tweede officiële specificatie vormt een plausibele inhoudelijke alternatieve kandidaat."
+        },
+        {
+          specification_ref: "P3.2, specificatie 3",
+          rationale: "Deze derde officiële specificatie is eveneens relevant genoeg om onafhankelijk te vergelijken."
+        }
+      ]
     },
     current: {
       endterm_code: "P3",
