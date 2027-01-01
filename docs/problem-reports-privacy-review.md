@@ -21,7 +21,7 @@ De meldfunctie laat leerlingen en docenten een inhoudelijke of technische fout o
 
 De meldingentabel bevat geen afzonderlijk veld voor naam, e-mailadres, leerlingaccount-ID, leerlingantwoord, chatbericht, user-agent of onversleuteld IP-adres. Er is geen uploadfunctie. De vrije tekst kan desondanks persoonsgegevens bevatten wanneer een melder die zelf invoert; de waarschuwing in het formulier kan dat niet technisch uitsluiten. Interne beheerdersnotities kunnen eveneens persoonsgegevens bevatten en moeten daarom dezelfde zorgvuldigheid krijgen als meldingen.
 
-De HMAC-hash is **gepseudonimiseerde en niet anonieme** verbindingsinformatie. De Edge Function stuurt het IP-adres daarnaast mee als `remoteip` in het server-side verzoek aan Cloudflare Turnstile Siteverify. Cloudflare verwerkt deze gegevens dus bij de botcontrole. De hash wordt ouder dan 24 uur verwijderd bij een volgende geverifieerde inzending; zonder een volgende inzending kan een oude hash langer blijven staan. Er is nog geen afzonderlijke dagelijkse opschoontaak.
+De HMAC-hash is **gepseudonimiseerde en niet anonieme** verbindingsinformatie. De Edge Function stuurt het IP-adres daarnaast mee als `remoteip` in het server-side verzoek aan Cloudflare Turnstile Siteverify. Cloudflare verwerkt deze gegevens dus bij de botcontrole. De bestaande Edge Function verwijdert hashes ouder dan 24 uur wanneer een geverifieerde inzending de limiter aanroept. De conceptmigratie voegt daarnaast een onafhankelijke `pg_cron`-taak toe die elke vijf minuten hashes ouder dan 24 uur verwijdert. Die taak wordt pas actief nadat de migratie bewust op een omgeving is toegepast; ze draait nog niet op productie.
 
 ## 3. Gegevensstroom en partijen
 
@@ -55,7 +55,7 @@ Deze inventaris is geen verwerkersovereenkomst of beoordeling van internationale
 | Wat is de passende AVG-grondslag en het precieze doel? | Mag niet uit de technische implementatie worden afgeleid | **Niet vastgesteld** |
 | Is BioScope-gebruik voor deze meldfunctie opgenomen in het verwerkingsregister en is een verwerkersovereenkomst met de betrokken leveranciers aanwezig? | Nodig voor bestuurlijke en contractuele beoordeling | **Niet gecontroleerd** |
 | Welke bewaartermijn geldt voor open meldingen, afgehandelde meldingen en interne notities? | De huidige tabel verwijdert meldingen niet automatisch | **Nog te besluiten** |
-| Welke bewaartermijn geldt voor de HMAC-hashes en hoe wordt die onafhankelijk van nieuw gebruik afgedwongen? | De huidige verwijdering vindt alleen plaats bij een volgende geldige inzending | **Technische verbetering nodig** |
+| Welke bewaartermijn geldt voor de HMAC-hashes en hoe wordt die onafhankelijk van nieuw gebruik afgedwongen? | Het concept stelt verwijdering na 24 uur voor en plant een taak om dit elke vijf minuten af te dwingen | **In conceptmigratie; CI-validatie vereist** |
 | Welke privacyinformatie krijgen leerlingen en docenten en bij wie kunnen zij terecht? | De bestaande formulierwaarschuwing is geen volledige privacyverklaring | **Nog te publiceren na akkoord** |
 | Zijn de leveranciers, regio's, subverwerkers en doorgiften passend beoordeeld? | De botcontrole en database hebben verschillende leveranciers | **Niet gecontroleerd** |
 | Wie behandelt inzage-, verwijder- en andere privacyverzoeken? | Er is nog geen gebruikersgerichte verwijderfunctie | **Nog te beleggen** |
@@ -64,9 +64,9 @@ Calvijn College heeft een openbare [privacyverklaring](https://www.calvijncolleg
 
 ## 6. Technische retentie — nog niet geactiveerd
 
-Er is nog geen bewaartermijn geprogrammeerd voor meldingen. Stel die niet stilzwijgend in op basis van een willekeurig aantal dagen.
+Er is nog geen bewaartermijn geprogrammeerd voor de inhoud van meldingen. Stel die niet stilzwijgend in op basis van een willekeurig aantal dagen. Voor de aparte HMAC-limiter is in de conceptmigratie wel een technische termijn van 24 uur opgenomen.
 
-Na een formeel besluit kan een dagelijkse database-opschoontaak worden ingericht met Supabase Cron (`pg_cron`). De taak moet:
+De conceptmigratie installeert Supabase Cron (`pg_cron`) en plant een taak die elke vijf minuten HMAC-records ouder dan 24 uur verwijdert. Een tweede dagelijkse taak verwijdert de uitvoergeschiedenis van Cron ouder dan zeven dagen. Beide taken worden pas actief wanneer de migratie bewust op een omgeving wordt toegepast; ze zijn nog niet op productie uitgerold. Na een formeel besluit over de meldingsretentie kan een afzonderlijke taak worden ingericht die de goedgekeurde termijn toepast. Die taak moet:
 - de vastgestelde termijn toepassen op `created_at` (of op een expliciet vastgelegde andere datum);
 - afgehandelde en nog openstaande meldingen volgens het goedgekeurde beleid behandelen;
 - interne notities samen met de bijbehorende melding verwijderen;
@@ -89,7 +89,7 @@ Onderstaande tekst is uitsluitend een invulconcept. Publiceer hem pas nadat de v
 - [ ] Verwerkingsregister en leveranciers-/verwerkersafspraken beoordeeld.
 - [ ] Leveranciers, subverwerkers, regio's en doorgiften beoordeeld.
 - [ ] Bewaartermijnen vastgesteld en goedgekeurd.
-- [ ] Automatische opschoning voor meldingen én HMAC-hashes gebouwd en getest.
+- [ ] Automatische opschoning voor meldingen gebouwd en getest (HMAC- en Cron-historieopruiming staat in de conceptmigratie en moet nog door CI worden gevalideerd).
 - [ ] Privacyverklaring aangepast en door de verantwoordelijke goedgekeurd.
 - [ ] Contactpunt en procedure voor privacyverzoeken aangewezen.
 - [ ] Echte Turnstile-widget aangemaakt voor de definitieve hostnaam; secret alleen als Supabase Function Secret.
