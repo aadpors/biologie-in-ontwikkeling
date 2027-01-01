@@ -21,7 +21,7 @@ De meldfunctie laat leerlingen en docenten een inhoudelijke of technische fout o
 
 De meldingentabel bevat geen afzonderlijk veld voor naam, e-mailadres, leerlingaccount-ID, leerlingantwoord, chatbericht, user-agent of onversleuteld IP-adres. Er is geen uploadfunctie. De vrije tekst kan desondanks persoonsgegevens bevatten wanneer een melder die zelf invoert; de waarschuwing in het formulier kan dat niet technisch uitsluiten. Interne beheerdersnotities kunnen eveneens persoonsgegevens bevatten en moeten daarom dezelfde zorgvuldigheid krijgen als meldingen.
 
-De HMAC-hash is **gepseudonimiseerde en niet anonieme** verbindingsinformatie. De Edge Function stuurt het IP-adres daarnaast mee als `remoteip` in het server-side verzoek aan Cloudflare Turnstile Siteverify. Cloudflare verwerkt deze gegevens dus bij de botcontrole. De bestaande Edge Function verwijdert hashes ouder dan 24 uur wanneer een geverifieerde inzending de limiter aanroept. De conceptmigratie voegt daarnaast een onafhankelijke `pg_cron`-taak toe die elke vijf minuten hashes ouder dan 24 uur verwijdert. Die taak wordt pas actief nadat de migratie bewust op een omgeving is toegepast; ze draait nog niet op productie.
+De HMAC-hash is **gepseudonimiseerde en niet anonieme** verbindingsinformatie. De Edge Function stuurt het IP-adres daarnaast mee als `remoteip` in het server-side verzoek aan Cloudflare Turnstile Siteverify. Cloudflare's Turnstile Privacy Addendum (laatst bijgewerkt 16 april 2026) noemt daarnaast client-IP, TLS-fingerprint, de User-Agent-header, sitekey en origin als signalen die Turnstile verwerkt voor botdetectie ([officiële toelichting](https://developers.cloudflare.com/turnstile/reference/turnstile-privacy-addendum/)). Dit betekent dat de botcontrole meer gegevens verwerkt dan alleen de HMAC-hash die BioScope zelf opslaat. De bestaande Edge Function verwijdert hashes ouder dan 24 uur wanneer een geverifieerde inzending de limiter aanroept. De conceptmigratie voegt daarnaast een onafhankelijke `pg_cron`-taak toe die elke vijf minuten hashes ouder dan 24 uur verwijdert. Die taak wordt pas actief nadat de migratie bewust op een omgeving is toegepast; ze draait nog niet op productie.
 
 ## 3. Gegevensstroom en partijen
 
@@ -36,7 +36,13 @@ Technische configuratie op het moment van schrijven:
 - Cloudflare Turnstile wordt voorzien als botcontrole; de productie-sitekey en geheime sleutel ontbreken nog bewust.
 - De eerste gehoste test moet nog aantonen dat de Cloudflare-edge de header `CF-Connecting-IP` betrouwbaar aanlevert en dat een aanroeper deze niet kan vervalsen.
 
-Deze inventaris is geen verwerkersovereenkomst of beoordeling van internationale doorgifte. Controleer de actuele contracten, subverwerkers, regio-instellingen, bewaartermijnen en eventuele doorgifte buiten de EER voor zowel Supabase als Cloudflare.
+### Extra aandachtspunt: Cloudflare en de EER-grens
+
+De openbare [privacyverklaring van Calvijn College](https://www.calvijncollege.nl/privacy-en-cookieverklaring/privacyverklaring/) vermeldt dat de school geen clouddiensten gebruikt waarbij gegevens op servers buiten de EER worden opgeslagen. De online verklaring geeft als laatste wijzigingsdatum 2 juni 2021 aan. Cloudflare's actuele [Data Processing Addendum, versie 6.4 (van kracht sinds 3 april 2026)](https://www.cloudflare.com/cloudflare-customer-dpa/) vermeldt in artikel 6.1 dat Cloudflare en subverwerkers in verband met de dienstverlening persoonsgegevens buiten de EER kunnen verwerken; artikel 6.2 beschrijft onder meer de toepassing van EU Standard Contractual Clauses en artikel 6.4 verwijst naar het EU-U.S. Data Privacy Framework. Dat maakt niet zelfstandig duidelijk waar de Turnstile-signalen voor deze BioScope-configuratie feitelijk worden verwerkt of opgeslagen.
+
+**Vrijgaveblokkade:** laat de privacy officer expliciet beoordelen of het gebruik van Turnstile, de genoemde signalen en de mogelijke doorgifte/verwerking buiten de EER verenigbaar zijn met het privacybeleid van de school en de toepasselijke afspraken. Vraag waar nodig Cloudflare om product- en regio-specifieke bevestiging. Totdat dit oordeel er is, mag de echte Turnstile-widget niet worden geactiveerd. Als de school geen verwerking buiten de EER toestaat, moet de botbeveiliging worden vervangen door een oplossing die aantoonbaar binnen die randvoorwaarde past.
+
+Deze inventaris is geen verwerkersovereenkomst of juridische beoordeling van internationale doorgifte. Controleer de actuele contracten, subverwerkers, regio-instellingen, bewaartermijnen en eventuele doorgifte buiten de EER voor zowel Supabase als Cloudflare.
 
 ## 4. Toegang en beveiliging
 
@@ -57,7 +63,7 @@ Deze inventaris is geen verwerkersovereenkomst of beoordeling van internationale
 | Welke bewaartermijn geldt voor open meldingen, afgehandelde meldingen en interne notities? | De huidige tabel verwijdert meldingen niet automatisch | **Nog te besluiten** |
 | Welke bewaartermijn geldt voor de HMAC-hashes en hoe wordt die onafhankelijk van nieuw gebruik afgedwongen? | Verwijdering na 24 uur, gepland om elke vijf minuten uit te voeren | **Conceptmigratie én lokale CI-rechten-/jobtest geslaagd; nog niet op productie uitgerold** |
 | Welke privacyinformatie krijgen leerlingen en docenten en bij wie kunnen zij terecht? | De bestaande formulierwaarschuwing is geen volledige privacyverklaring | **Nog te publiceren na akkoord** |
-| Zijn de leveranciers, regio's, subverwerkers en doorgiften passend beoordeeld? | De botcontrole en database hebben verschillende leveranciers | **Niet gecontroleerd** |
+| Is Cloudflare Turnstile, inclusief zijn signalen en mogelijke verwerking buiten de EER, verenigbaar met het gepubliceerde privacybeleid van Calvijn College? | De schoolverklaring zegt geen cloudopslag buiten de EER te gebruiken; Cloudflare's DPA voorziet mogelijke verwerking buiten de EER | **Vrijgaveblokkerend; privacy officer moet dit expliciet beoordelen** |
 | Wie behandelt inzage-, verwijder- en andere privacyverzoeken? | Er is nog geen gebruikersgerichte verwijderfunctie | **Nog te beleggen** |
 
 Calvijn College heeft een openbare [privacyverklaring](https://www.calvijncollege.nl/privacy-en-cookieverklaring/privacyverklaring/). Die algemene verklaring mag niet zonder bevestiging worden geïnterpreteerd als een specifieke goedkeuring van deze BioScope-verwerking. Laat de privacyverantwoordelijke beoordelen of een aanvulling of verwijzing nodig is en of BioScope onder de bestaande verwerkingsverantwoordelijke en afspraken valt.
@@ -87,12 +93,12 @@ Onderstaande tekst is uitsluitend een invulconcept. Publiceer hem pas nadat de v
 
 - [ ] Verwerkingsverantwoordelijke, doel en AVG-grondslag schriftelijk bevestigd.
 - [ ] Verwerkingsregister en leveranciers-/verwerkersafspraken beoordeeld.
-- [ ] Leveranciers, subverwerkers, regio's en doorgiften beoordeeld.
+- [ ] Leveranciers, subverwerkers, regio's en doorgiften beoordeeld, met expliciete schriftelijke bevestiging van de privacy officer over Cloudflare Turnstile en mogelijke verwerking buiten de EER.
 - [ ] Bewaartermijnen vastgesteld en goedgekeurd.
 - [ ] Automatische opschoning voor de inhoud van meldingen gebouwd en getest (bewaartermijn nog niet vastgesteld). De aparte HMAC- en Cron-historieopruiming staat in de conceptmigratie; de lokale CI-controle op rechten en registratie van beide jobs is geslaagd, maar de migratie is niet op productie uitgerold.
 - [ ] Privacyverklaring aangepast en door de verantwoordelijke goedgekeurd.
 - [ ] Contactpunt en procedure voor privacyverzoeken aangewezen.
-- [ ] Echte Turnstile-widget aangemaakt voor de definitieve hostnaam; secret alleen als Supabase Function Secret.
+- [ ] Privacy officer heeft het gebruik van Turnstile en mogelijke verwerking buiten de EER expliciet goedgekeurd; pas daarna een echte widget aanmaken voor de definitieve hostnaam en de secret uitsluitend als Supabase Function Secret instellen.
 - [ ] Gehoste test uitgevoerd van Origin, Turnstile-hostname/action en betrouwbaarheid van `CF-Connecting-IP`.
 - [ ] Beheerdersrechten en database-RLS in de gehoste omgeving gecontroleerd.
 - [ ] Gebruikerspreview opnieuw beoordeeld vóór samenvoegen of publiceren.
