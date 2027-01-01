@@ -1389,7 +1389,7 @@ test("syllabus selection-trace validator accepts the configured 50-candidate lon
       "Specificatie",
       "De kandidaat kan in een context:",
       ...statements
-    ].join("\\n");
+    ].join("\n");
     return {
       taxonomy: {
         ...taxonomy,
