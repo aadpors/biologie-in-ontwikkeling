@@ -22,7 +22,9 @@ create table if not exists bioscope_private.teacher_practice_set_messages (
  sender_role text not null check(sender_role in ('teacher','learner')),
  body text not null check(char_length(body) between 1 and 3000),
  created_at timestamptz not null default now(),
- read_at timestamptz
+ read_at timestamptz,
+ notification_claimed_at timestamptz,
+ notification_sent_at timestamptz
 );
 
 create index if not exists teacher_practice_set_conversations_set_question_idx
@@ -313,13 +315,40 @@ create or replace function bioscope_private.get_practice_set_message_notificatio
 )
 returns jsonb
 language plpgsql
-stable
+volatile
 security definer
 set search_path=''
 as $fn$
-declare v_result jsonb;
+declare
+ v_result jsonb;
+ v_claimed_at timestamptz;
 begin
  if (auth.jwt()->>'role') is distinct from 'service_role' then raise exception 'Trusted notification backend required'; end if;
+
+ -- Lock and claim the exact learner-authored message. A successful claim can be
+ -- consumed once; a failed provider attempt may be retried after ten minutes.
+ select m.notification_claimed_at,m.notification_sent_at
+ into v_claimed_at
+ from bioscope_private.teacher_practice_set_conversations c
+ join bioscope_private.teacher_practice_set_messages m on m.conversation_id=c.id
+ join public.teacher_practice_sets s on s.id=c.practice_set_id
+ where c.id=p_conversation_id and m.id=p_message_id
+   and c.learner_id=p_learner_id and m.sender_id=p_learner_id
+   and m.sender_role='learner' and s.status in ('published','archived')
+ for update of m;
+
+ if not found then return null; end if;
+ if v_claimed_at is not null and v_claimed_at > pg_catalog.clock_timestamp() - interval '10 minutes' then
+  return null;
+ end if;
+
+ update bioscope_private.teacher_practice_set_messages
+ set notification_claimed_at=pg_catalog.clock_timestamp()
+ where id=p_message_id and conversation_id=p_conversation_id
+   and notification_sent_at is null;
+
+ if not found then return null; end if;
+
  select jsonb_build_object(
   'teacher_email',teacher.email,
   'teacher_name',coalesce(teacher.raw_user_meta_data->>'full_name','BioScope-docent'),
@@ -338,10 +367,35 @@ begin
  where c.id=p_conversation_id and m.id=p_message_id
    and c.learner_id=p_learner_id and m.sender_id=p_learner_id
    and m.sender_role='learner' and s.status in ('published','archived');
+
  return v_result;
 end; $fn$;
 revoke all on function bioscope_private.get_practice_set_message_notification(uuid,uuid,uuid) from public,anon,authenticated;
 grant execute on function bioscope_private.get_practice_set_message_notification(uuid,uuid,uuid) to service_role;
+
+create or replace function bioscope_private.mark_practice_set_message_notification_sent(
+ p_conversation_id uuid,p_message_id uuid,p_learner_id uuid
+)
+returns boolean
+language plpgsql
+volatile
+security definer
+set search_path=''
+as $fn$
+begin
+ if (auth.jwt()->>'role') is distinct from 'service_role' then raise exception 'Trusted notification backend required'; end if;
+ update bioscope_private.teacher_practice_set_messages m
+ set notification_sent_at=pg_catalog.clock_timestamp()
+ from bioscope_private.teacher_practice_set_conversations c
+ where m.id=p_message_id and m.conversation_id=p_conversation_id
+   and c.id=m.conversation_id and c.learner_id=p_learner_id
+   and m.sender_id=p_learner_id and m.sender_role='learner'
+   and m.notification_claimed_at is not null
+   and m.notification_sent_at is null;
+ return found;
+end; $fn$;
+revoke all on function bioscope_private.mark_practice_set_message_notification_sent(uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function bioscope_private.mark_practice_set_message_notification_sent(uuid,uuid,uuid) to service_role;
 
 create or replace function public.get_teacher_practice_set_thread(
  p_practice_set_id uuid,p_question_id text default null,p_conversation_id uuid default null
