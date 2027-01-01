@@ -57,6 +57,20 @@ const missingIp = await post(report("Missing trusted IP test report"), {
 });
 assert.equal(missingIp.status, 503, "Requests without the trusted Cloudflare client-IP header must fail closed");
 
+const oversizedStream = new ReadableStream({
+  start(controller) {
+    controller.enqueue(new TextEncoder().encode(JSON.stringify(report("x".repeat(9000)))));
+    controller.close();
+  }
+});
+const oversized = await fetch(endpoint, {
+  method: "POST",
+  headers: baseHeaders,
+  body: oversizedStream,
+  duplex: "half"
+});
+assert.equal(oversized.status, 413, "Oversized chunked requests without Content-Length must be rejected");
+
 const invalidToken = await post({
   ...report("Forged Turnstile token test report"),
   turnstileToken: "forged-browser-token"
