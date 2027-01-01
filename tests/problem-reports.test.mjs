@@ -11,6 +11,9 @@ const admin = fs.readFileSync("beheer/index.html", "utf8");
 const config = fs.readFileSync("supabase/config.jsonc", "utf8");
 const sitekeyConfig = fs.readFileSync("assets/problem-reports-config.js", "utf8");
 const notificationEdge = fs.readFileSync("supabase/functions/bioscope-practice-set-message-notification/index.ts", "utf8");
+const learnerAccountsEdge = fs.readFileSync("supabase/functions/bioscope-learner-accounts/index.ts", "utf8");
+const learnerDeleteEdge = fs.readFileSync("supabase/functions/bioscope-delete-learner-account/index.ts", "utf8");
+const learnerLoginEdge = fs.readFileSync("supabase/functions/bioscope-learner-login/index.ts", "utf8");
 const privacyPage = fs.readFileSync("privacyverklaring.html", "utf8");
 const reportRetention = fs.readFileSync("supabase/migrations/20261231180000_bioscope_problem_report_rate_limit.sql", "utf8");
 
@@ -162,6 +165,20 @@ test("the public submit function is configured without JWT but uses server-side 
 
 test("the teacher-notification Edge Function limits input and keeps message/provider data out of logs", () => {
   assert.ok(notificationEdge.includes('"https://bioscope.edu.eu.org"'));
+  assert.ok(notificationEdge.includes("const PRODUCTION_ORIGINS = new Set(["));
+  assert.ok(notificationEdge.includes("!HOSTED_EDGE_RUNTIME && LOCAL_DEVELOPMENT_ORIGINS.has(origin)"));
+  assert.ok(notificationEdge.includes("if (!isAllowedOrigin(origin))"));
+  assert.ok(notificationEdge.includes('const allowedOrigin = isAllowedOrigin(origin) ? origin : "null";'));
+  for (const [name, source] of [
+    ["problem report", edge],
+    ["teacher notification", notificationEdge],
+    ["learner accounts", learnerAccountsEdge],
+    ["learner account deletion", learnerDeleteEdge],
+    ["learner login", learnerLoginEdge]
+  ]) {
+    assert.ok(source.includes("npm:@supabase/supabase-js@2.121.0"), name + " must use the current pinned Supabase JS SDK.");
+    assert.ok(!source.includes("@supabase/supabase-js@2.49.1"), name + " must not use the obsolete SDK pin.");
+  }
   assert.ok(notificationEdge.includes("MAX_REQUEST_BODY_BYTES = 8192"));
   assert.ok(notificationEdge.includes('requestContentType !== "application/json"'));
   assert.ok(notificationEdge.includes("AbortSignal.timeout(10000)"));
