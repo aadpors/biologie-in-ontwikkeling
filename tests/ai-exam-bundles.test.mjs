@@ -573,8 +573,8 @@ test("a missing relevant context fragment or question image keeps the bundle inc
       id:"context-two-fragments",examId:"havo-2026-t1",title:"Context met twee fragmenten",
       questionNumbers:[1],
       fragments:[
-        {id:"c1",order:1,questionNumbers:[1],imageUrl:imageUrl(contextOne)},
-        {id:"c2",order:2,questionNumbers:[1],imageUrl:imageUrl(contextTwo)}
+        {id:"fragment-1797839386949-65",order:1,questionNumbers:[1],imageUrl:imageUrl(contextOne)},
+        {id:"fragment-1797839386949-66",order:2,questionNumbers:[1],imageUrl:imageUrl(contextTwo)}
       ]
     }],
     questions:[{
