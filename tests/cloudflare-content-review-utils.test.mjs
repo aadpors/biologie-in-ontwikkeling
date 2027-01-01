@@ -2948,7 +2948,7 @@ test("prompt v14 retries only repaired v12/v13 output-contract failures", () => 
     "primary_invalid_skill_specification_ref",
     "primary_invalid_skill_mastery_fields"
   ];
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 15);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 16);
   for (let version = 1; version <= 10; version += 1) {
     assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, version), true);
     assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], version), true);
