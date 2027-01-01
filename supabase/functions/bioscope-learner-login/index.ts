@@ -48,7 +48,7 @@ class RequestBodyError extends Error {
 
 async function readJsonBody(req: Request) {
   const contentType = req.headers.get("content-type") || "";
-  if (!/^application\\/json(?:\\s*;\\s*charset=utf-8)?$/i.test(contentType)) {
+  if (!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(contentType)) {
     throw new RequestBodyError(415, "Verstuur de aanmeldgegevens als JSON.");
   }
   if (!req.body) throw new RequestBodyError(400, "JSON-invoer ontbreekt.");
