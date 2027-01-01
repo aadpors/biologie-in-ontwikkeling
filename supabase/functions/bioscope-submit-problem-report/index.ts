@@ -2,7 +2,9 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 
 const SUPABASE_URL = (Deno.env.get("SUPABASE_URL") || "").replace(/\/$/, "");
-const HOSTED_EDGE_RUNTIME = Boolean(Deno.env.get("SB_REGION"));
+const HOSTED_EDGE_RUNTIME = Boolean(
+  Deno.env.get("SB_REGION") || Deno.env.get("DENO_DEPLOYMENT_ID")
+);
 const TURNSTILE_SECRET = (Deno.env.get("CLOUDFLARE_TURNSTILE_SECRET_KEY") || "").trim();
 const TURNSTILE_TEST_SECRET = "1x0000000000000000000000000000000AA";
 const TURNSTILE_TEST_TOKEN = "XXXX.DUMMY.TOKEN.XXXX";
