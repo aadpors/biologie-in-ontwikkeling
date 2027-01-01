@@ -56,6 +56,20 @@ De databaseclaim voorkomt dat hetzelfde leerlingbericht meerdere e-mails kan tri
 
 Deze functie is niet in het gehoste Supabase-project gedeployed. De e-mailnotificatie blijft dus een preview-codepad.
 
+### 4A. Live Edge Function-inventarisatie
+
+De live projectinventaris bevat vijf actieve functies:
+
+| Functie | Live versie | Platform-JWT | Opmerking |
+|---|---:|---|---|
+| bioscope-learner-accounts | 3 | uit | Publieke registratie; de handler voert eigen input-, PIN- en accountcontroles uit. |
+| bioscope-learner-login | 3 | uit | Inlog op leerlingcode/PIN; de handler valideert credentials en accountkoppeling. |
+| bioscope-delete-learner-account | 3 | uit | De handler verifieert het Bearer-token met Supabase Auth en controleert accounttype/eigen gebruiker. |
+| inventory-exam-upload | 4 | aan | Permanente-admincontrole in handler; de ZIP-/resourcebeperkingen zijn in de productieversie onvoldoende. |
+| analyze-exam-questions | 3 | aan | Broncode geeft HTTP 410 en meldt expliciet dat AI-API-verwerking is uitgeschakeld. |
+
+De meldfunctie (bioscope-submit-problem-report) en de docentnotificatie zijn niet in het live project aanwezig. Ze blijven in deze PR voorbereide code en worden pas beschikbaar na aparte goedkeuring, secrets/configuratie en deployment. Een functie met platform-JWT uit is niet automatisch onbeveiligd: signup is bewust publiek, login doet eigen credentialcontrole en accountverwijdering verifieert zelf de sessie en het eigen leerderaccount. De live learner-functies moeten wel worden bijgewerkt vanwege hun oude SDK, localhost-Origin en ontbrekende bodylimiet (zie hieronder).
+
 ### 5. Leerlingaccounts, login en verwijdering
 
 De werkelijk gedeployde leerling-Edge Functions zijn read-only uitgelezen. Alle drie draaien op versie 3 en gebruiken nog `@supabase/supabase-js@2.49.1`:
