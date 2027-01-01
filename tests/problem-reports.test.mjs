@@ -191,7 +191,7 @@ test("the teacher-notification Edge Function limits input and keeps message/prov
 
 test("browser dependencies are pinned and included in the privacy inventory", () => {
   const library = fs.readFileSync("bibliotheek.html", "utf8");
-  assert.ok(library.includes("supabase-js@2.120.0"));
+  assert.ok(library.includes("supabase-js@2.121.0"));
   assert.ok(!library.includes("supabase-js@2</script>"));
   assert.ok(privacyPage.includes("Google Fonts"));
   assert.ok(privacyPage.includes("jsDelivr CDN"));
