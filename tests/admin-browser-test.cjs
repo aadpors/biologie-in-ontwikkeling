@@ -179,6 +179,10 @@ const fs = require("node:fs");
     assert.equal(await admin.page.evaluate(() => window.__problemReportUpdate?.payload?.admin_note), "Antwoordindicatie wordt nagekeken.");
     assert.equal(await admin.page.evaluate(() => window.__problemReportUpdate?.matchedRows), 1,
       "Beheer moet een door de database bevestigde update ontvangen.");
+    assert.match(await admin.page.locator("#problem-reports-message").innerText(), /Melding bijgewerkt/i,
+      "Een door de database bevestigde update moet als succes worden weergegeven.");
+    await admin.page.screenshot({ path: "artifacts/admin-dashboard-desktop.png", fullPage: true });
+
     await admin.page.evaluate(() => { window.__problemReportUpdateNoMatch = true; });
     await admin.page.locator("#problem-reports-list textarea").fill("Controle op een verouderde sessie.");
     await admin.page.locator("#problem-reports-list button").click();
@@ -196,8 +200,6 @@ const fs = require("node:fs");
       "Beheerpagina moet de actuele main-branchhead controleren, niet de oude 0.21-branch.");
     assert.ok(admin.githubUrls.some(url => url.includes("/actions/workflows/examenverwerker-019.yml/runs") && url.includes("branch=main")),
       "Beheerpagina moet uitsluitend workflowruns van main beoordelen.");
-    await admin.page.screenshot({ path: "artifacts/admin-dashboard-desktop.png", fullPage: true });
-
     // Password reset must return to this page and expose a working password-update form.
     const resetUser = await openRole("signedout");
     await resetUser.page.locator("#email").fill("admin@example.test");
