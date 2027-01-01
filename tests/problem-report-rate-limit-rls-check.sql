@@ -43,7 +43,31 @@ reset role;
 
 set role authenticated;
 select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
-select set_config('request.jwt.claims','{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated","is_anonymous":false,"app_metadata":{"role":"admin"}}',false);
+select set_config('request.jwt.claims','{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated","is_anonymous":false,"aal":"aal1","app_metadata":{"role":"admin"}}',false);
+do $admin_aal1_report_access$
+declare
+  v_count integer;
+  v_rows integer;
+begin
+  select count(*) into v_count from public.bioscope_problem_reports
+  where id='00000000-0000-4000-8000-000000000224';
+  if v_count <> 0 then
+    raise exception 'An admin at AAL1 must not read problem reports';
+  end if;
+  update public.bioscope_problem_reports
+  set status='resolved'
+  where id='00000000-0000-4000-8000-000000000224';
+  get diagnostics v_rows = row_count;
+  if v_rows <> 0 then
+    raise exception 'An admin at AAL1 must not update problem reports';
+  end if;
+end;
+$admin_aal1_report_access$;
+reset role;
+
+set role authenticated;
+select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
+select set_config('request.jwt.claims','{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated","is_anonymous":false,"aal":"aal2","app_metadata":{"role":"admin"}}',false);
 do $admin_report_access$
 declare
   v_count integer;
@@ -82,7 +106,7 @@ reset role;
 delete from public.bioscope_problem_reports
 where id='00000000-0000-4000-8000-000000000224';
 
-do $
+do $report_rate_limit_check$
 declare
   v_reports regclass := 'public.bioscope_problem_reports'::regclass;
   v_attempts regclass := 'bioscope_private.problem_report_attempts'::regclass;
