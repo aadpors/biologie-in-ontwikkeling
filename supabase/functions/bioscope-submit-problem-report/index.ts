@@ -167,12 +167,11 @@ async function hashIp(ip) {
   return [...new Uint8Array(signature)].map(value => value.toString(16).padStart(2, "0")).join("");
 }
 
-async function verifyTurnstile(token, ip, expectedHostname) {
+async function verifyTurnstile(token, expectedHostname) {
   if (!TURNSTILE_SECRET || !isText(token, 1, 2048)) return { ok: false, unavailable: !TURNSTILE_SECRET };
   let result;
   try {
     const payload = new URLSearchParams({ secret: TURNSTILE_SECRET, response: token });
-    if (ip) payload.set("remoteip", ip);
     const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
       method: "POST",
       headers: { "content-type": "application/x-www-form-urlencoded" },
@@ -238,7 +237,7 @@ Deno.serve(async req => {
     }
 
     const expectedHostname = new URL(origin).hostname.toLowerCase();
-    const verification = await verifyTurnstile(body.turnstileToken, ip, expectedHostname);
+    const verification = await verifyTurnstile(body.turnstileToken, expectedHostname);
     if (!verification.ok) {
       return json({
         error: verification.unavailable
