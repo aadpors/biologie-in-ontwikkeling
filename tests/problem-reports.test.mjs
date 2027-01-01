@@ -155,6 +155,15 @@ test("the teacher-notification Edge Function limits input and keeps message/prov
   assert.ok(notificationEdge.includes("Voor dit bericht is al een notificatie verwerkt"));
 });
 
+test("browser dependencies are pinned and included in the privacy inventory", () => {
+  const library = fs.readFileSync("bibliotheek.html", "utf8");
+  assert.ok(library.includes("supabase-js@2.120.0"));
+  assert.ok(!library.includes("supabase-js@2</script>"));
+  assert.ok(privacyPage.includes("Google Fonts"));
+  assert.ok(privacyPage.includes("jsDelivr CDN"));
+  assert.ok(privacyPage.includes("cdn.jsdelivr.net"));
+});
+
 test("the privacy statement is clearly marked as a non-public draft and linked from the main pages", () => {
   assert.ok(privacyPage.includes('name="robots" content="noindex,nofollow"'));
   assert.ok(privacyPage.includes("CONCEPT — nog niet publiceren"));
