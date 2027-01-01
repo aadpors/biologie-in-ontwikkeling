@@ -10,6 +10,9 @@ const analytics = fs.readFileSync("assets/site-analytics.js", "utf8");
 const admin = fs.readFileSync("beheer/index.html", "utf8");
 const config = fs.readFileSync("supabase/config.jsonc", "utf8");
 const sitekeyConfig = fs.readFileSync("assets/problem-reports-config.js", "utf8");
+const notificationEdge = fs.readFileSync("supabase/functions/bioscope-practice-set-message-notification/index.ts", "utf8");
+const privacyPage = fs.readFileSync("privacyverklaring.html", "utf8");
+const reportRetention = fs.readFileSync("supabase/migrations/20261231180000_bioscope_problem_report_rate_limit.sql", "utf8");
 
 test("problem report storage is readable only by admins and writable only by the backend", () => {
   assert.match(migration, /create table if not exists public\.bioscope_problem_reports/i);
@@ -88,6 +91,9 @@ test("the Edge Function requires Turnstile, trusted host and server-side validat
   assert.doesNotMatch(edge, /req\.json\(\)/);
   assert.doesNotMatch(edge, /headers\.get\(["']x-forwarded-for["']\)/i);
   assert.match(edge, /consume_bioscope_problem_report_slot/);
+  assert.match(edge, /bioscope:problem-reports:ip-rate-limit:v1/);
+  assert.match(edge, /x-content-type-options/);
+  assert.match(edge, /referrer-policy/);
   assert.match(edge, /bioscope_problem_reports/);
   const parseable = edge.split("\n").filter(line => !line.trim().startsWith("import ")).join("\n");
   assert.doesNotThrow(() => new Function(parseable));
@@ -111,4 +117,29 @@ test("the public submit function is configured without JWT but uses server-side 
   assert.match(edge, /Deno\.env\.get\("SB_REGION"\)/);
   assert.match(edge, /Deno\.env\.get\("DENO_DEPLOYMENT_ID"\)/);
   assert.match(edge, /HOSTED_EDGE_RUNTIME && TURNSTILE_SECRET === TURNSTILE_TEST_SECRET/);
+});
+
+
+test("the teacher-notification Edge Function limits input and keeps message/provider data out of logs", () => {
+  assert.match(notificationEdge, /https:\\/\\/bioscope\\.edu\\.eu\\.org/);
+  assert.match(notificationEdge, /MAX_REQUEST_BODY_BYTES = 8192/);
+  assert.match(notificationEdge, /requestContentType !== "application\\/json"/);
+  assert.match(notificationEdge, /AbortSignal\\.timeout\\(10000\\)/);
+  assert.doesNotMatch(notificationEdge, /responseText|mailResponse\\.text\\(/i);
+  assert.doesNotMatch(notificationEdge, /console\\.error\\([^)]*error\\)/i);
+  assert.doesNotMatch(notificationEdge, /console\\.error\\([^)]*messageBody/i);
+});
+
+test("the privacy statement is clearly marked as a non-public draft and linked from the main pages", () => {
+  assert.match(privacyPage, /robots" content="noindex,nofollow"/i);
+  assert.match(privacyPage, /CONCEPT — nog niet publiceren/);
+  assert.match(privacyPage, /\\[volledige juridische naam/);
+  assert.match(privacyPage, /\\[per doel de bevestigde AVG-grondslag invullen\\]/);
+  for (const page of [
+    "index.html","examenoefenen.html","bibliotheek.html","contextenbibliotheek.html",
+    "toetsen.html","gedeelde-oefenset.html","oefenset-gesprek.html","oefenset-rapportage.html"
+  ]) {
+    const html = fs.readFileSync(page, "utf8");
+    assert.match(html, /href="\\.\\/privacyverklaring\\.html"/, page + " must link to the draft privacy notice");
+  }
 });
