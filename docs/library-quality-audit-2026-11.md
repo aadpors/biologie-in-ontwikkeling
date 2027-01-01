@@ -104,3 +104,10 @@ Per maand maximaal tien nieuwe records; minder is beter dan opvulling. Kandidate
 ## 8. Conclusie
 
 De bibliotheek heeft een bruikbare kern en een relevante verdiepingslaag. De grootste verbetering is niet nóg meer kaarten, maar het consequent scheiden van lesklare kernkaarten en optionele verdieping, plus een brede zoekstrategie die ondervertegenwoordigde onderwerpen blijft volgen.
+
+
+## Maandreview 1 januari 2027
+
+De bibliotheek is uitgebreid met twee wetenschappelijke kaarten (s78–s79) en één pedagogisch-didactische kaart (e17). De nieuwe wetenschappelijke kaarten verbreden de plantkundige dekking: erfelijke differentiatie na langdurige bemesting en de effecten van waterverzadiging op plantengroei en fotosynthese. De didactische kaart introduceert een expliciet redeneerschema voor fysiologische variatie. De volledige zoek- en selectieonderbouwing staat in `monthly-review-2027-01.md`.
+
+De bestaande 77 wetenschappelijke en 14 didactische kaarten zijn niet inhoudelijk herschreven. De database bevat na deze ronde 79 wetenschappelijke en 15 didactische kaarten (94 totaal). De nieuwe records zijn gecontroleerd op DOI-, artikel-URL- en titelduplicaten. Een inhoudelijke steekproef van bestaande kaarten is uitgevoerd op de spreiding over plantfysiologie, ecologie, zenuwstelsel en genetica; geen aantoonbare fout die automatische wijziging rechtvaardigt is vastgesteld. De volledige rotatie-audit van alle bestaande bronartikelen blijft openstaand.
