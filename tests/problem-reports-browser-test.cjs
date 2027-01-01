@@ -54,6 +54,7 @@ const fs = require("node:fs");
       "Bij openen moet de focus op de verplichte categoriekeuze staan.");
     assert.equal(await page.locator(".bs-problem-dialog").getAttribute("aria-describedby"),
       "bs-problem-intro bs-problem-context");
+    assert.equal(await page.locator("#bs-problem-context").count(), 1);
     await page.waitForFunction(() => window.__turnstileOptions?.action === "problem_report");
     assert.equal(await page.evaluate(() => window.__turnstileOptions.sitekey), "1x00000000000000000000AA");
     assert.equal(await page.locator("#bs-problem-category").inputValue(), "");
