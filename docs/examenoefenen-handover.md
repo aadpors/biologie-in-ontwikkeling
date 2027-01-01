@@ -1,6 +1,17 @@
 # Handover — BioScope examenoefenen en Examenverwerker
 
-Laatst bijgewerkt: 14 december 2026
+Laatst bijgewerkt: 1 januari 2027
+
+## Plaats in de totale BioScope-verwerkingsvolgorde
+
+Dit handoverdocument beschrijft de examenoefenmodule en Examenverwerker. De inhoudelijke afhankelijkheden voor heel BioScope staan leidend in [de vierfasen-roadmap](bioscope-ai-release-roadmap.md). De volgorde is strikt:
+
+1. syllabi 2028 koppelen aan examenvragen voor deze oefenmodule — **huidige actieve fase**;
+2. de privé-BiNaS 7 volledig inlezen en indexeren;
+3. BiNaS aan examenvragen koppelen;
+4. syllabi koppelen aan de Contextenbibliotheek en de wetenschappelijke bibliotheek.
+
+Geen parallelle uitvoering of vooruitlopen op latere fasen. De leerling-AI-vrijgave is een afzonderlijke beslissing nadat alle vier fasen zijn afgerond en aanvullende controles en expliciete docenttoestemming zijn verkregen.
 
 ## Hoofdstatus
 
@@ -14,18 +25,17 @@ De nieuwe examenoefenmodule en Examenverwerker 0.19.39 zijn naar `main` gemerged
 - Runtimebestand: `exam-data/bioscope-examenoefenen.json`.
 - Oude exports `exam-open.json` en `exam-mcq.json` zijn uit de actieve root gehaald en ongewijzigd bewaard in `archive/legacy-exam-exports/`. Ze zijn geen runtimebron.
 
-## Dataset die nu online staat
+## Dataset die nu online staat — 1 januari 2027
 
-- 16 examens: havo en vwo, 2023–2026.
-- 691 vragen en antwoordmodellen.
-- 346 contextfragmenten, samengevoegd tot 97 logische contextgroepen.
-- 691 geselecteerde vraagafbeeldingen.
-- 691/691 vragen volledig gerubriceerd; 0 ongeclassificeerde vragen.
-- 93 gesloten interacties met gecontroleerde antwoordvorm en aantal onderdelen.
-- 19 bronverschillen tussen herkend vraagtype en antwoordtype blijven als auditmetadata zichtbaar.
-- 36 gekoppelde bron-PDF's.
+- 28 examens: havo en vwo, 2021–2026.
+- 1.189 examenvragen met officiële antwoordmodel-snippets.
+- 1.179 vragen geclassificeerd in de rubriceringsbasis.
+- 10 vragen zonder directe syllabusmatch; deze blijven expliciet herkenbaar en worden niet geforceerd gekoppeld.
+- 0 ongeclassificeerde vragen.
+- 1.189/1.189 officiële antwoordmodel-snippets aanwezig.
+- De actuele publicatie is gebouwd en gevalideerd vanaf Examenverwerker-broncommit `af572c753057da60c3102a87dc7cceb444f14e02`; de gevalideerde datasetcommit op `main` is `305f0675adecf7702885ceb305d968fc3af9832d`.
 
-De builder leest de actuele gesynchroniseerde Examenverwerker-leerdataset, niet de oude zelfstandige exports. Vragen zonder eigen contextfragment worden als zelfstandige contextgroep aangeboden, zodat geen vraag uit de oefenmodule verdwijnt.
+De builder leest de actuele gesynchroniseerde Examenverwerker-leerdataset, niet de oude zelfstandige exports. Vragen zonder eigen contextfragment worden als zelfstandige contextgroep aangeboden, zodat geen vraag uit de oefenmodule verdwijnt. De afzonderlijke syllabusdetailreview in fase 1 loopt nog; de bestaande rubriceringsbasis alleen betekent niet dat fase 1 volledig is afgerond.
 
 ## Nieuwe examens: rubricering en automatische publicatie
 
