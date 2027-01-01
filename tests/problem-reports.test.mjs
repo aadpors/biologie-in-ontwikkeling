@@ -97,5 +97,7 @@ test("the public submit function is configured without JWT but uses server-side 
   assert.match(config, /"bioscope-submit-problem-report"\s*:\s*\{\s*"verify_jwt"\s*:\s*false\s*\}/);
   assert.match(sitekeyConfig, /PROBLEM_REPORTS_TURNSTILE_SITE_KEY = ""/);
   assert.match(edge, /CLOUDFLARE_TURNSTILE_SECRET_KEY/);
+  assert.match(edge, /Deno\.env\.get\("SB_REGION"\)/);
+  assert.match(edge, /Deno\.env\.get\("DENO_DEPLOYMENT_ID"\)/);
   assert.match(edge, /HOSTED_EDGE_RUNTIME && TURNSTILE_SECRET === TURNSTILE_TEST_SECRET/);
 });
