@@ -747,6 +747,7 @@ async function main() {
       };
       let primaryMeasuredUsage = null;
       const reviewerMeasuredUsages = [];
+      const reviewerImageBatchAudit = [];
       let reservationSettled = false;
       const aggregateReviewerUsage = () => reviewerMeasuredUsages.reduce((total, item) => ({
         inputTokens: total.inputTokens + item.inputTokens,
@@ -864,7 +865,6 @@ async function main() {
         const verifierModel = selectedLane === "syllabus"
           ? CLOUDFLARE_MODELS.verifier
           : CLOUDFLARE_MODELS.binasVerifier;
-        verifierRequestStarted = true;
         resultRecord.reviewerModel = verifierModel;
 
         if (selectedLane === "syllabus") {
@@ -897,6 +897,10 @@ async function main() {
             usage.calls += 1;
             recordMeasuredUsage(usage, "verifier", second.usage);
             reviewerMeasuredUsages.push(second.usage);
+            reviewerImageBatchAudit.push({
+              batch: batchIndex + 1,
+              imageIndexes: imageBatch.imageIndexes
+            });
             usage.lastUpdatedAt = new Date().toISOString();
             persistUsage(usagePath, usage);
 
@@ -1021,6 +1025,10 @@ async function main() {
         }
       } catch (error) {
         settleMeasuredReservation();
+        if (reviewerMeasuredUsages.length) {
+          resultRecord.reviewerUsage = aggregateReviewerUsage();
+          resultRecord.reviewerImageBatches = reviewerImageBatchAudit;
+        }
         if (error.modelName || error.modelStage) {
           resultRecord.modelFailure = {
             model: error.modelName || null,
