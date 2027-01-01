@@ -66,7 +66,7 @@ Calvijn College heeft een openbare [privacyverklaring](https://www.calvijncolleg
 
 Er is nog geen bewaartermijn geprogrammeerd voor de inhoud van meldingen. Stel die niet stilzwijgend in op basis van een willekeurig aantal dagen. Voor de aparte HMAC-limiter is in de conceptmigratie wel een technische termijn van 24 uur opgenomen.
 
-De conceptmigratie installeert Supabase Cron (`pg_cron`) en plant een taak die elke vijf minuten HMAC-records ouder dan 24 uur verwijdert. Een tweede dagelijkse taak verwijdert de uitvoergeschiedenis van Cron ouder dan zeven dagen. Beide taken worden pas actief wanneer de migratie bewust op een omgeving wordt toegepast; ze zijn nog niet op productie uitgerold. Na een formeel besluit over de meldingsretentie kan een afzonderlijke taak worden ingericht die de goedgekeurde termijn toepast. Die taak moet:
+De conceptmigratie installeert Supabase Cron (`pg_cron`) en plant een taak die elke vijf minuten HMAC-records ouder dan 24 uur verwijdert. Een tweede dagelijkse taak verwijdert uitsluitend de uitvoergeschiedenis van deze twee housekeeping-jobs ouder dan zeven dagen; andere Cron-jobs in hetzelfde project blijven buiten bereik. Beide taken worden pas actief wanneer de migratie bewust op een omgeving wordt toegepast; ze zijn nog niet op productie uitgerold. Na een formeel besluit over de meldingsretentie kan een afzonderlijke taak worden ingericht die de goedgekeurde termijn toepast. Die taak moet:
 - de vastgestelde termijn toepassen op `created_at` (of op een expliciet vastgelegde andere datum);
 - afgehandelde en nog openstaande meldingen volgens het goedgekeurde beleid behandelen;
 - interne notities samen met de bijbehorende melding verwijderen;
