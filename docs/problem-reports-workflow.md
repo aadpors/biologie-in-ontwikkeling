@@ -26,7 +26,7 @@ De tabel wordt bij een verbeterronde geraadpleegd; meldingen starten geen automa
 
 ## Interpretatie van herhaalde meldingen
 
-Het aantal meldingen bij een vraag telt inzendingen, niet unieke leerlingen. Omdat de melding bewust geen melder-ID opslaat, kan BioScope niet vaststellen of meldingen van verschillende personen afkomstig zijn. Gebruik herhaling daarom als prioriteitssignaal, niet als bewijs van onafhankelijke bevestiging.
+Het aantal meldingen bij een vraag telt inzendingen, niet unieke leerlingen. Omdat de melding bewust geen melder-ID opslaat, kan BioScope niet vaststellen of meldingen van verschillende personen afkomstig zijn. Gebruik herhaling daarom als prioriteitssignaal, niet als bewijs van onafhankelijke bevestiging. De beheerinbox laadt maximaal de 500 nieuwste meldingen; de herhaaltelling wordt binnen die selectie berekend en kan oudere meldingen dus missen. De badge in de beheerinbox noemt dit daarom expliciet een recente telling.
 
 ## Spam- en misbruikbeveiliging
 
