@@ -131,7 +131,7 @@ test("prompt v15 retries only verifier-image and expanded-retrieval coverage fai
 });
 
 test("version 12 retries only v11 longlist-contract and primary mastery-binding failures", () => {
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 14);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 15);
   assert.equal(isRetryableLegacySyllabusPromptMismatch([
     "selection_trace_shortlist_candidate_not_in_longlist",
     "selection_trace_final_not_in_longlist"
@@ -466,7 +466,7 @@ test("Gemma returns bounded JSON for independent Clef verification; Qwen remains
     reasoning_effort: "low",
     chat_template_kwargs: { enable_thinking: false }
   });
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 14);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 15);
   assert.throws(() => cloudflareModelRequestOptions("unknown-model"), /Onbekend Cloudflare-model/);
 });
 
@@ -2696,7 +2696,7 @@ test("prompt v14 retries only repaired v12/v13 output-contract failures", () => 
     "primary_invalid_skill_specification_ref",
     "primary_invalid_skill_mastery_fields"
   ];
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 14);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 15);
   for (let version = 1; version <= 10; version += 1) {
     assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, version), true);
     assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], version), true);
