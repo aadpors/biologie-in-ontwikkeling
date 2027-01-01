@@ -10,7 +10,7 @@ De gebruiker levert geen batches aan en hoeft geen terugkerende opdrachten te st
 2. Een aparte content-reviewworkflow start na een succesvolle publicatie en periodiek om resterende items te hervatten.
 3. `scripts/create-review-batch.mjs` kiest intern de volgende volledige contextgroepen en controleert manifest, fingerprint en bundelhash.
 4. Workers AI Gemma 4 maakt een rubricering of BiNaS-kandidaat.
-5. Een tweede model, Qwen 3.8, controleert de inhoudelijke redenering, brontrouw, ongeldige codes, hints en uitzonderingen.
+5. Voor de syllabus-lane controleert `@cf/cloudflare/clef-2` de rubricering onafhankelijk van Gemma; voor de afzonderlijke BiNaS-lane wordt Qwen 3.8 gebruikt. Clef ontvangt de vraag, context, het officiële correctievoorschrift en de officiële CE-2028-specificatiekeuzes, maar niet de primaire rubricering of bestaande hints.
 6. Een lokale validator controleert de vraag-ID, fingerprint, exacte CE-2028-codes, specificatiereferenties, JSON-schema, tabel-ID's en de aanwezigheid van precies twee hintstappen.
 7. Alleen een resultaat dat door beide modelstappen en alle deterministische tests komt, mag naar de volgende verwerkingsstatus. Onenigheid, bronproblemen, twijfel en ontbrekende informatie gaan naar `control_required`. De rest van de wachtrij loopt door.
 
@@ -18,10 +18,11 @@ Modellen mogen nooit zelf hun eigen uitkomst als onafhankelijk gecontroleerd aan
 
 ## Modellen en gratis quota
 
-Primaire kandidaat: `@cf/google/gemma-4-26b-a4b-it` (tekst, beeld, Nederlands, structured JSON).
-Onafhankelijke controle: `@cf/qwen/qwen3.8-27b` (tekst en beeld, function calling, zero-data-retention).
+Primaire CE-2028-kandidaat: `@cf/google/gemma-4-26b-a4b-it` (tekst en beeld, met gestructureerde uitvoer).
+Onafhankelijke CE-2028-verifier: `@cf/cloudflare/clef-2` (eigen specificatiekeuze en afzonderlijke betrouwbaarheidscontroles).
+BiNaS-verifier: `@cf/qwen/qwen3.8-27b`; de BiNaS-lane blijft bovendien gebonden aan de privépagina-controle en geeft zonder die controle geen status `validated`.
 
-De gebruiker heeft bevestigd dat het account Workers Free gebruikt en toestemming gegeven voor Workers AI binnen dat gratis plan. De actuele Cloudflare-prijsdocumentatie vermeldt 10.000 neurons per account per UTC-dag. Op Workers Free worden verdere verzoeken na het bereiken van de limiet geweigerd; er is geen betaalde overloop. Op Workers Paid wordt extra gebruik wel afgerekend. Het tegoed is accountbreed, niet per model of Worker. De workflow reserveert intern maximaal 7.000 geschatte neurons per UTC-dag als extra marge. Deze schatting is geen exacte meter voor Cloudflare-verbruik; de harde kostenbeveiliging blijft het Workers Free-plan. De workflow mag nooit upgraden, betaalde overages activeren of een betaald model selecteren.
+De gebruiker heeft bevestigd dat het account Workers Free gebruikt en toestemming gegeven voor Workers AI binnen dat gratis plan. De actuele Cloudflare-prijsdocumentatie vermeldt 10.000 neurons per account per UTC-dag. Op Workers Free worden verdere verzoeken na het bereiken van de limiet geweigerd; er is geen betaalde overloop. Op Workers Paid wordt extra gebruik wel afgerekend. Het tegoed is accountbreed, niet per model of Worker. De workflow gebruikt geen lokale stopgrens op basis van geschatte of gemeten neurons. Token- en Neuron-telemetrie wordt uitsluitend als auditinformatie vastgelegd; Cloudflare zelf bepaalt of een verzoek binnen het accountquotum past. De workflow mag nooit upgraden, betaalde overages activeren of een betaald model selecteren.
 
 De actuele Workers AI-prijspagina (bijgewerkt op 23 december 2026) noemt expliciet de modellen waarvoor Workers Paid vereist is. `@cf/qwen/qwen3.8-27b` staat niet op die lijst; de modelpagina bevestigt vision-ondersteuning en de bijbehorende neuronprijzen. Op basis van deze actuele officiële model- en prijsdocumentatie is Qwen 3.8 27B beschikbaar binnen Workers Free. De primaire Gemma 4 26B A4B staat bovendien expliciet in Cloudflares voorbeelden van Free-modellen. De runner blijft fail-closed: 403/paid-only- of 429/quota-responses stoppen verdere verwerking; er is geen betaalde fallback of upgrade. Er is nog geen modelaanroep op examendata uitgevoerd.
 
@@ -51,10 +52,10 @@ De tweede variabele is een bewuste bevestiging dat het account op Workers Free s
 
 ## Daglimiet en herstel
 
-- Maximaal 7.000 geschatte neurons per UTC-dag voor deze contentreview; overige 3.000 blijven reserve.
-- Sequentiële modelaanroepen, geen parallelle modelcalls.
-- Geen automatische retry bij quota-, betaalplan-, capaciteits- of onbekende API-fouten.
-- HTTP 429 / quota exhausted / 403 paid-only: run stopt zonder statusgoedkeuring; de volgende geplande run probeert na de reset opnieuw.
+- Geen lokale neuronlimiet of stopdrempel: lokale Neuron-schattingen en metingen zijn auditmetadata; Cloudflare is de enige quota-autoriteit.
+- Modelaanroepen verlopen sequentieel; de workflow gebruikt een concurrency lock om overlappende reviewruns te voorkomen.
+- Alleen een expliciete Cloudflare quota-/capacity-/access-fout kan de review tijdelijk onderbreken. Na een werkelijke daily-allocation weigering geldt een begrensde quiet period van 90 minuten; de volgende geplande run controleert opnieuw of Cloudflare verzoeken accepteert.
+- Er is geen betaalde fallback, betaalde overloop, upgrade of betaald model. De workflow wijzigt geen accountplan.
 - Elke succesvolle vraaguitkomst wordt fingerprint-gebonden opgeslagen voordat de volgende vraag wordt gestart.
 - Afbeeldingen worden alleen toegelaten via onveranderlijke Git-commit-URL's van de eigen repository en vereisen SHA-256-metadata; veranderlijke branch-URL's worden geweigerd.
 - Ontbrekende token-usage metadata wordt niet als nulverbruik geïnterpreteerd, maar blokkeert de run.
@@ -71,14 +72,15 @@ De tweede variabele is een bewuste bevestiging dat het account op Workers Free s
 - Bestaande CV's en officiële aanvullingen blijven leidend.
 - Leerling-AI blijft losstaan en uitgeschakeld totdat een aparte modelkwaliteits- en vrijgaveprocedure is afgerond.
 
-## Actuele implementatiestatus (24 december 2026)
+## Actuele implementatiestatus (1 januari 2027)
 
-- GitHub-reviewbatchplanner in draft PR #179 aanwezig; unit- en integratievalidatie op eerdere head geslaagd.
-- In een eerdere voorbereidende controle is één minimale synthetische modelaanroep van 11 tokens uitgevoerd. Daarbij zijn geen examendata, BiNaS-inhoud, afbeeldingen of leerlinggegevens verstuurd. De huidige PR-codewijzigingen hebben geen modelaanroepen uitgevoerd.
-- De huidige account heeft nog geen Workers-script en geen workers.dev-subdomein; voor de geplande rechtstreekse REST-aanroep is geen Worker-deployment nodig.
-- R2 is niet aangeroepen door deze workflow: geen bucket aangemaakt, geen bucket- of objectlijst opgevraagd, geen object gelezen of geschreven, geen binding toegevoegd en geen publieke URL gemaakt.
-- De gebruiker heeft expliciet bevestigd dat het account Workers Free gebruikt en toestemming gegeven voor Workers AI binnen die gratis limiet. De Cloudflare-koppeling kan de abonnementsstatus niet onafhankelijk uitlezen; de workflow blijft daarom achter expliciete repository-gates en mag nooit een upgrade of betaalde overloop activeren.
-- De reviewworkflow en runner staan in de PR, maar zijn nog niet op `main` geactiveerd. Geen examenvragen zijn door deze worker beoordeeld en geen reviewregister is door deze workflow gewijzigd.
+- De interne reviewrunner staat op `main` en wordt na succesvolle datasetpublicaties en volgens een periodieke planning gestart.
+- De actieve CE-2028-modelketen is Gemma 4 als primaire kandidaat en Clef 2 als onafhankelijke verifier. Qwen 3.8 is gereserveerd voor de BiNaS-lane.
+- Reviewresultaten worden per vraag aan sourceFingerprint, bundelhash, broncommit, promptversie en modelidentiteit gekoppeld. De apply-stap controleert deze bindingen opnieuw.
+- `machine_verified` is een interne automatische tweemodelcontrole en geen menselijke eindgoedkeuring of publicatietoestemming. De AI-bronbundels blijven voor leerlingen `pending` totdat BioScope een afzonderlijke menselijke goedkeuring vastlegt.
+- `control_required` wordt niet automatisch vrijgegeven. Onenigheid, lage betrouwbaarheid, ontbrekende broninformatie en niet-officiële codes blijven in die status.
+- BiNaS is afzonderlijk geblokkeerd voor volledige validatie zolang de precieze privépagina uit BiNaS 7e niet is gecontroleerd. De PDF zelf wordt niet naar GitHub of de modellen gekopieerd.
+- Cloudflare Workers AI blijft uitsluitend op Workers Free; geen betaalde fallback, R2, Worker-deployment of billingwijziging door deze reviewworkflow.
 
 ## Modelkeuze en actuele gratis beschikbaarheid
 
@@ -366,3 +368,13 @@ Nieuwe examens die na deze wijziging door Examenverwerker worden gepubliceerd, k
 - De prioriteitsstatus is auditmetadata; ze keurt geen rubricering of leerlingbronbundel goed. De leerling-AI blijft uitgeschakeld.
 
 De prioriteitsdetectie loopt na een geslaagde Examenverwerker-publicatie en bij de periodieke hervattingsruns. De wachtrij wordt opgeslagen in de bestaande reviewledger, zodat een nieuwe GitHub Actions-run of een volgende datasetpublicatie de voorrang niet verliest.
+
+
+## Verbeteringen aan bewijsdekking en herbeoordeling — 1 januari 2027
+
+- Handmatig geselecteerde contextfragmenten behouden hun expliciete `questionNumbers` in de onveranderlijke AI-bronbundel en sourceFingerprint. De planner voegt scopes van dezelfde fragment-ID samen; de reviewer krijgt het fragment uitsluitend bij de vragen die expliciet zijn genoemd. Automatische fragmenten met een herkenbare `before-q`- of `between-p`-grens behouden hun cumulatieve grenssemantiek.
+- De bronrunner controleert nog steeds ieder geselecteerd beeld op de verwachte SHA-256, grootte en MIME-type voordat modelbytes worden aangeboden. De Clef-limiet is maximaal vier afbeeldingen per aanvraag. Bij meer beelden herhaalt iedere deelbatch de vraagafbeelding en het officiële correctievoorschrift en verdeelt zij alle contextafbeeldingen over de batches. Er wordt niet geresized, stilzwijgend weggelaten of zonder volledige dekking machine-verified.
+- Iedere Clef-deelbatch beoordeelt onafhankelijk dezelfde primaire CE-2028-kandidaat. Alleen als alle deelbeoordelingen geldig zijn en de bestaande exacte specificatie-, eindterm-, concept-, beheersingspaar-, bron- en betrouwbaarheidscontroles doorstaan, kan de vraag `machine_verified` worden. Een afgebroken batch blijft onvolledig en wordt niet als goedgekeurd behandeld.
+- De primaire Gemma-retrievalkeuzelijst bevat maximaal 50 officiële CE-2028-specificaties in plaats van 30. De keuzes blijven uitsluitend afkomstig uit de juiste havo- of vwo-syllabusversie.
+- Prompt v15 heropent uit v14 uitsluitend deze technische dekkingsfouten: `clef_verifier_image_limit_exceeded`, `selection_trace_shortlist_candidate_not_in_longlist` en `selection_trace_final_not_in_longlist`. Zodra een record daarnaast een inhoudelijke onzekerheid, lage confidence, modelverschil of onbekende code bevat, blijft het terminaal voor automatische herbeoordeling.
+- Deze wijzigingen veranderen geen inhoudelijke confidence-drempels, exacte reviewer-overeenstemming, officiële CvTE-bronvereisten, BiNaS-privébeleid of menselijke publicatiegoedkeuring.
