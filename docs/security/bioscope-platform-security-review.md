@@ -56,9 +56,23 @@ De databaseclaim voorkomt dat hetzelfde leerlingbericht meerdere e-mails kan tri
 
 Deze functie is niet in het gehoste Supabase-project gedeployed. De e-mailnotificatie blijft dus een preview-codepad.
 
+### 7A. Live RLS- en tabelrechteninventarisatie
+
+Een read-only controle van alle negen gewone tabellen in het `public`-schema liet zien:
+- RLS is op alle negen tabellen ingeschakeld;
+- de rol `anon` heeft op geen van deze tabellen SELECT-, INSERT-, UPDATE- of DELETE-tabelrechten;
+- de leerlingtabellen beperken lezen/schrijven via `auth.uid()`, een bestaand leerlingprofiel, een niet-anonieme sessie en uitsluiting van docent-/adminrollen;
+- bibliotheekfeedback is op rijniveau gekoppeld aan de eigen anonieme Auth-identiteit;
+- docent-oefensets en items vereisen de docentfunctie en eigenaarschap; itemwijzigingen zijn beperkt tot conceptsets;
+- examen- en meldingenbeheer is gekoppeld aan permanente adminrollen; de nieuwe meldingeninbox krijgt aanvullend de AAL2/factorcontrole uit deze PR.
+
+Deze inventarisatie is een momentopname van live policies en tabelprivileges. Zij bewijst niet automatisch dat iedere RPC, view, Storage-route of Edge Function dezelfde toegangsgrens heeft; die worden afzonderlijk gecontroleerd. De private `bioscope_private`-tabellen zijn buiten deze negen publieke tabellen beoordeeld en zijn bewust deny-by-default.
+
 ### 8. Bestaande examen-upload Edge Function
 
 De read-only inventarisatie van het Supabase-project laat zien dat `inventory-exam-upload` actief is (versie 4) en dat Supabase JWT-verificatie voor deze functie vereist. De deployed bundel kon via de Supabase-beheerinterface niet worden opgehaald: de API retourneerde een interne fout. De precieze live broncode en hash kunnen daarom niet met de repository worden vergeleken. De onderstaande codebevindingen gelden voor de repositoryversie die in deze reviewbranch stond, niet als bewezen beschrijving van de live bundle.
+
+De gehoste Supabase Edge Function runtime heeft volgens de actuele [officiële limieten](https://supabase.com/docs/guides/functions/limits) maximaal 256 MB geheugen per worker en maximaal 2 seconden CPU-tijd; het Free-plan heeft een wall-clocklimiet van 150 seconden. Dit maakt de oude 1 GB-uitpaklimiet ongeschikt als geheugenbeveiliging.
 
 In die repositoryversie:
 - was CORS ingesteld op `*`;
@@ -135,7 +149,7 @@ De inbox verwerkt vrije tekst en interne notities. Een permanente adminrol met a
 Dit is beperkt tot de meldingeninbox. Het is geen algemene AAL2-verplichting voor de volledige beheeromgeving. De browserproef test zowel eerste TOTP-inrichting als verificatie met een bestaande factor; de lokale SQL-proef test dat een admin op AAL1, een admin met een stale AAL2-claim zonder actieve factor en een docent geen meldingen kunnen lezen/wijzigen, terwijl een admin op AAL2 met actieve geverifieerde factor wel toegang krijgt.
 
 
-### 7. Browser and Edge Function dependencies; supply-chain scope
+### 7B. Browser and Edge Function dependencies; supply-chain scope
 
 - Browser pages load the pinned Supabase JavaScript client `@supabase/supabase-js@2.121.0` from jsDelivr.
 - The five prepared account, report and teacher-notification Edge Functions use `@supabase/supabase-js@2.121.0`; the preview version of `inventory-exam-upload` is pinned to the same version. This describes the repository branch, not the unreadable deployed v4 bundle.
