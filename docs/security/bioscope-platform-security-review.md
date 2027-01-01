@@ -71,3 +71,17 @@ Deze functie is niet in het gehoste Supabase-project gedeployed. De e-mailnotifi
 - Geen Turnstile widget of secret geconfigureerd.
 - Geen Supabase Auth- of projectbrede instelling aangepast.
 - Geen externe privacyverantwoordelijke benaderd.
+
+
+### 5. Supabase API Gateway-loginventarisatie (read-only)
+
+In de daadwerkelijke projectlogs van het voorgaande 24-uursvenster zijn via een read-only aggregatie 765 API Gateway-events waargenomen. Er zijn uitsluitend veldnamen en aantallen opgevraagd; geen individuele logregels of waarden zijn bekeken.
+
+Aanwezige veldnamen omvatten:
+- client-IP-header, User-Agent en Cloudflare JA4-/netwerksignalen;
+- Referer en request-URL/querystring;
+- Auth-gebruiker, JWT subject en sessie-ID-metadata.
+
+Van de 765 events hadden alle een client-IP-header, User-Agent en JA4-veld; 735 hadden een Referer, 58 hadden Auth-/subject-/sessievelden en 89 hadden een querystring. Dit zijn aantallen voor alle API Gateway-events in de projectlogperiode, geen tellingen van meldingen. De meld-Edge Function is nog niet gedeployed en maakt dus geen deel uit van deze meting.
+
+**Beveiligingsimplicatie:** behandel API Gateway-URL's en querystrings als potentieel gelogde metadata. Plaats geen toegangscodes, tokens, leerlingantwoorden of andere geheimen in requestqueryparameters. Gebruik POST-body's waar het endpoint dit ondersteunt en log request-/responsebody's nooit in de eigen functie. De API-/databaselogretentie op Free is volgens Supabase één dag; de aparte retentie van Function invocation logs moet nog worden bevestigd.
