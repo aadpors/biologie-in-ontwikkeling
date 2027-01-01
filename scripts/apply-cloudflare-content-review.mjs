@@ -273,6 +273,9 @@ function main() {
       reviewerUsage: item.reviewerUsage || null,
       reviewerModel: item.reviewerModel || review.models.verifier,
       reviewerDiagnostics: item.reviewerDiagnostics || null,
+      ...(Array.isArray(item.reviewerImageBatches)
+        ? { reviewerImageBatches: item.reviewerImageBatches }
+        : {}),
       selectionTrace: item.selectionTrace || null,
       ...(item.primaryModelClaims && typeof item.primaryModelClaims === "object"
         ? { primaryModelClaims: item.primaryModelClaims } : {}),
@@ -300,6 +303,9 @@ function main() {
         reviewerConfidence: item.reviewer?.confidence || null,
         reviewerChecks: item.reviewer?.checks || null,
         reviewerDiagnostics: item.reviewerDiagnostics || null,
+        reviewerImageBatches: Array.isArray(item.reviewerImageBatches)
+          ? item.reviewerImageBatches
+          : null,
         selectionTrace: item.selectionTrace || null,
         issues: record.errors
       };
