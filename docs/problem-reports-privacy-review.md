@@ -96,7 +96,7 @@ Deze inventaris is geen verwerkersovereenkomst of juridische beoordeling van int
 | Wie is de verwerkingsverantwoordelijke: Calvijn College, de rechtspersoon achter de school, of een andere partij? | Bepaalt wie doel, grondslag en rechtenverzoeken formeel beheert | **Niet bevestigd** |
 | Wat is de passende AVG-grondslag en het precieze doel? | Mag niet uit de technische implementatie worden afgeleid | **Niet vastgesteld** |
 | Is BioScope-gebruik voor deze meldfunctie opgenomen in het verwerkingsregister en is een verwerkersovereenkomst met de betrokken leveranciers aanwezig? | Nodig voor bestuurlijke en contractuele beoordeling | **Niet gecontroleerd** |
-| Welke bewaartermijn geldt voor open meldingen, afgehandelde meldingen en interne notities? | De huidige tabel verwijdert meldingen niet automatisch | **Nog te besluiten** |
+| Welke bewaartermijn geldt voor open meldingen, afgehandelde meldingen en interne notities? | In de conceptmigratie staat een voorstel voor automatische verwijdering na 180 dagen vanaf ontvangst; dat verwijdert dus ook nog openstaande meldingen | **Voorstel staat in code; termijn nog door privacy officer goed te keuren** |
 | Welke bewaartermijn geldt voor de HMAC-hashes en hoe wordt die onafhankelijk van nieuw gebruik afgedwongen? | Verwijdering na 24 uur, gepland om elke vijf minuten uit te voeren | **Conceptmigratie én lokale CI-rechten-/jobtest geslaagd; nog niet op productie uitgerold** |
 | Welke privacyinformatie krijgen leerlingen en docenten en bij wie kunnen zij terecht? | De bestaande formulierwaarschuwing is geen volledige privacyverklaring | **Nog te publiceren na akkoord** |
 | Zijn Supabase en Cloudflare Turnstile, inclusief signalen, subverwerkers en mogelijke verwerking buiten de EER, verenigbaar met het gepubliceerde privacybeleid van Calvijn College? | De schoolverklaring zegt geen cloudopslag buiten de EER te gebruiken; beide leveranciers beschrijven aanvullende gegevensstromen en mogelijke verwerking buiten de gekozen regio/EER | **Vrijgaveblokkerend; privacy officer moet dit expliciet beoordelen** |
@@ -104,11 +104,18 @@ Deze inventaris is geen verwerkersovereenkomst of juridische beoordeling van int
 
 Calvijn College heeft een openbare [privacyverklaring](https://www.calvijncollege.nl/privacy-en-cookieverklaring/privacyverklaring/). Die algemene verklaring mag niet zonder bevestiging worden geïnterpreteerd als een specifieke goedkeuring van deze BioScope-verwerking. Laat de privacyverantwoordelijke beoordelen of een aanvulling of verwijzing nodig is en of BioScope onder de bestaande verwerkingsverantwoordelijke en afspraken valt. De openbare verklaring noemt `privacy@calvijncollege.nl` als contactadres van de privacy officer; omdat de pagina als laatste wijzigingsdatum 2 juni 2021 vermeldt, moet vóór gebruik worden bevestigd dat dit contactadres en de verantwoordelijke functionaris nog actueel zijn.
 
-## 6. Technische retentie — nog niet geactiveerd
+## 6. Technische retentie — voorstel in de previewmigratie
 
-Er is nog geen bewaartermijn geprogrammeerd voor de inhoud van meldingen. Stel die niet stilzwijgend in op basis van een willekeurig aantal dagen. Voor de aparte HMAC-limiter is in de conceptmigratie wel een technische termijn van 24 uur opgenomen.
+Voor de meldingsinhoud staat nu een technische voorsteltermijn van **180 dagen vanaf ontvangst** in de conceptmigratie. Een dagelijkse cronjob verwijdert meldingen waarvan de `created_at` ouder is dan 180 dagen. Dit geldt ook voor nog niet afgehandelde meldingen. De reden voor deze keuze is dat vrije meldtekst en interne notities niet onbeperkt bewaard moeten blijven. De termijn is geen juridische conclusie en blijft een harde goedkeuringsvoorwaarde: de verwerkingsverantwoordelijke/privacy officer moet bevestigen dat 180 dagen passend is of vóór vrijgave een andere termijn kiezen.
 
-De conceptmigratie installeert Supabase Cron (`pg_cron`) en plant een taak die elke vijf minuten HMAC-records ouder dan 24 uur verwijdert. Een tweede dagelijkse taak verwijdert uitsluitend de uitvoergeschiedenis van deze twee housekeeping-jobs ouder dan zeven dagen; andere Cron-jobs in hetzelfde project blijven buiten bereik. Beide taken worden pas actief wanneer de migratie bewust op een omgeving wordt toegepast; ze zijn nog niet op productie uitgerold. Na een formeel besluit over de meldingsretentie kan een afzonderlijke taak worden ingericht die de goedgekeurde termijn toepast. Die taak moet:
+Voor de aparte HMAC-limiter is een technische termijn van 24 uur opgenomen.
+
+De conceptmigratie installeert Supabase Cron (`pg_cron`) en plant:
+- elke vijf minuten: verwijder HMAC-records ouder dan 24 uur;
+- dagelijks: verwijder meldingen ouder dan 180 dagen (voorstel, nog niet goedgekeurd);
+- dagelijks: verwijder uitsluitend de uitvoergeschiedenis van deze drie eigen housekeeping-jobs ouder dan zeven dagen.
+
+Andere Cron-jobs in hetzelfde project blijven buiten bereik. De jobs worden pas actief wanneer de migratie bewust op een omgeving wordt toegepast; ze zijn nog niet op productie uitgerold. De lokale CI-controle verifieert de jobs, schema- en rolrechten en de beperkte SQL-scope. Na een formeel besluit over de meldingsretentie kan een afzonderlijke taak worden ingericht die de goedgekeurde termijn toepast. Die taak moet:
 - de vastgestelde termijn toepassen op `created_at` (of op een expliciet vastgelegde andere datum);
 - afgehandelde en nog openstaande meldingen volgens het goedgekeurde beleid behandelen;
 - interne notities samen met de bijbehorende melding verwijderen;
@@ -132,12 +139,20 @@ Onderstaande tekst is uitsluitend een invulconcept. Publiceer hem pas nadat de v
 - [ ] Leveranciers, subverwerkers, regio's en doorgiften beoordeeld, met expliciete schriftelijke bevestiging van de privacy officer over Supabase, Cloudflare Turnstile en mogelijke verwerking buiten de EER.
 - [ ] Supabase-platformlogs beoordeeld: vastgesteld welke logbronnen de Functions-route vastleggen, welke netwerk-/browserheaders daarin staan, de retentie voor elke relevante logbron en wie toegang heeft. De projectbrede instelling Errors Only is alleen aangepast na beoordeling van de gevolgen voor overige BioScope-functies.
 - [ ] Bewaartermijnen vastgesteld en goedgekeurd.
-- [ ] Automatische opschoning voor de inhoud van meldingen gebouwd en getest (bewaartermijn nog niet vastgesteld). De aparte HMAC- en Cron-historieopruiming staat in de conceptmigratie; de lokale CI-controle op rechten en registratie van beide jobs is geslaagd, maar de migratie is niet op productie uitgerold.
-- [ ] Privacyverklaring aangepast en door de verantwoordelijke goedgekeurd.
+- [ ] De voorsteltermijn van 180 dagen voor meldinginhoud is door de privacy officer goedgekeurd of aangepast. De automatische opschoning staat in de conceptmigratie en moet in lokale CI worden geverifieerd; de migratie is niet op productie uitgerold.
+- [ ] De conceptpagina privacyverklaring.html is volledig ingevuld, gecontroleerd op juistheid en door de verantwoordelijke goedgekeurd.
 - [ ] Contactpunt en procedure voor privacyverzoeken aangewezen.
 - [ ] Privacy officer heeft de betrokken Supabase- en Cloudflare-verwerkingen, waaronder Turnstile en mogelijke verwerking buiten de EER, expliciet goedgekeurd; pas daarna een echte widget aanmaken voor de definitieve hostnaam en de secret uitsluitend als Supabase Function Secret instellen.
 - [ ] Supabase bevestigt de hosted gateway-/proxyroute voor `CF-Connecting-IP`; een gehoste spoof-test toont aan dat een caller de header niet kan vervalsen. Ook Origin en Turnstile-hostname/action zijn getest.
 - [ ] Beheerdersrechten en database-RLS in de gehoste omgeving gecontroleerd.
+- [ ] De aparte platformbeveiligingsreview (docs/security/bioscope-platform-security-review.md) en de Supabase Security Advisor-bevindingen zijn inhoudelijk afgetekend.
 - [ ] Gebruikerspreview opnieuw beoordeeld vóór samenvoegen of publiceren.
 
 **Huidige vrijgavestatus: niet vrijgeven.** De PR is uitsluitend een concept ter beoordeling. De database-migraties, Edge Function en Turnstile-configuratie zijn niet op productie toegepast.
+
+
+## 9. Relatie met de algemene BioScope-privacyinformatie
+
+Er is een aparte gebruikersgerichte conceptpagina aangemaakt: [privacyverklaring.html](../privacyverklaring.html). Deze pagina is gemarkeerd als concept, bevat noindex en placeholders voor verantwoordelijke, grondslagen, bewaartermijnen en contactgegevens. Zij beschrijft ook de bestaande leerling- en docentverwerkingen en onderscheidt deze van functies die alleen in de ontwikkelbranch bestaan. De pagina mag niet als definitief worden gepubliceerd voordat de verantwoordelijke alle placeholders heeft ingevuld en de tekst heeft goedgekeurd.
+
+De algemene beveiligingsbevindingen staan in [de BioScope-platformbeveiligingsreview](security/bioscope-platform-security-review.md). Die review maakt onderscheid tussen bewust beperkte SECURITY DEFINER-docent-RPC's, private tabellen zonder clientprivileges en de nog niet bewezen betrouwbaarheid van CF-Connecting-IP via de Supabase-hosted gateway.
