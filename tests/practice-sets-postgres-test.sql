@@ -320,7 +320,7 @@ BEGIN
   EXCEPTION WHEN raise_exception THEN
     IF SQLERRM = 'A signed-in anonymous account unexpectedly created a teacher practice set' THEN RAISE; END IF;
   END;
-END $;
+END $signed_in_anon$;
 RESET ROLE;
 
 \echo 'Anonymous database role cannot use share-code RPC without an Auth session'
