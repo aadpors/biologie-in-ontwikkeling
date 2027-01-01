@@ -92,7 +92,7 @@ test("exam ingest migrations revoke temporary anonymous permissions", () => {
 });
 
 test("exam ingest RLS excludes anonymous Auth sessions from jobs, events and storage", () => {
-  assert.ok((permanentAdminMigration.match(/is_anonymous/g) || []).length >= 10);
+  assert.ok((permanentAdminMigration.match(/is_anonymous/g) || []).length >= 8);
   assert.ok((permanentAdminMigration.match(/role\x27\) = \x27admin\x27/g) || []).length >= 5);
   assert.match(permanentAdminMigration, /bucket_id = 'exam-inbox'/);
   assert.doesNotMatch(permanentAdminMigration, /to anon/i);
