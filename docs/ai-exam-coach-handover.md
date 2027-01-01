@@ -1,6 +1,6 @@
 # Handover — BioScope AI-examencoach
 
-Laatst bijgewerkt: 24 december 2026 — havo 2024 t1 Q01–45 volledig beoordeeld
+Laatst bijgewerkt: 1 januari 2027 — vaste vierfasenvolgorde en actuele voortgang toegevoegd
 
 ## Doel en uitgangspunten
 
@@ -13,6 +13,30 @@ De AI-examencoach geeft leerlingen uitsluitend vraaggebonden formatieve onderste
 - Nakijken: een open antwoord criterium voor criterium spiegelen aan het officiële correctievoorschrift; geen officiële puntenscore toekennen.
 
 Leidende eisen: brontrouw, biologische juistheid, zorgvuldig Nederlands, privacy, bescherming tegen prompt injection en geen kosten voor de school. De AI is geen examinator en mag geen beoordelingscriteria of toegestane alternatieven verzinnen.
+
+## Leidende projectvolgorde — 1 januari 2027
+
+De onderstaande volgorde is bindend voor alle BioScope-inhoudsverwerking. De roadmap in [docs/bioscope-ai-release-roadmap.md](bioscope-ai-release-roadmap.md) is het leidende planningsdocument. De vier fasen worden strikt na elkaar uitgevoerd; er wordt niet parallel aan latere fasen gewerkt en een fase wordt niet overgeslagen.
+
+1. **Syllabi koppelen aan examenvragen voor de oefenmodule.** Dit is de enige actieve fase. Voor CE geldt de CvTE-syllabus biologie 2028, versie 2, havo/vwo. Per vraag worden eindterm, specificatie, concept en beheersingsniveau inhoudelijk gecontroleerd op basis van vraag, context, beeldmateriaal, correctievoorschrift en aanvullingen.
+2. **BiNaS 7 privé inlezen en indexeren.** Dit start pas na volledige afronding van fase 1. De originele PDF blijft privé; alle pagina's, hashes, afbeeldingschunks, OCR-index en private leesroute moeten worden gecontroleerd.
+3. **BiNaS koppelen aan examenvragen.** Dit start pas na volledige afronding van fase 2. Iedere tabelverwijzing wordt visueel gecontroleerd aan de originele BiNaS-pagina naast de volledige examenvraag/context en het correctievoorschrift. Geen directe match betekent expliciet 'BiNaS niet nodig'; er wordt nooit een tabelnummer geforceerd.
+4. **Syllabi koppelen aan de Contextenbibliotheek én de wetenschappelijke bibliotheek.** Dit start pas na volledige afronding van fase 3. Directe syllabusdekking, verdieping, CE/SE en SLO-kerndoelen worden afzonderlijk en met onderbouwing vastgelegd.
+
+**Leerling-AI-vrijgave is een aparte eindbeslissing na alle vier fasen**, niet fase 4 zelf. Daarvoor zijn aanvullende inhoudelijke, privacy-, beveiligings- en praktijktests nodig en expliciete toestemming van de docent. Interne modelstatussen zoals `machine_verified` zijn geen menselijke vrijgavegoedkeuring.
+
+### Actuele fase- en voortgangsstatus
+
+- Fase 1 is actief en **niet afgerond**. De dataset bevat 1.189 examenvragen. De rubriceringsbasis telt 1.179 geclassificeerde vragen, 10 zonder directe match en 0 ongeclassificeerde vragen.
+- De detailreviewledger bevat 104 resultaten: 11 `machine_verified` en 93 `control_required`. Voor 1.085 vragen is nog geen detailreviewresultaat in deze ledger vastgelegd. De 11 machineverificaties zijn geen menselijke eindgoedkeuringen.
+- De automatische Cloudflare-review is actief, maar run #100 (1 januari 2027) stopte door de echte gratis quotumweigering. In die run zijn 0 resultaten toegepast. Cloudflare bepaalt de quota; geen betaald plan, lokale neuronstop of omzeiling gebruiken.
+- Fase 2 is nog niet afgerond: de BiNaS-import is voorbereid, maar de volledige 318 pagina's zijn nog niet geïmporteerd en de volledige index/read-route is nog niet gevalideerd.
+- Fase 3 en fase 4 zijn nog niet aan de beurt. Start geen nieuwe BiNaS-examkoppelingen en geen nieuwe syllabuskoppelingen naar de bibliotheken zolang de voorafgaande fasen niet klaar zijn.
+- Alle 1.189 AI-bronbundels zijn technisch compleet, maar staan op `pending`; 0 zijn formeel goedgekeurd of beschikbaar voor leerlingen. De leerling-AI blijft uitgeschakeld.
+
+### Historische BiNaS-notities verderop in deze handover
+
+De oudere benchmark- en batchnotities verderop documenteren eerder werk, kandidaatverwijzingen en beperkte pilotcontroles. Ze vormen **geen** bewijs dat fase 2 of fase 3 volgens de huidige volgorde is afgerond en geven geen toestemming om de BiNaS-examkoppelingen uit te breiden. Gebruik ze alleen als historische achtergrond; hervat nieuwe BiNaS-inlees- of koppelwerkzaamheden pas wanneer de roadmap die fase actief verklaart.
 
 ## BiNaS-hints — eerste gecontroleerde stap (23 december 2026)
 
