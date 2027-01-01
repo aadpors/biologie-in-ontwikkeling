@@ -644,11 +644,13 @@ function renderProblemReports(){
     save.addEventListener("click",async()=>{
       save.disabled=true;save.textContent="Opslaan…";
       const nextStatus=statusSelect.value,now=new Date().toISOString();
-      const {error}=await supabase.from("bioscope_problem_reports").update({
+      const {data:updatedRows,error}=await supabase.from("bioscope_problem_reports").update({
         status:nextStatus,admin_note:note.value.trim()||null,updated_at:now,resolved_at:nextStatus==="resolved"?now:null
-      }).eq("id",report.id);
-      if(error){
-        $("problem-reports-message").textContent="Opslaan is niet gelukt. Controleer de verbinding en probeer opnieuw.";
+      }).select("id").eq("id",report.id);
+      if(error||!updatedRows?.length){
+        $("problem-reports-message").textContent=error
+          ?"Opslaan is niet gelukt. Controleer de verbinding en probeer opnieuw."
+          :"De wijziging is niet door de database bevestigd. Controleer je beheerdersrechten en vernieuw de inbox.";
         $("problem-reports-message").className="dash-message error";save.disabled=false;save.textContent="Opnieuw proberen";return;
       }
       report.status=nextStatus;report.admin_note=note.value.trim()||null;report.updated_at=now;report.resolved_at=nextStatus==="resolved"?now:null;
