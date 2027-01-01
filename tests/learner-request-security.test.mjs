@@ -6,7 +6,7 @@ const signup = fs.readFileSync("supabase/functions/bioscope-learner-accounts/ind
 const login = fs.readFileSync("supabase/functions/bioscope-learner-login/index.ts", "utf8");
 const deletion = fs.readFileSync("supabase/functions/bioscope-delete-learner-account/index.ts", "utf8");
 
-for (const [name, source] of [["signup", signup], ["login", login]]) {
+for (const [name, source] of [["signup", signup], ["login", login], ["deletion", deletion]]) {
   test(name + " bounds request parsing and requires exact JSON content type", () => {
     assert.match(source, /MAX_REQUEST_BODY_BYTES = 8 \* 1024/);
     assert.match(source, /async function readJsonBody\(req: Request\)/);
@@ -22,6 +22,11 @@ for (const [name, source] of [["signup", signup], ["login", login]]) {
     assert.match(source, /"https:\/\/bioscope\.edu\.eu\.org"/);
     assert.match(source, /"https:\/\/aadpors\.github\.io"/);
     assert.doesNotMatch(source, /"https:\/\/not-allowed\.example"/);
+    assert.ok(source.includes("const PRODUCTION_ORIGINS = new Set(["));
+    assert.ok(source.includes("const LOCAL_DEVELOPMENT_ORIGINS = new Set(["));
+    assert.ok(source.includes("!HOSTED_EDGE_RUNTIME && LOCAL_DEVELOPMENT_ORIGINS.has(origin)"));
+    assert.ok(source.includes("if (!isAllowedOrigin(origin))"));
+
   });
 }
 
