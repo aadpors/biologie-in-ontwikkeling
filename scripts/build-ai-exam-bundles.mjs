@@ -29,7 +29,7 @@ function sourceContextFragmentDescriptor(fragment, questionNumber) {
     pageNumber: fragment.pageNumber ?? null
   };
   const id = String(fragment?.id || "");
-  const hasQuestionBoundary = /(?:^|[-_])q\\d+$/i.test(id) || /-\\d+-\\d+$/.test(id);
+  const hasQuestionBoundary = /(?:^|[-_])q\d+$/i.test(id) || /-\d+-\d+$/.test(id);
   if (!hasQuestionBoundary) {
     const sourceNumbers = Array.isArray(fragment.questionNumbers)
       ? fragment.questionNumbers
