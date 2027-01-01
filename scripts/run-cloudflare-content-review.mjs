@@ -15,6 +15,7 @@ import {
   classifyCloudflareError,
   isDailyFreeNeuronAllocationExhausted,
   collectQuestionImages,
+  buildVerifierImageBatches,
   scopeQuestionContext,
   estimateNeuronReserve,
   bindPrimarySyllabusSpecification,
@@ -631,7 +632,13 @@ async function main() {
         continue;
       }
 
-      if (selectedLane === "syllabus" && modelImages.length > REVIEW_LIMITS.maxVerifierImages) {
+      const verifierImageBatchPlan = selectedLane === "syllabus"
+        ? buildVerifierImageBatches(modelImages, REVIEW_LIMITS.maxVerifierImages)
+        : {
+            valid: true,
+            batches: [{ images: modelImages, imageIndexes: modelImages.map((_, index) => index + 1) }]
+          };
+      if (!verifierImageBatchPlan.valid) {
         output.results.push({
           questionId: question.questionId,
           sourceFingerprint: question.sourceFingerprint,
@@ -640,7 +647,7 @@ async function main() {
           status: "control_required",
           imageCount: modelImages.length,
           imageIntegrity: "verified_sha256",
-          errors: ["clef_verifier_image_limit_exceeded"],
+          errors: [verifierImageBatchPlan.reason || "verifier_image_batch_invalid"],
           reviewer: null
         });
         continue;
@@ -739,16 +746,21 @@ async function main() {
         warnings: []
       };
       let primaryMeasuredUsage = null;
-      let verifierRequestStarted = false;
-      const settlePrimaryOnlyReservation = () => {
-        if (!primaryMeasuredUsage || verifierRequestStarted) return;
-        const settlement = settleNeuronReservation(
-          usage,
-          reserve,
-          primaryMeasuredUsage.estimatedNeurons
-        );
-        resultRecord.reservedNeurons = primaryMeasuredUsage.estimatedNeurons;
+      const reviewerMeasuredUsages = [];
+      let reservationSettled = false;
+      const aggregateReviewerUsage = () => reviewerMeasuredUsages.reduce((total, item) => ({
+        inputTokens: total.inputTokens + item.inputTokens,
+        outputTokens: total.outputTokens + item.outputTokens,
+        estimatedNeurons: total.estimatedNeurons + item.estimatedNeurons
+      }), { inputTokens: 0, outputTokens: 0, estimatedNeurons: 0 });
+      const settleMeasuredReservation = () => {
+        if (!primaryMeasuredUsage || reservationSettled) return;
+        const measuredPair = primaryMeasuredUsage.estimatedNeurons +
+          aggregateReviewerUsage().estimatedNeurons;
+        const settlement = settleNeuronReservation(usage, reserve, measuredPair);
+        resultRecord.reservedNeurons = measuredPair;
         resultRecord.unusedReservationReleasedNeurons = settlement.releasedNeurons;
+        reservationSettled = true;
         usage.lastUpdatedAt = new Date().toISOString();
         persistUsage(usagePath, usage);
       };
@@ -838,54 +850,85 @@ async function main() {
         if (validation.warnings?.length) resultRecord.warnings.push(...validation.warnings);
         if (!validation.valid) {
           resultRecord.errors.push(...validation.errors);
-          settlePrimaryOnlyReservation();
+          settleMeasuredReservation();
           output.results.push(resultRecord);
           continue;
         }
         if (resultRecord.primary.status === "control_required") {
           resultRecord.errors.push("primary_model_requested_control");
-          settlePrimaryOnlyReservation();
+          settleMeasuredReservation();
           output.results.push(resultRecord);
           continue;
         }
 
-        const secondPrompt = selectedLane === "syllabus" ? prompts.reviewer : prompts.reviewer();
         const verifierModel = selectedLane === "syllabus"
           ? CLOUDFLARE_MODELS.verifier
           : CLOUDFLARE_MODELS.binasVerifier;
-        usage.requestAttempts = (usage.requestAttempts || 0) + 1;
-        usage.lastUpdatedAt = new Date().toISOString();
-        persistUsage(usagePath, usage);
         verifierRequestStarted = true;
-        const second = await callModelWithStage(
-          verifierModel,
-          selectedLane === "syllabus" ? "independent_verifier" : "binas_verifier",
-          prompts.system, secondPrompt, modelImages, apiToken, accountId
-        );
-        usage.calls += 1;
-        recordMeasuredUsage(usage, selectedLane === "syllabus" ? "verifier" : "binasVerifier", second.usage);
-        usage.lastUpdatedAt = new Date().toISOString();
-        const measuredPair = first.usage.estimatedNeurons + second.usage.estimatedNeurons;
-        const settlement = settleNeuronReservation(usage, reserve, measuredPair);
-        resultRecord.reservedNeurons = measuredPair;
-        resultRecord.unusedReservationReleasedNeurons = settlement.releasedNeurons;
-        persistUsage(usagePath, usage);
-        resultRecord.reviewerUsage = second.usage;
         resultRecord.reviewerModel = verifierModel;
 
         if (selectedLane === "syllabus") {
-          const independent = parseClefSyllabusDecision(second.payload, {
-            questionId: question.questionId,
-            sourceFingerprint: question.sourceFingerprint,
-            primary: resultRecord.primary,
-            specificationChoices: prompts.reviewer.specificationChoices
-          });
-          resultRecord.reviewer = independent.reviewer;
+          const verifierEvaluations = [];
+          for (let batchIndex = 0; batchIndex < verifierImageBatchPlan.batches.length; batchIndex += 1) {
+            const imageBatch = verifierImageBatchPlan.batches[batchIndex];
+            const batchPrompts = verifierImageBatchPlan.batches.length === 1
+              ? prompts
+              : reviewPrompts({
+                  lane: selectedLane,
+                  question,
+                  group: questionGroup,
+                  taxonomy,
+                  binasIndex,
+                  examPdfPages,
+                  images: imageBatch.images
+                });
+            usage.requestAttempts = (usage.requestAttempts || 0) + 1;
+            usage.lastUpdatedAt = new Date().toISOString();
+            persistUsage(usagePath, usage);
+            const second = await callModelWithStage(
+              verifierModel,
+              "independent_verifier",
+              prompts.system,
+              batchPrompts.reviewer,
+              imageBatch.images,
+              apiToken,
+              accountId
+            );
+            usage.calls += 1;
+            recordMeasuredUsage(usage, "verifier", second.usage);
+            reviewerMeasuredUsages.push(second.usage);
+            usage.lastUpdatedAt = new Date().toISOString();
+            persistUsage(usagePath, usage);
+
+            const independent = parseClefSyllabusDecision(second.payload, {
+              questionId: question.questionId,
+              sourceFingerprint: question.sourceFingerprint,
+              primary: resultRecord.primary,
+              specificationChoices: batchPrompts.reviewer.specificationChoices
+            });
+            verifierEvaluations.push({
+              imageIndexes: imageBatch.imageIndexes,
+              independent,
+              usage: second.usage
+            });
+          }
+
+          resultRecord.reviewerUsage = aggregateReviewerUsage();
+          resultRecord.reviewerImageBatches = verifierEvaluations.map((item, index) => ({
+            batch: index + 1,
+            imageIndexes: item.imageIndexes,
+            valid: item.independent.valid,
+            errors: item.independent.errors
+          }));
+          settleMeasuredReservation();
+
+          const independent = verifierEvaluations[0]?.independent;
+          resultRecord.reviewer = independent?.reviewer || null;
           resultRecord.selectionTrace.independentShortlist =
-            independent.reviewer?.selectionTrace?.shortlist || [];
-          const independentCurrent = independent.reviewer?.assessment?.current || {};
+            independent?.reviewer?.selectionTrace?.shortlist || [];
+          const independentCurrent = independent?.reviewer?.assessment?.current || {};
           resultRecord.selectionTrace.independentFinal =
-            independent.reviewer?.selectionTrace?.final_specification_ref ? {
+            independent?.reviewer?.selectionTrace?.final_specification_ref ? {
               endterm_code: independentCurrent.endterm_code || null,
               endterm_label: independentCurrent.endterm_label || null,
               concept_code: independentCurrent.concept_code || null,
@@ -918,24 +961,52 @@ async function main() {
           };
           resultRecord.reviewerDiagnostics = {
             primaryCandidate: resultRecord.primary || null,
-            confidence: independent.reviewer?.confidence || null,
-            decisionEvidence: independent.reviewer?.decisionEvidence || null,
-            selectionTrace: independent.reviewer?.selectionTrace || null,
-            issues: independent.errors
+            confidence: independent?.reviewer?.confidence || null,
+            decisionEvidence: independent?.reviewer?.decisionEvidence || null,
+            selectionTrace: independent?.reviewer?.selectionTrace || null,
+            issues: verifierEvaluations.flatMap(item => item.independent.errors),
+            imageBatchCount: verifierEvaluations.length,
+            allImageBatchesValid: verifierEvaluations.every(item => item.independent.valid)
           };
-          if (!independent.valid) {
-            resultRecord.errors.push("independent_model_review_failed_or_disagreed", ...independent.errors);
+
+          const allImageBatchesValid = verifierEvaluations.length > 0 &&
+            verifierEvaluations.every(item => item.independent.valid);
+          if (!allImageBatchesValid) {
+            resultRecord.errors.push(
+              "independent_model_review_failed_or_disagreed",
+              ...verifierEvaluations.flatMap(item => item.independent.errors)
+            );
             resultRecord.status = "control_required";
           } else {
-            // A missing empty-array field is a format omission, not an
-            // automatic approval. Only after Clef independently confirms
-            // the source and answer alignment may it be normalized.
+            // Each independent decision must match the exact same primary
+            // mapping. This makes the complete set of image batches agree on
+            // the specification and mastery pair without weakening thresholds.
             if (!Array.isArray(resultRecord.primary.uncertainties)) {
               resultRecord.primary.uncertainties = [];
               resultRecord.primaryUncertaintiesConfirmedByIndependentReviewer = true;
             }
             resultRecord.status = "machine_verified";
           }
+        } else {
+          const secondPrompt = prompts.reviewer();
+          usage.requestAttempts = (usage.requestAttempts || 0) + 1;
+          usage.lastUpdatedAt = new Date().toISOString();
+          persistUsage(usagePath, usage);
+          const second = await callModelWithStage(
+            verifierModel,
+            "binas_verifier",
+            prompts.system,
+            secondPrompt,
+            modelImages,
+            apiToken,
+            accountId
+          );
+          usage.calls += 1;
+          recordMeasuredUsage(usage, "binasVerifier", second.usage);
+          reviewerMeasuredUsages.push(second.usage);
+          resultRecord.reviewerUsage = aggregateReviewerUsage();
+          resultRecord.reviewer = parseModelOutput(second.payload, verifierModel, "verifier");
+          settleMeasuredReservation();
         } else {
           resultRecord.reviewer = parseModelOutput(second.payload, verifierModel, "verifier");
           if (!reviewerResultMatches(resultRecord.reviewer, question, selectedLane, resultRecord.primary)) {
@@ -949,7 +1020,7 @@ async function main() {
           }
         }
       } catch (error) {
-        settlePrimaryOnlyReservation();
+        settleMeasuredReservation();
         if (error.modelName || error.modelStage) {
           resultRecord.modelFailure = {
             model: error.modelName || null,
