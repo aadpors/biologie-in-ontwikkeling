@@ -68,6 +68,14 @@ In die repositoryversie:
 - ontbrak een atomische claim op de verwerkingsstatus, waardoor meerdere verzoeken dezelfde job gelijktijdig konden verwerken;
 - ontbrak een limiet op het aantal PDF-pagina's.
 
+De actuele databasepolicies zijn afzonderlijk read-only gecontroleerd:
+- `exam_ingest_jobs` en `exam_ingest_events` hebben SELECT-/beheerpolicies voor `authenticated` met `is_anonymous=false` en `app_metadata.role=admin`;
+- `storage.objects` kent voor de bucket `exam-inbox` aparte SELECT/INSERT/UPDATE/DELETE-policies met dezelfde permanente-admincontrole;
+- de rol `anon` heeft op de twee job-/eventtabellen geen SELECT-, INSERT-, UPDATE- of DELETE-rechten;
+- de bucket `exam-inbox` staat op `public=false`, met een huidige limiet van 500 MiB en MIME-types waaronder PDF én ZIP.
+
+Daarmee zijn de tijdelijke brede policies uit de oorspronkelijke ingest-migratie in de live database aantoonbaar vervangen. Het resterende risico zit niet in een anonieme tabeltoegang, maar in de niet-geverifieerde inhoud van de actieve v4 Edge Function en de toegestane ZIP-upload/afhandeling.
+
 De productie-database bevatte tijdens de read-only controle 28 historische uploadjobs. Alle 28 waren PDF's; er waren geen ZIP-jobs. De grootste geregistreerde PDF was 6.818.994 bytes (circa 6,5 MiB); het 95e percentiel was circa 6,1 MiB. De meest recente job dateerde van 17 november 2026.
 
 De previewbranch bevat nu een aangescherpte versie:
@@ -80,7 +88,7 @@ De previewbranch bevat nu een aangescherpte versie:
 - Supabase-JS SDK vastgezet op versie 2.121.0;
 - ZIP-inventarisatie tijdelijk uitgeschakeld. Deze wordt pas opnieuw ingeschakeld nadat streamingdecompressie met harde grenzen op gecomprimeerde én uitgepakte bytes en een test op zip-bombs is geïmplementeerd.
 
-De 16 MiB-grens ligt boven alle 28 historische PDF-uploads, maar is een nieuwe functionele limiet die vóór vrijgave moet worden beoordeeld. De ZIP-uitzetting is bewust een tijdelijke beperking in de preview. De oorspronkelijke Storage-bucketconfiguratie stond ZIP-bestanden nog toe tot 500 MiB; dat maakt het extra belangrijk dat de live functie de ZIP-inventarisatie daadwerkelijk weigert totdat veilige verwerking is uitgerold.
+De 16 MiB-grens ligt boven alle 28 historische PDF-uploads, maar is een nieuwe functionele limiet die vóór vrijgave moet worden beoordeeld. De ZIP-uitzetting is bewust een tijdelijke beperking in de preview. De live Storage-bucket staat ZIP-bestanden nog toe tot 500 MiB; zolang de deployed functie niet kon worden vergeleken, is niet bewezen dat de live handler ZIP's weigert of veilig begrenst. De combinatie van een private bucket en admin-only policies beschermt tegen anonieme toegang, maar voorkomt geen te grote geheugenbelasting door een geautoriseerde adminupload.
 
 **Vrijgaveblokkade:** de actuele deployed bundel van `inventory-exam-upload` moet eerst via een betrouwbare route worden opgehaald en met de repository worden vergeleken. Daarna moet de aangescherpte functie apart worden gereviewd en pas na expliciete toestemming worden gedeployed. De nieuwe code in deze PR heeft de actieve functie in productie niet gewijzigd. De lokale configuratie houdt `verify_jwt=true`.
 
