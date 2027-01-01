@@ -39,11 +39,21 @@ begin
   end if;
   if not exists (
     select 1 from cron.job
+     where jobname = 'bioscope-problem-report-report-retention'
+       and schedule = '30 3 * * *'
+       and command ilike '%delete from public.bioscope_problem_reports%'
+       and command ilike '%interval ''180 days''%'
+  ) then
+    raise exception 'Problem reports must be removed after the proposed 180-day retention period';
+  end if;
+  if not exists (
+    select 1 from cron.job
      where jobname = 'bioscope-problem-report-cron-history-cleanup'
        and schedule = '15 3 * * *'
        and command ilike '%delete from cron.job_run_details%'
        and command ilike '%using cron.job%'
        and command ilike '%scheduled.jobname in%'
+       and command ilike '%bioscope-problem-report-report-retention%'
        and command ilike '%interval ''7 days''%'
   ) then
     raise exception 'Cron job history must be limited to seven days';
