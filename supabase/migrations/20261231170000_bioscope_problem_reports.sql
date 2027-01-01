@@ -90,6 +90,25 @@ create policy "Permanent BioScope admins can update problem reports"
     and ((select auth.jwt()) ->> 'is_anonymous')::boolean = false
   );
 
+-- A permanent admin role alone is insufficient for the sensitive report inbox.
+-- These restrictive policies require a verified second factor (AAL2) in the JWT.
+drop policy if exists "Problem reports require AAL2 for reading" on public.bioscope_problem_reports;
+create policy "Problem reports require AAL2 for reading"
+  on public.bioscope_problem_reports
+  as restrictive
+  for select
+  to authenticated
+  using ((select auth.jwt()) ->> 'aal' = 'aal2');
+
+drop policy if exists "Problem reports require AAL2 for updates" on public.bioscope_problem_reports;
+create policy "Problem reports require AAL2 for updates"
+  on public.bioscope_problem_reports
+  as restrictive
+  for update
+  to authenticated
+  using ((select auth.jwt()) ->> 'aal' = 'aal2')
+  with check ((select auth.jwt()) ->> 'aal' = 'aal2');
+
 comment on table public.bioscope_problem_reports is
   'Gebruikersmeldingen voor BioScope. Geen gebruikersidentificatie, leerlingantwoorden, IP-adressen of URL-queryparameters opslaan. Alleen permanente admins mogen lezen en afhandelen.';
 
