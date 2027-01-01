@@ -67,7 +67,7 @@ Deze inventaris is geen verwerkersovereenkomst of juridische beoordeling van int
 | Welke bewaartermijn geldt voor open meldingen, afgehandelde meldingen en interne notities? | De huidige tabel verwijdert meldingen niet automatisch | **Nog te besluiten** |
 | Welke bewaartermijn geldt voor de HMAC-hashes en hoe wordt die onafhankelijk van nieuw gebruik afgedwongen? | Verwijdering na 24 uur, gepland om elke vijf minuten uit te voeren | **Conceptmigratie én lokale CI-rechten-/jobtest geslaagd; nog niet op productie uitgerold** |
 | Welke privacyinformatie krijgen leerlingen en docenten en bij wie kunnen zij terecht? | De bestaande formulierwaarschuwing is geen volledige privacyverklaring | **Nog te publiceren na akkoord** |
-| Is Cloudflare Turnstile, inclusief zijn signalen en mogelijke verwerking buiten de EER, verenigbaar met het gepubliceerde privacybeleid van Calvijn College? | De schoolverklaring zegt geen cloudopslag buiten de EER te gebruiken; Cloudflare's DPA voorziet mogelijke verwerking buiten de EER | **Vrijgaveblokkerend; privacy officer moet dit expliciet beoordelen** |
+| Zijn Supabase en Cloudflare Turnstile, inclusief signalen, subverwerkers en mogelijke verwerking buiten de EER, verenigbaar met het gepubliceerde privacybeleid van Calvijn College? | De schoolverklaring zegt geen cloudopslag buiten de EER te gebruiken; beide leveranciers beschrijven aanvullende gegevensstromen en mogelijke verwerking buiten de gekozen regio/EER | **Vrijgaveblokkerend; privacy officer moet dit expliciet beoordelen** |
 | Wie behandelt inzage-, verwijder- en andere privacyverzoeken? | Er is nog geen gebruikersgerichte verwijderfunctie | **Nog te beleggen** |
 
 Calvijn College heeft een openbare [privacyverklaring](https://www.calvijncollege.nl/privacy-en-cookieverklaring/privacyverklaring/). Die algemene verklaring mag niet zonder bevestiging worden geïnterpreteerd als een specifieke goedkeuring van deze BioScope-verwerking. Laat de privacyverantwoordelijke beoordelen of een aanvulling of verwijzing nodig is en of BioScope onder de bestaande verwerkingsverantwoordelijke en afspraken valt.
@@ -97,12 +97,12 @@ Onderstaande tekst is uitsluitend een invulconcept. Publiceer hem pas nadat de v
 
 - [ ] Verwerkingsverantwoordelijke, doel en AVG-grondslag schriftelijk bevestigd.
 - [ ] Verwerkingsregister en leveranciers-/verwerkersafspraken beoordeeld.
-- [ ] Leveranciers, subverwerkers, regio's en doorgiften beoordeeld, met expliciete schriftelijke bevestiging van de privacy officer over Cloudflare Turnstile en mogelijke verwerking buiten de EER.
+- [ ] Leveranciers, subverwerkers, regio's en doorgiften beoordeeld, met expliciete schriftelijke bevestiging van de privacy officer over Supabase, Cloudflare Turnstile en mogelijke verwerking buiten de EER.
 - [ ] Bewaartermijnen vastgesteld en goedgekeurd.
 - [ ] Automatische opschoning voor de inhoud van meldingen gebouwd en getest (bewaartermijn nog niet vastgesteld). De aparte HMAC- en Cron-historieopruiming staat in de conceptmigratie; de lokale CI-controle op rechten en registratie van beide jobs is geslaagd, maar de migratie is niet op productie uitgerold.
 - [ ] Privacyverklaring aangepast en door de verantwoordelijke goedgekeurd.
 - [ ] Contactpunt en procedure voor privacyverzoeken aangewezen.
-- [ ] Privacy officer heeft het gebruik van Turnstile en mogelijke verwerking buiten de EER expliciet goedgekeurd; pas daarna een echte widget aanmaken voor de definitieve hostnaam en de secret uitsluitend als Supabase Function Secret instellen.
+- [ ] Privacy officer heeft de betrokken Supabase- en Cloudflare-verwerkingen, waaronder Turnstile en mogelijke verwerking buiten de EER, expliciet goedgekeurd; pas daarna een echte widget aanmaken voor de definitieve hostnaam en de secret uitsluitend als Supabase Function Secret instellen.
 - [ ] Gehoste test uitgevoerd van Origin, Turnstile-hostname/action en betrouwbaarheid van `CF-Connecting-IP`.
 - [ ] Beheerdersrechten en database-RLS in de gehoste omgeving gecontroleerd.
 - [ ] Gebruikerspreview opnieuw beoordeeld vóór samenvoegen of publiceren.
