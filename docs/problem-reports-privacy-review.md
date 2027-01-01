@@ -54,7 +54,7 @@ Deze inventaris is geen verwerkersovereenkomst of juridische beoordeling van int
 - Alleen de serverrol kan via de Edge Function een melding toevoegen.
 - Alleen accounts met de permanent door de server ingestelde `app_metadata.role=admin` mogen meldingen lezen of afhandelen.
 - De rate-limittabel staat in het niet-blootgestelde schema `bioscope_private`; browserrollen hebben daar geen lees- of schrijfrechten.
-- De Edge Function accepteert alleen de expliciete toegestane Origins, controleert Turnstile server-side en weigert bij ontbrekende configuratie of onbetrouwbare verbindingsinformatie (fail closed).
+- De Edge Function accepteert alleen de expliciete toegestane Origins, controleert Turnstile server-side en weigert bij ontbrekende configuratie of onbetrouwbare verbindingsinformatie (fail closed). Voor de limiter gebruikt de functie `CF-Connecting-IP`. Cloudflare documenteert dat deze header door zijn edge aan de origin wordt toegevoegd, maar waarschuwt ook dat visitor-IP-headers geen authenticatiebewijs zijn en dat de verbinding tussen edge en origin moet worden vertrouwd/geauthenticeerd voordat je ze voor rate limiting gebruikt ([Cloudflare HTTP headers](https://developers.cloudflare.com/fundamentals/reference/http-headers/)). Omdat BioScope de Supabase-hosted gateway gebruikt, moet Supabase bevestigen hoe die header op de volledige hosted route wordt overschreven en doorgegeven; de lokale test kan dit niet bewijzen.
 - Foutlogs bevatten generieke foutmeldingen; de inhoud van meldingen en tokens hoort niet in logs terecht te komen.
 
 ## 5. Besluiten die vóór activering nodig zijn
