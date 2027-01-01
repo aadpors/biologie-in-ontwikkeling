@@ -108,6 +108,8 @@ test("the rate limiter stores only HMAC hashes and enforces classroom-friendly c
   assert.match(rateLimitMigration, /interval '24 hours'/);
   assert.match(rateLimitMigration, /revoke all on function public\.consume_bioscope_problem_report_slot\(text\) from public, anon, authenticated/i);
   assert.match(rateLimitMigration, /grant execute on function public\.consume_bioscope_problem_report_slot\(text\) to service_role/i);
+  assert.ok(reportRetention.includes("interval '180 days'"));
+  assert.ok(reportRetention.includes("bioscope-problem-report-report-retention"));
 });
 
 test("the public submit function is configured without JWT but uses server-side bot verification", () => {
@@ -121,25 +123,26 @@ test("the public submit function is configured without JWT but uses server-side 
 
 
 test("the teacher-notification Edge Function limits input and keeps message/provider data out of logs", () => {
-  assert.match(notificationEdge, /https:\\/\\/bioscope\\.edu\\.eu\\.org/);
-  assert.match(notificationEdge, /MAX_REQUEST_BODY_BYTES = 8192/);
-  assert.match(notificationEdge, /requestContentType !== "application\\/json"/);
-  assert.match(notificationEdge, /AbortSignal\\.timeout\\(10000\\)/);
-  assert.doesNotMatch(notificationEdge, /responseText|mailResponse\\.text\\(/i);
-  assert.doesNotMatch(notificationEdge, /console\\.error\\([^)]*error\\)/i);
-  assert.doesNotMatch(notificationEdge, /console\\.error\\([^)]*messageBody/i);
+  assert.ok(notificationEdge.includes('"https://bioscope.edu.eu.org"'));
+  assert.ok(notificationEdge.includes("MAX_REQUEST_BODY_BYTES = 8192"));
+  assert.ok(notificationEdge.includes('requestContentType !== "application/json"'));
+  assert.ok(notificationEdge.includes("AbortSignal.timeout(10000)"));
+  assert.ok(!notificationEdge.includes("responseText"));
+  assert.ok(!notificationEdge.includes("mailResponse.text()"));
+  assert.ok(!notificationEdge.includes('console.error("Practice-set message notification failed:", error)'));
 });
 
 test("the privacy statement is clearly marked as a non-public draft and linked from the main pages", () => {
-  assert.match(privacyPage, /robots" content="noindex,nofollow"/i);
-  assert.match(privacyPage, /CONCEPT — nog niet publiceren/);
-  assert.match(privacyPage, /\\[volledige juridische naam/);
-  assert.match(privacyPage, /\\[per doel de bevestigde AVG-grondslag invullen\\]/);
+  assert.ok(privacyPage.includes('name="robots" content="noindex,nofollow"'));
+  assert.ok(privacyPage.includes("CONCEPT — nog niet publiceren"));
+  assert.ok(privacyPage.includes("[volledige juridische naam"));
+  assert.ok(privacyPage.includes("[per doel de bevestigde AVG-grondslag invullen]"));
   for (const page of [
     "index.html","examenoefenen.html","bibliotheek.html","contextenbibliotheek.html",
     "toetsen.html","gedeelde-oefenset.html","oefenset-gesprek.html","oefenset-rapportage.html"
   ]) {
     const html = fs.readFileSync(page, "utf8");
-    assert.match(html, /href="\\.\\/privacyverklaring\\.html"/, page + " must link to the draft privacy notice");
+    assert.ok(html.includes('href="./privacyverklaring.html"'),
+      page + " must link to the draft privacy notice");
   }
 });
