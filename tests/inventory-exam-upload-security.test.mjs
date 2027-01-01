@@ -10,6 +10,14 @@ const bucketMigration = fs.readFileSync(
   "supabase/migrations/20270101230000_restrict_exam_inbox_uploads.sql",
   "utf8"
 );
+const permissionsMigration = fs.readFileSync(
+  "supabase/migrations/20261214072635_secure_exam_ingest_admin_only.sql",
+  "utf8"
+);
+const permanentAdminMigration = fs.readFileSync(
+  "supabase/migrations/20261214091415_restrict_exam_ingest_to_permanent_admins.sql",
+  "utf8"
+);
 
 test("inventory endpoint has exact production origins and isolates local development", () => {
   assert.match(source, /const PRODUCTION_ORIGINS = new Set\(\[/);
@@ -73,4 +81,19 @@ test("exam inbox bucket is private and limited to PDF plus JSON with a 16 MiB ce
   assert.match(bucketMigration, /file_size_limit = 16777216/);
   assert.match(bucketMigration, /array\['application\/pdf', 'application\/json'\]/);
   assert.doesNotMatch(bucketMigration, /application\/zip|application\/x-zip-compressed|application\/octet-stream/);
+});
+
+test("exam ingest migrations revoke temporary anonymous permissions", () => {
+  assert.match(permissionsMigration, /revoke all on table public\\.exam_ingest_jobs from public, anon/i);
+  assert.match(permissionsMigration, /revoke all on table public\\.exam_ingest_events from public, anon/i);
+  assert.match(permissionsMigration, /drop policy if exists "Temporary hidden-admin/i);
+  assert.match(permissionsMigration, /grant select, insert, update on table public\\.exam_ingest_jobs to authenticated/i);
+  assert.match(permissionsMigration, /grant select on table public\\.exam_ingest_events to authenticated/i);
+});
+
+test("exam ingest RLS excludes anonymous Auth sessions from jobs, events and storage", () => {
+  assert.equal((permanentAdminMigration.match(/is_anonymous/g) || []).length, 10);
+  assert.equal((permanentAdminMigration.match(/role') = 'admin'/g) || []).length, 10);
+  assert.match(permanentAdminMigration, /bucket_id = 'exam-inbox'/);
+  assert.doesNotMatch(permanentAdminMigration, /to anon/i);
 });
