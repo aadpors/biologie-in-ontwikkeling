@@ -274,6 +274,7 @@ const fs = require("node:fs");
         "30-day pageview chart",
         "AI source, BiNaS hint and model review status dashboard",
         "teacher practice-set, AI-response and unread conversation dashboard",
+        "report inbox TOTP enrollment and existing-factor challenge",
         "no upload, inventory or ChatGPT processing route",
         "legacy route redirects",
         "regular user denied",
