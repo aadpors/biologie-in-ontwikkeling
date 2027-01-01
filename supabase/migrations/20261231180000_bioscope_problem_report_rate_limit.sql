@@ -76,7 +76,13 @@ select cron.schedule(
   'bioscope-problem-report-cron-history-cleanup',
   '15 3 * * *',
   $job$
-    delete from cron.job_run_details
-     where end_time < now() - interval '7 days';
+    delete from cron.job_run_details as history
+     using cron.job as scheduled
+     where history.jobid = scheduled.jobid
+       and scheduled.jobname in (
+         'bioscope-problem-report-attempt-cleanup',
+         'bioscope-problem-report-cron-history-cleanup'
+       )
+       and history.end_time < now() - interval '7 days';
   $job$
 );
