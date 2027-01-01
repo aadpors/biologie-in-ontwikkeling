@@ -128,6 +128,8 @@ Een read-only controle van alle negen gewone tabellen in het `public`-schema lie
 - docent-oefensets en items vereisen de docentfunctie en eigenaarschap; itemwijzigingen zijn beperkt tot conceptsets;
 - examen- en meldingenbeheer is gekoppeld aan permanente adminrollen; de nieuwe meldingeninbox krijgt aanvullend de AAL2/factorcontrole uit deze PR.
 
+Een aanvullende functie-inventarisatie vond 19 SECURITY DEFINER-functies in bioscope_private en 6 in public. Geen enkele SECURITY DEFINER-functie in public is uitvoerbaar voor de anon-rol. Eén private helper is wel bewust anon-uitvoerbaar: get_public_teacher_practice_set(p_access_code). Deze vereist auth.uid() (dus een actieve Supabase Auth-sessie, eventueel de bedoelde anonieme leerlingauthenticatie), zoekt alleen op de opgegeven deelcode en retourneert alleen een gepubliceerde oefenset. Een verzoek zonder Auth-sessie wordt afgewezen. De drie publieke docentmutatie-RPC's zijn alleen voor authenticated uitvoerbaar en controleren de server-beheerde docentrol plus eigenaarschap. Deze toegangsgrenzen zijn ook onderwerp van de PostgreSQL-integratietests.
+
 Deze inventarisatie is een momentopname van live policies en tabelprivileges. Zij bewijst niet automatisch dat iedere RPC, view, Storage-route of Edge Function dezelfde toegangsgrens heeft; die worden afzonderlijk gecontroleerd. De private `bioscope_private`-tabellen zijn buiten deze negen publieke tabellen beoordeeld en zijn bewust deny-by-default.
 
 ### 10. Bestaande examen-upload Edge Function
