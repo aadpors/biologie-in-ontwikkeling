@@ -1,4 +1,78 @@
-do $$
+
+-- RLS authorization test: a teacher account cannot read or update reports,
+-- while a permanent non-anonymous admin can. This runs only in local disposable CI.
+insert into public.bioscope_problem_reports (
+  id,category,description,page_key,page_path,page_title,report_origin
+) values (
+  '00000000-0000-4000-8000-000000000224',
+  'technical_issue','Local RLS authorization fixture','practice',
+  '/examenoefenen.html','BioScope test','page'
+);
+
+if not has_table_privilege('anon','public.bioscope_problem_reports','SELECT')
+   and not has_table_privilege('anon','public.bioscope_problem_reports','UPDATE') then
+  -- Anonymous browser role has no direct table access.
+else
+  raise exception 'anon must not have direct report table read or update privileges';
+end if;
+
+set role authenticated;
+select set_config('request.jwt.claim.sub','33333333-3333-4333-8333-333333333333',false);
+select set_config('request.jwt.claims','{"sub":"33333333-3333-4333-8333-333333333333","role":"authenticated","is_anonymous":false,"app_metadata":{"role":"teacher"}}',false);
+do $teacher_report_access$
+declare
+  v_count integer;
+  v_rows integer;
+begin
+  select count(*) into v_count from public.bioscope_problem_reports;
+  if v_count <> 0 then
+    raise exception 'A teacher without admin role unexpectedly read problem reports';
+  end if;
+  update public.bioscope_problem_reports
+  set status='resolved'
+  where id='00000000-0000-4000-8000-000000000224';
+  get diagnostics v_rows = row_count;
+  if v_rows <> 0 then
+    raise exception 'A teacher without admin role unexpectedly updated a problem report';
+  end if;
+end;
+$teacher_report_access$;
+reset role;
+
+set role authenticated;
+select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
+select set_config('request.jwt.claims','{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated","is_anonymous":false,"app_metadata":{"role":"admin"}}',false);
+do $admin_report_access$
+declare
+  v_count integer;
+  v_rows integer;
+  v_description text;
+begin
+  select count(*) into v_count from public.bioscope_problem_reports
+  where id='00000000-0000-4000-8000-000000000224';
+  if v_count <> 1 then
+    raise exception 'A permanent non-anonymous admin must be able to read a problem report';
+  end if;
+  update public.bioscope_problem_reports
+  set status='resolved',admin_note='RLS-test bevestigd',resolved_at=now(),updated_at=now()
+  where id='00000000-0000-4000-8000-000000000224';
+  get diagnostics v_rows = row_count;
+  if v_rows <> 1 then
+    raise exception 'A permanent non-anonymous admin must be able to update report workflow fields';
+  end if;
+  select description into v_description from public.bioscope_problem_reports
+  where id='00000000-0000-4000-8000-000000000224';
+  if v_description <> 'Local RLS authorization fixture' then
+    raise exception 'Admin workflow permissions unexpectedly changed the report content';
+  end if;
+end;
+$admin_report_access$;
+reset role;
+
+delete from public.bioscope_problem_reports
+where id='00000000-0000-4000-8000-000000000224';
+
+do $
 declare
   v_reports regclass := 'public.bioscope_problem_reports'::regclass;
   v_attempts regclass := 'bioscope_private.problem_report_attempts'::regclass;
