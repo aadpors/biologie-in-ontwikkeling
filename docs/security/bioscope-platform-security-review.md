@@ -5,7 +5,7 @@
 
 ## Scope en uitgangspunt
 
-Deze review behandelt de meldfunctie en de relevante Supabase-toegangsbeveiliging die bij de controle naar voren kwam. Zij is geen volledige penetratietest van alle BioScope-functies. De meldfunctie blijft uit productie totdat de releasevoorwaarden hieronder zijn afgetekend.
+Deze technische review behandelt de meldfunctie, relevante Supabase-toegangsbeveiliging, de bestaande examen-upload Edge Function en geselecteerde browser-renderpaden. Het is geen volledige penetratietest, broncode-audit van iedere pagina of juridische AVG-beoordeling. De nieuwe functionaliteit blijft buiten productie totdat de releasevoorwaarden hieronder zijn afgetekend.
 
 ## Bevindingen en maatregelen
 
@@ -56,6 +56,38 @@ De databaseclaim voorkomt dat hetzelfde leerlingbericht meerdere e-mails kan tri
 
 Deze functie is niet in het gehoste Supabase-project gedeployed. De e-mailnotificatie blijft dus een preview-codepad.
 
+### 8. Bestaande examen-upload Edge Function
+
+De read-only inventarisatie van het Supabase-project laat zien dat `inventory-exam-upload` actief is (versie 4) en dat Supabase JWT-verificatie voor deze functie vereist. De deployed bundel kon via de Supabase-beheerinterface niet worden opgehaald: de API retourneerde een interne fout. De precieze live broncode en hash kunnen daarom niet met de repository worden vergeleken. De onderstaande codebevindingen gelden voor de repositoryversie die in deze reviewbranch stond, niet als bewezen beschrijving van de live bundle.
+
+In die repositoryversie:
+- was CORS ingesteld op `*`;
+- werd JSON gelezen zonder expliciete bodylimiet;
+- werd ZIP-inhoud volledig met `unzipSync` in geheugen uitgepakt voordat de limiet op de uitgepakte omvang werd gecontroleerd;
+- stond een limiet van 1 GB voor uitgepakte bestanden, terwijl een Supabase Edge Function-worker een veel lagere geheugenlimiet heeft;
+- ontbrak een atomische claim op de verwerkingsstatus, waardoor meerdere verzoeken dezelfde job gelijktijdig konden verwerken;
+- ontbrak een limiet op het aantal PDF-pagina's.
+
+De productie-database bevatte tijdens de read-only controle 28 historische uploadjobs. Alle 28 waren PDF's; er waren geen ZIP-jobs. De grootste geregistreerde PDF was 6.818.994 bytes (circa 6,5 MiB); het 95e percentiel was circa 6,1 MiB. De meest recente job dateerde van 17 november 2026.
+
+De previewbranch bevat nu een aangescherpte versie:
+- exacte allowlist voor de BioScope-productie-origin, met localhost uitsluitend in een niet-gehoste ontwikkelruntime;
+- JSON-streamlimiet van 8 KiB, UUID-validatie van de job-ID en permanente admincontrole;
+- PDF-limiet 16 MiB, maximaal 250 pagina's en maximaal 2 miljoen tekens aan uitleesbare tekst;
+- controle dat de gedownloade bestandsgrootte overeenkomt met de geregistreerde grootte;
+- atomische statusclaim, zodat alleen één verzoek een job van `uploaded` of `failed` naar `processing` kan zetten;
+- generieke foutmeldingen en no-store/nosniff/no-referrer-headers;
+- Supabase-JS SDK vastgezet op versie 2.121.0;
+- ZIP-inventarisatie tijdelijk uitgeschakeld. Deze wordt pas opnieuw ingeschakeld nadat streamingdecompressie met harde grenzen op gecomprimeerde én uitgepakte bytes en een test op zip-bombs is geïmplementeerd.
+
+De 16 MiB-grens ligt boven alle 28 historische PDF-uploads, maar is een nieuwe functionele limiet die vóór vrijgave moet worden beoordeeld. De ZIP-uitzetting is bewust een tijdelijke beperking in de preview. De oorspronkelijke Storage-bucketconfiguratie stond ZIP-bestanden nog toe tot 500 MiB; dat maakt het extra belangrijk dat de live functie de ZIP-inventarisatie daadwerkelijk weigert totdat veilige verwerking is uitgerold.
+
+**Vrijgaveblokkade:** de actuele deployed bundel van `inventory-exam-upload` moet eerst via een betrouwbare route worden opgehaald en met de repository worden vergeleken. Daarna moet de aangescherpte functie apart worden gereviewd en pas na expliciete toestemming worden gedeployed. De nieuwe code in deze PR heeft de actieve functie in productie niet gewijzigd. De lokale configuratie houdt `verify_jwt=true`.
+
+### 9. Browser-output en XSS
+
+In `bibliotheek.html` werden velden uit de publicatiedataset eerder rechtstreeks in `innerHTML` en linkattributen geplaatst. Dit vormde een potentiële stored-XSS-route wanneer een publicatieveld of URL later onbetrouwbare inhoud zou bevatten; er is tijdens deze review geen exploit vastgesteld. In de previewbranch worden weergegeven tekstvelden HTML-geëscapet en externe bron-/PDF-/DOI-links uitsluitend als HTTPS geaccepteerd. Er zijn regressietests toegevoegd voor kwaadaardige HTML, onveilige URL-schema's en de dynamische kaartvelden. De nieuwe tests moeten nog op de actuele PR-commit slagen.
+
 ## Releasevoorwaarden
 
 1. Privacyverantwoordelijke bevestigt controller, doelen, grondslagen, retenties en contactgegevens.
@@ -98,7 +130,7 @@ Dit is beperkt tot de meldingeninbox. Het is geen algemene AAL2-verplichting voo
 ### 7. Browser and Edge Function dependencies; supply-chain scope
 
 - Browser pages load the pinned Supabase JavaScript client `@supabase/supabase-js@2.121.0` from jsDelivr.
-- All five Supabase Edge Functions use the same pinned package version through Deno's `npm:` import: `@supabase/supabase-js@2.121.0`.
+- The five prepared account, report and teacher-notification Edge Functions use `@supabase/supabase-js@2.121.0`; the preview version of `inventory-exam-upload` is pinned to the same version. This describes the repository branch, not the unreadable deployed v4 bundle.
 - The admin page calls the public GitHub API for public repository/workflow metadata.
 - The BioScope shell stylesheet loads DM Sans, Manrope and DM Mono from Google Fonts.
 - These external services receive normal request metadata such as IP address and browser information. This data flow is listed in the draft privacy statement; BioScope does not intentionally send learner answers or account passwords to the font or CDN providers.
