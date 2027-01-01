@@ -42,6 +42,8 @@ begin
      where jobname = 'bioscope-problem-report-cron-history-cleanup'
        and schedule = '15 3 * * *'
        and command ilike '%delete from cron.job_run_details%'
+       and command ilike '%using cron.job%'
+       and command ilike '%scheduled.jobname in%'
        and command ilike '%interval ''7 days''%'
   ) then
     raise exception 'Cron job history must be limited to seven days';
