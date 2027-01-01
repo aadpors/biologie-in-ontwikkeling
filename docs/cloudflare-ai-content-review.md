@@ -391,3 +391,44 @@ De prioriteitsdetectie loopt na een geslaagde Examenverwerker-publicatie en bij 
 - De primaire Gemma-retrievalkeuzelijst bevat maximaal 50 officiële CE-2028-specificaties in plaats van 30. De keuzes blijven uitsluitend afkomstig uit de juiste havo- of vwo-syllabusversie.
 - Prompt v15 heropent uit v14 uitsluitend deze technische dekkingsfouten: `clef_verifier_image_limit_exceeded`, `selection_trace_shortlist_candidate_not_in_longlist` en `selection_trace_final_not_in_longlist`. Zodra een record daarnaast een inhoudelijke onzekerheid, lage confidence, modelverschil of onbekende code bevat, blijft het terminaal voor automatische herbeoordeling.
 - Deze wijzigingen veranderen geen inhoudelijke confidence-drempels, exacte reviewer-overeenstemming, officiële CvTE-bronvereisten, BiNaS-privébeleid of menselijke publicatiegoedkeuring.
+
+## Cloudflare-runcontrole — 1 januari 2027, namiddag en avond
+
+De runs van deze dag zijn op resultaatniveau gecontroleerd; een groene GitHub Actions-status betekent niet automatisch dat een syllabusreview is geslaagd.
+
+### Run #102 — 17:39–17:42 CET
+
+- 16 syllabusvragen geselecteerd en 16 primaire Gemma-resultaten opgeslagen.
+- 0 `machine_verified`; alle 16 resultaten werden `control_required`. Geen van deze 16 bereikte de onafhankelijke Clef-verifier.
+- Oorzaak van de gezamenlijke technische afwijzing: `buildSyllabusCandidateLonglist` mocht 50 officiële kandidaten leveren, maar `validateSyllabusResult` had nog een harde grens van 30. Daardoor werd iedere longlist van 50 ten onrechte afgewezen met `selection_trace_longlist_invalid`.
+- De vergelijking van de rubricering vóór en na deze run bevestigt dat de inhoudelijke velden van de 16 bestaande syllabus-koppelingen niet zijn gewijzigd. Voor twee eerder complete detailreviews is alleen de revalidatiestatus teruggezet naar `detail_review_pending_control_required`; de eindterm-, concept- en specificatiecodes zijn gelijk gebleven.
+- De foutieve validatorgrens is hersteld in [PR #228](https://github.com/aadpors/biologie-in-ontwikkeling/pull/228). De validator gebruikt nu de centrale limiet van 50 en behoudt de overige controles.
+
+De volgende 11 records hadden uitsluitend deze fout, met een intacte longlist van 50 unieke, oplopend gerangschikte kandidaten en een volledige shortlist:
+- havo 2022 tijdvak 3: Q05, Q06, Q07, Q24, Q25, Q26, Q28 en Q31;
+- havo 2023 tijdvak 1: Q06, Q10 en Q11.
+
+De overige vijf — havo 2022 tijdvak 3 Q27, Q32 en Q39; havo 2023 tijdvak 1 Q07 en Q08 — bevatten daarnaast selectie- of taxonomyfouten en blijven handmatig geblokkeerd.
+
+[PR #229](https://github.com/aadpors/biologie-in-ontwikkeling/pull/229) voegt een eenmalige, strikt begrensde herstart toe voor uitsluitend de 11 zuivere overflowgevallen. De controle vereist de opgeslagen runner-longlist, 50 unieke opeenvolgend gerangschikte verwijzingen, een valide shortlist van 2–5 kandidaten en de opname van de definitieve keuze in die shortlist. Gemengde fouten blijven terminal. Deze PR start zelf geen Cloudflare-aanroep en keurt niets goed.
+
+### Run #103 — 20:05 CET
+
+- 15 vragen geselecteerd; de eerste modelaanroep werd door Cloudflare geweigerd wegens de werkelijke dagelijkse Workers AI Free-toewijzing van 10.000 Neurons.
+- `stoppedReason = cloudflare_free_quota_or_capacity`; 0 geldige reviewresultaten en 0 toegepaste wijzigingen.
+- De weigering betrof `havo-2023-t1-q18`; er is geen betaalde fallback of upgrade gebruikt.
+- De bestaande quiet period van 90 minuten liep tot 21:35:54 CET.
+
+### Run #104 — 21:12 CET
+
+- 15 vragen geselecteerd, maar 0 modelresultaten.
+- De runner stopte vooraf met `cloudflare_quota_cooldown`, omdat de quiet period na de echte quotaweigering nog liep.
+- Alleen de metadata-/modelpreflight is uitgevoerd; er is geen modelinferentie gedaan en er zijn geen reviewresultaten of usagewaarden gewijzigd.
+
+### Stand na run #104
+
+- De ledger bevat 25 resultaten met een reviewtijd op 1 januari: 1 `machine_verified` en 24 `control_required`. De enige `machine_verified` kwam uit de eerdere ochtendrun, niet uit run #102.
+- Alle 1.189 bronbundels blijven `pending`; 0 zijn formeel goedgekeurd of beschikbaar voor leerlingen.
+- De Cloudflare-worker blijft uitsluitend op de syllabusfase (fase 1). De BiNaS-lane en de koppelingen met beide bibliotheken blijven buiten de actieve verwerking.
+- Een `machine_verified`-status is een interne dubbele modelcontrole, geen menselijke eindgoedkeuring of vrijgave voor leerlingen.
+
