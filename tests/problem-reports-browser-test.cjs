@@ -72,6 +72,8 @@ const fs = require("node:fs");
     assert.match(await page.locator(".bs-problem-status").innerText(), /kies eerst een categorie/i);
     assert.equal(await page.evaluate(() => window.__problemReportWrites?.length || 0), 0);
     await page.locator("#bs-problem-category").selectOption("technical_issue");
+    assert.equal(await page.locator(".bs-problem-status").innerText(), "",
+      "De ontbrekende-categorie-fout moet verdwijnen zodra de categorie is gekozen.");
     await page.locator("#bs-problem-description").fill("De bronlink opent niet wanneer ik erop klik.");
     await page.waitForFunction(() => !document.querySelector(".bs-problem-submit").disabled);
     await page.screenshot({ path: "artifacts/problem-report-page-form.png", fullPage: true });
