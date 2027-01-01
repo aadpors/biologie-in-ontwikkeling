@@ -827,7 +827,7 @@ test("question-level context selection blocks automated review when fragment met
     contentType: "image/png"
   }));
   const result = collectQuestionImages({
-    context: { fragments: [{ id: "unrecognised-fragment", order: 1, pageNumber: 1 }] },
+    context: { fragments: [{ id: "fragment-1797839386949-65", order: 1, pageNumber: 1 }] },
     contextImages: images
   }, { questionNumber: 1, officialAssessment: { answerText: "Een volledig correctievoorschrift voor de vraag." }, questionImages: [] }, 8, {
     sourceCommit: commit
@@ -887,7 +887,7 @@ test("context fragment metadata is strictly scoped to fragments introduced by th
     context: {
       fragments: [
         { id: "auto-context-before-p12-q22", order: 8, pageNumber: 12 },
-        { id: "fragment-manually-selected-p12", order: 9, pageNumber: 12, questionNumbers: [24, 27, 28] },
+        { id: "fragment-1797839386949-65", order: 9, pageNumber: 12, questionNumbers: [24, 27, 28] },
         { id: "auto-context-before-p13-q25", order: 10, pageNumber: 13 }
       ]
     }
