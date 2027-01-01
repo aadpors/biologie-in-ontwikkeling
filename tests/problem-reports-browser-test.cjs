@@ -39,6 +39,14 @@ const fs = require("node:fs");
     await page.goto("http://127.0.0.1:8000/tests/fixtures/problem-reports.html?oefenen=private-access-code", { waitUntil: "networkidle" });
     const stylesheetHref = await page.locator('link[href*="problem-reports.css"]').getAttribute("href");
     assert.match(stylesheetHref, /\/assets\/css\/problem-reports\.css$/);
+    await page.evaluate(() => {
+      const unrelated = document.createElement("article");
+      unrelated.className = "question-item";
+      unrelated.dataset.questionId = "practice-set-custom-question";
+      document.body.append(unrelated);
+    });
+    assert.equal(await page.locator(".bs-problem-question-trigger").count(), 1,
+      "Alleen officiële havo/vwo-examenvragen krijgen een vraagmeldknop.");
 
     await page.getByRole("button", { name: "Meld een probleem", exact: true }).click();
     assert.equal(await page.locator(".bs-problem-dialog").isVisible(), true);
@@ -107,6 +115,7 @@ const fs = require("node:fs");
       "page-level reporting and dialog",
       "mandatory category selection",
       "Escape closes dialog and resets Turnstile token",
+      "question-level reporting only for official exam IDs",
       "question-level reporting and exam metadata",
       "Turnstile widget action and one-use token reset",
       "URL query/access-code exclusion",
