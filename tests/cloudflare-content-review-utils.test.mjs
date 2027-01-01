@@ -38,6 +38,7 @@ import {
   parseClefSyllabusDecision,
   validateReviewerAttestation,
   reviewerAssessmentMatchesPrimary,
+  validateSyllabusVerifierImageBatches,
   reviewPrompts,
   validateCloudflareModelCatalog,
   validateCloudflareModelSchema
@@ -752,6 +753,84 @@ test("verifier image batches include every image and repeat question and answer 
   ], 4);
   assert.equal(invalid.valid, false);
   assert.equal(invalid.reason, "clef_verifier_non_context_image_limit_exceeded");
+});
+
+test("apply-time verifier batch audit requires every independent decision and complete image coverage", () => {
+  const questionId = "havo-2024-t1-q01";
+  const sourceFingerprint = "a".repeat(64);
+  const primary = {
+    questionId,
+    sourceFingerprint,
+    status: "ready",
+    uncertainties: [],
+    current: {
+      endterm_code: "P3",
+      endterm_label: "P3 · Interactie in ecosystemen",
+      concept_code: "P3.2 Duurzame ontwikkeling",
+      specification_ref: "P3.2, specificatie 1",
+      mastery_level: "verklaren",
+      mastery_verb: "Beoordelen",
+      additional_matches: []
+    }
+  };
+  const makeReviewer = () => ({
+    questionId,
+    sourceFingerprint,
+    verdict: "pass",
+    issues: [],
+    rationale: "Onafhankelijke controle op de officiële specificatie, broninhoud en antwoordmodel is afgerond.",
+    checks: {
+      source_content: true,
+      taxonomy_or_table_index: true,
+      official_answer_alignment: true,
+      policy_and_uncertainty: true
+    },
+    assessment: {
+      status: "ready",
+      current: { ...primary.current },
+      additional_matches: [],
+      uncertainties: []
+    }
+  });
+  const usage = { inputTokens: 14000, outputTokens: 0, estimatedNeurons: 310 };
+  const item = {
+    questionId,
+    sourceFingerprint,
+    imageCount: 6,
+    primary,
+    reviewerImageBatches: [
+      { batch: 1, imageIndexes: [1, 2, 3, 4], valid: true, errors: [], usage, reviewer: makeReviewer() },
+      { batch: 2, imageIndexes: [2, 4, 5, 6], valid: true, errors: [], usage, reviewer: makeReviewer() }
+    ]
+  };
+  assert.equal(validateSyllabusVerifierImageBatches(item), true);
+
+  const missingImage = structuredClone(item);
+  missingImage.reviewerImageBatches[1].imageIndexes = [2, 4, 5];
+  assert.equal(validateSyllabusVerifierImageBatches(missingImage), false,
+    "Every original image index must be covered by at least one passing verifier batch.");
+
+  const badIndependentDecision = structuredClone(item);
+  badIndependentDecision.reviewerImageBatches[1].reviewer.assessment.current.concept_code = "P3.1 Voedselrelatie";
+  assert.equal(validateSyllabusVerifierImageBatches(badIndependentDecision), false,
+    "Every independent batch decision must exactly match the fingerprint-bound primary mapping.");
+
+  const oversizedBatch = structuredClone(item);
+  oversizedBatch.reviewerImageBatches[0].imageIndexes.push(5);
+  assert.equal(validateSyllabusVerifierImageBatches(oversizedBatch), false);
+
+  const missingUsage = structuredClone(item);
+  missingUsage.reviewerImageBatches[1].usage = null;
+  assert.equal(validateSyllabusVerifierImageBatches(missingUsage), false);
+
+  const emptyImageSet = {
+    ...item,
+    imageCount: 0,
+    reviewerImageBatches: [{
+      batch: 1, imageIndexes: [], valid: true, errors: [], usage, reviewer: makeReviewer()
+    }]
+  };
+  assert.equal(validateSyllabusVerifierImageBatches(emptyImageSet), true);
 });
 
 test("image selection only allows the repository's raw GitHub images and deduplicates", () => {
