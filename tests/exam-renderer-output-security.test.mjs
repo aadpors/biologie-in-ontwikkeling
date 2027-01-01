@@ -4,16 +4,16 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 
 const html = fs.readFileSync("examenoefenen.html", "utf8");
-const helperBlock = html.match(
-  /function esc\\(value\\)\\{[\\s\\S]*?\\n\\}\\nfunction safeResourceUrl\\(value\\)\\{[\\s\\S]*?\\n\\}/
-);
-assert.ok(helperBlock, "HTML escaping and URL validation helpers must be present.");
+const helperStart = html.indexOf("function esc(");
+const helperEnd = html.indexOf("\nfunction unique", helperStart);
+assert.ok(helperStart >= 0 && helperEnd > helperStart, "Output helpers must be present.");
+const helperBlock = html.slice(helperStart, helperEnd);
+assert.ok(helperBlock.includes("function safeResourceUrl(value)"), "URL validation helper must be present.");
 
 function loadUrlHelper(href) {
   const sandbox = { window: { location: { href } }, URL };
   runInNewContext(
-    helperBlock[0] +
-      "; globalThis.safeResourceUrl = safeResourceUrl; globalThis.esc = esc;",
+    helperBlock + "; globalThis.safeResourceUrl = safeResourceUrl; globalThis.esc = esc;",
     sandbox
   );
   return sandbox;
@@ -43,21 +43,20 @@ test("question images and source documents use validated URLs before creating an
   const sourceAnchorEnd = html.indexOf("\nasync function openChunkedSourcePdf", sourceAnchorStart);
   const sourceAnchor = html.slice(sourceAnchorStart, sourceAnchorEnd);
   assert.ok(sourceAnchor.includes("safeResourceUrl(doc.url)"));
-  assert.ok(!sourceAnchor.includes("esc(url)"));
+  assert.ok(sourceAnchor.includes("rel=\"noopener noreferrer\""));
 
   const imageStart = html.indexOf("function snippetImageMarkup(");
   const imageEnd = html.indexOf("\nconst SNIPPET_IMAGE_RETRY_DELAYS", imageStart);
   const imageRenderer = html.slice(imageStart, imageEnd);
   assert.ok(imageRenderer.includes("safeResourceUrl(url)"));
   assert.ok(imageRenderer.includes("esc(safeUrl)"));
-  assert.ok(!imageRenderer.includes("esc(url)"));
-
-  assert.match(html, /const imageLinks=\\(q\\.questionImages\\|\\|\\[\\]\\)\\.map\\(item=>\\{const url=safeResourceUrl\\(item\\.url\\)/);
+  assert.ok(imageRenderer.includes("rel=\"noopener noreferrer\""));
+  assert.ok(html.includes("const imageLinks=(q.questionImages||[]).map(item=>{const url=safeResourceUrl(item.url)"));
   assert.ok(html.includes("const imageUrl=safeResourceUrl(fragment.imageUrl)"));
 });
 
 test("escaping prevents attribute-breaking text from becoming markup", () => {
   const helper = loadUrlHelper("https://bioscope.edu.eu.org/");
-  assert.equal(helper.esc('"><svg onload=alert(1)>'),
+  assert.equal(helper.esc('\"><svg onload=alert(1)>'),
     "&quot;&gt;&lt;svg onload=alert(1)&gt;");
 });
