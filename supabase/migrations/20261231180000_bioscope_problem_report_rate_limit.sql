@@ -55,3 +55,28 @@ $bioscope_problem_report_slot$;
 
 revoke all on function public.consume_bioscope_problem_report_slot(text) from public, anon, authenticated;
 grant execute on function public.consume_bioscope_problem_report_slot(text) to service_role;
+
+-- Verwijder tijdelijke verbindingshashes ook wanneer er geen nieuwe meldingen
+-- binnenkomen. De geplande taak bewaart geen ruwe IP-adressen.
+create extension if not exists pg_cron with schema pg_catalog;
+grant usage on schema cron to postgres;
+grant all privileges on all tables in schema cron to postgres;
+
+select cron.schedule(
+  'bioscope-problem-report-attempt-cleanup',
+  '*/5 * * * *',
+  $job$
+    delete from bioscope_private.problem_report_attempts
+     where created_at < now() - interval '24 hours';
+  $job$
+);
+
+-- Houd de historie van de twee housekeeping-jobs begrensd.
+select cron.schedule(
+  'bioscope-problem-report-cron-history-cleanup',
+  '15 3 * * *',
+  $job$
+    delete from cron.job_run_details
+     where end_time < now() - interval '7 days';
+  $job$
+);
