@@ -103,7 +103,7 @@ Onderstaande tekst is uitsluitend een invulconcept. Publiceer hem pas nadat de v
 - [ ] Privacyverklaring aangepast en door de verantwoordelijke goedgekeurd.
 - [ ] Contactpunt en procedure voor privacyverzoeken aangewezen.
 - [ ] Privacy officer heeft de betrokken Supabase- en Cloudflare-verwerkingen, waaronder Turnstile en mogelijke verwerking buiten de EER, expliciet goedgekeurd; pas daarna een echte widget aanmaken voor de definitieve hostnaam en de secret uitsluitend als Supabase Function Secret instellen.
-- [ ] Gehoste test uitgevoerd van Origin, Turnstile-hostname/action en betrouwbaarheid van `CF-Connecting-IP`.
+- [ ] Supabase bevestigt de hosted gateway-/proxyroute voor `CF-Connecting-IP`; een gehoste spoof-test toont aan dat een caller de header niet kan vervalsen. Ook Origin en Turnstile-hostname/action zijn getest.
 - [ ] Beheerdersrechten en database-RLS in de gehoste omgeving gecontroleerd.
 - [ ] Gebruikerspreview opnieuw beoordeeld vóór samenvoegen of publiceren.
 
