@@ -68,7 +68,11 @@ const fs = require("node:fs");
     assert.equal(await page.locator(".bs-problem-submit").isDisabled(), true, "Een verzonden melding mag niet dubbel worden verstuurd.");
     await page.screenshot({ path: "artifacts/problem-report-page-form.png", fullPage: true });
 
-    await page.locator(".bs-problem-close").click();
+    const resetsBeforeEscape = await page.evaluate(() => window.__turnstileResets || 0);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator(".bs-problem-dialog").isVisible(), false, "Escape moet het meldvenster sluiten.");
+    assert.ok(await page.evaluate(() => window.__turnstileResets || 0) > resetsBeforeEscape,
+      "Sluiten met Escape moet de Turnstile-token resetten.");
     await page.locator(".bs-problem-question-trigger").click();
     await page.waitForFunction(() => !document.querySelector(".bs-problem-submit").disabled);
     assert.match(await page.locator(".bs-problem-context").innerText(), /vraag 4/i);
@@ -99,6 +103,8 @@ const fs = require("node:fs");
     assert.deepEqual(errors, [], "JavaScript-fouten: " + errors.join(" | "));
     console.log(JSON.stringify({ result: "PASS", checks: [
       "page-level reporting and dialog",
+      "mandatory category selection",
+      "Escape closes dialog and resets Turnstile token",
       "question-level reporting and exam metadata",
       "Turnstile widget action and one-use token reset",
       "URL query/access-code exclusion",
