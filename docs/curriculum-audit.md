@@ -86,3 +86,11 @@ De huidige syllabus 2027 en het conceptprogramma v2 blijven afzonderlijk beschre
 
 
 Zie ook [de thematische audit van de wetenschappelijke bibliotheek](science-library-audit.md) voor de dekking, nieuwe kaarten en beoordelingsprincipes.
+
+
+## Curriculumkoppelingen – update 1 januari 2027
+
+- **s78:** huidige syllabus 2027 M8 Selectie (havo/vwo CE); conceptprogramma v2 havo B5 en vwo B6 Erfelijkheid en voortbestaan van leven. De relatie betreft erfelijke differentiatie tussen plantpopulaties; het artikel is geen directe demonstratie van alle stappen van natuurlijke selectie.
+- **s79:** huidige syllabus 2027 O1 Stofwisseling (havo/vwo), met fotosynthese en factoren die plantprocessen beïnvloeden; conceptprogramma v2 havo B2 en vwo B3 Cellen en meercellige organismen. Waterlogging zelf is geen afzonderlijk syllabusonderwerp; de koppeling is inhoudelijk en als context/verdieping geformuleerd.
+
+De SLO v2-programma's blijven conceptprogramma's in beproeving; de actuele CvTE-syllabi 2027 zijn afzonderlijk benoemd.
