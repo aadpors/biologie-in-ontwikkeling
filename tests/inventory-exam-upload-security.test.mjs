@@ -6,6 +6,10 @@ const source = fs.readFileSync(
   "supabase/functions/inventory-exam-upload/index.ts",
   "utf8"
 );
+const bucketMigration = fs.readFileSync(
+  "supabase/migrations/20270101230000_restrict_exam_inbox_uploads.sql",
+  "utf8"
+);
 
 test("inventory endpoint has exact production origins and isolates local development", () => {
   assert.match(source, /const PRODUCTION_ORIGINS = new Set\(\[/);
@@ -62,4 +66,11 @@ test("endpoint responses are not cached and internal failures are not returned",
 test("inventory function uses the pinned Supabase JavaScript client", () => {
   assert.match(source, /npm:@supabase\/supabase-js@2\.121\.0/);
   assert.doesNotMatch(source, /supabase-js@2\.49\.1/);
+});
+
+test("exam inbox bucket is private and limited to PDF plus JSON with a 16 MiB ceiling", () => {
+  assert.match(bucketMigration, /public = false/);
+  assert.match(bucketMigration, /file_size_limit = 16777216/);
+  assert.match(bucketMigration, /array\['application\/pdf', 'application\/json'\]/);
+  assert.doesNotMatch(bucketMigration, /application\/zip|application\/x-zip-compressed|application\/octet-stream/);
 });
