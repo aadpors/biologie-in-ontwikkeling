@@ -316,6 +316,7 @@ function attachQuestionButton(card) {
   const footer = element("div", "bs-problem-question-footer");
   const button = element("button", "bs-problem-question-trigger", "Probleem melden");
   const questionId = card.dataset.questionId || "";
+  if (!/^(havo|vwo)-20\d{2}-t[1-3]-q\d{1,2}$/i.test(questionId)) return;
   const match = questionId.match(/-q(\d{1,2})$/i);
   button.type = "button";
   button.setAttribute("aria-haspopup", "dialog");
