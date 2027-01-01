@@ -98,7 +98,15 @@ create policy "Problem reports require AAL2 for reading"
   as restrictive
   for select
   to authenticated
-  using ((select auth.jwt()) ->> 'aal' = 'aal2');
+  using (
+    (select auth.jwt()) ->> 'aal' = 'aal2'
+    and exists (
+      select 1
+      from auth.mfa_factors factor
+      where factor.user_id = (select auth.uid())
+        and factor.status = 'verified'
+    )
+  );
 
 drop policy if exists "Problem reports require AAL2 for updates" on public.bioscope_problem_reports;
 create policy "Problem reports require AAL2 for updates"
@@ -106,8 +114,24 @@ create policy "Problem reports require AAL2 for updates"
   as restrictive
   for update
   to authenticated
-  using ((select auth.jwt()) ->> 'aal' = 'aal2')
-  with check ((select auth.jwt()) ->> 'aal' = 'aal2');
+  using (
+    (select auth.jwt()) ->> 'aal' = 'aal2'
+    and exists (
+      select 1
+      from auth.mfa_factors factor
+      where factor.user_id = (select auth.uid())
+        and factor.status = 'verified'
+    )
+  )
+  with check (
+    (select auth.jwt()) ->> 'aal' = 'aal2'
+    and exists (
+      select 1
+      from auth.mfa_factors factor
+      where factor.user_id = (select auth.uid())
+        and factor.status = 'verified'
+    )
+  );
 
 comment on table public.bioscope_problem_reports is
   'Gebruikersmeldingen voor BioScope. Geen gebruikersidentificatie, leerlingantwoorden, IP-adressen of URL-queryparameters opslaan. Alleen permanente admins mogen lezen en afhandelen.';
