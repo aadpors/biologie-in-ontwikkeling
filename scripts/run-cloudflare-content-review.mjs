@@ -897,10 +897,12 @@ async function main() {
             usage.calls += 1;
             recordMeasuredUsage(usage, "verifier", second.usage);
             reviewerMeasuredUsages.push(second.usage);
-            reviewerImageBatchAudit.push({
+            const batchAudit = {
               batch: batchIndex + 1,
-              imageIndexes: imageBatch.imageIndexes
-            });
+              imageIndexes: imageBatch.imageIndexes,
+              usage: second.usage
+            };
+            reviewerImageBatchAudit.push(batchAudit);
             usage.lastUpdatedAt = new Date().toISOString();
             persistUsage(usagePath, usage);
 
@@ -910,6 +912,9 @@ async function main() {
               primary: resultRecord.primary,
               specificationChoices: batchPrompts.reviewer.specificationChoices
             });
+            batchAudit.valid = independent.valid;
+            batchAudit.errors = independent.errors;
+            batchAudit.reviewer = independent.reviewer;
             verifierEvaluations.push({
               imageIndexes: imageBatch.imageIndexes,
               independent,
@@ -922,7 +927,9 @@ async function main() {
             batch: index + 1,
             imageIndexes: item.imageIndexes,
             valid: item.independent.valid,
-            errors: item.independent.errors
+            errors: item.independent.errors,
+            usage: item.usage,
+            reviewer: item.independent.reviewer
           }));
           settleMeasuredReservation();
 
