@@ -73,7 +73,7 @@ create policy "Permanent BioScope admins can read problem reports"
   to authenticated
   using (
     (select auth.jwt()) -> 'app_metadata' ->> 'role' = 'admin'
-    and coalesce(((select auth.jwt()) ->> 'is_anonymous')::boolean, false) = false
+    and ((select auth.jwt()) ->> 'is_anonymous')::boolean = false
   );
 
 drop policy if exists "Permanent BioScope admins can update problem reports" on public.bioscope_problem_reports;
@@ -83,11 +83,11 @@ create policy "Permanent BioScope admins can update problem reports"
   to authenticated
   using (
     (select auth.jwt()) -> 'app_metadata' ->> 'role' = 'admin'
-    and coalesce(((select auth.jwt()) ->> 'is_anonymous')::boolean, false) = false
+    and ((select auth.jwt()) ->> 'is_anonymous')::boolean = false
   )
   with check (
     (select auth.jwt()) -> 'app_metadata' ->> 'role' = 'admin'
-    and coalesce(((select auth.jwt()) ->> 'is_anonymous')::boolean, false) = false
+    and ((select auth.jwt()) ->> 'is_anonymous')::boolean = false
   );
 
 comment on table public.bioscope_problem_reports is
