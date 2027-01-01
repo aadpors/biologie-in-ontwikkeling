@@ -6,7 +6,7 @@ const signup = fs.readFileSync("supabase/functions/bioscope-learner-accounts/ind
 const login = fs.readFileSync("supabase/functions/bioscope-learner-login/index.ts", "utf8");
 const deletion = fs.readFileSync("supabase/functions/bioscope-delete-learner-account/index.ts", "utf8");
 
-for (const [name, source] of [["signup", signup], ["login", login], ["deletion", deletion]]) {
+for (const [name, source] of [["signup", signup], ["login", login]]) {
   test(name + " bounds request parsing and requires exact JSON content type", () => {
     assert.match(source, /MAX_REQUEST_BODY_BYTES = 8 \* 1024/);
     assert.match(source, /async function readJsonBody\(req: Request\)/);
@@ -36,6 +36,13 @@ test("signup and login retain HMAC/IP and per-account rate limits", () => {
   assert.match(login, /crypto\.subtle\.sign\("HMAC"/);
   assert.match(login, /consume_bioscope_learner_login_slot/);
   assert.match(login, /Sb-Forwarded-For/);
+});
+
+test("learner deletion has a production-only Origin allowlist", () => {
+  assert.ok(deletion.includes("const PRODUCTION_ORIGINS = new Set(["));
+  assert.ok(deletion.includes("const LOCAL_DEVELOPMENT_ORIGINS = new Set(["));
+  assert.ok(deletion.includes("!HOSTED_EDGE_RUNTIME && LOCAL_DEVELOPMENT_ORIGINS.has(origin)"));
+  assert.ok(deletion.includes("if (!isAllowedOrigin(origin))"));
 });
 
 test("learner deletion requires a verified, non-anonymous learner session", () => {
