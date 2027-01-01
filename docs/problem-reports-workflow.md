@@ -50,8 +50,8 @@ Zolang één van deze configuratiegegevens ontbreekt, weigert de Edge Function d
 
 ## Aanvullende vrijgavevoorwaarden
 
-- Bepaal vóór publieke activering een bewaartermijn voor de meldingsinhoud en voer die termijn ook technisch uit. De huidige beheerinbox heeft geen verwijderactie of automatische opschoning voor meldingen; afgehandelde meldingen blijven dus in de tabel staan totdat ze via een bevoegde databasebeheerhandeling worden verwijderd. De conceptmigratie voegt wel een onafhankelijke opschoontaak toe voor HMAC-hashes ouder dan 24 uur.
-- Werk vóór activering de privacyverklaring bij. Beschrijf daarin de gegevens in de melding, het doel, de beperkte beheerderstoegang, de bewaartermijn en de tijdelijke HMAC-hash voor misbruikbeperking. De invoer waarschuwt gebruikers om geen persoonsgegevens te vermelden, maar kan dat niet technisch afdwingen.
+- Laat vóór publieke activering de voorsteltermijn van 180 dagen voor meldinginhoud goedkeuren of aanpassen. De automatische verwijdertaak staat in de conceptmigratie, maar draait pas nadat die migratie bewust op een omgeving is toegepast. De HMAC-hashes worden onafhankelijk elke vijf minuten na 24 uur verwijderd.
+- Werk vóór activering de algemene privacyverklaring bij en laat deze goedkeuren. Er staat nu een conceptpagina privacyverklaring.html met placeholders en noindex; beschrijf daarin de gegevens in de melding, het doel, de beperkte beheerderstoegang, de goedgekeurde bewaartermijn en de tijdelijke HMAC-hash voor misbruikbeperking. De invoer waarschuwt gebruikers om geen persoonsgegevens te vermelden, maar kan dat niet technisch afdwingen.
 - Controleer bij de eerste gehoste test dat `CF-Connecting-IP` niet door een aanroeper kan worden vervalst. De lokale CI draait zonder de publieke Supabase/Cloudflare-ingangslaag en bewijst die netwerk-eigenschap dus niet.
 
 ## Privacyreview
