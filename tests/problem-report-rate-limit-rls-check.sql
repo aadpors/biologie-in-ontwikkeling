@@ -9,12 +9,14 @@ insert into public.bioscope_problem_reports (
   '/examenoefenen.html','BioScope test','page'
 );
 
-if not has_table_privilege('anon','public.bioscope_problem_reports','SELECT')
-   and not has_table_privilege('anon','public.bioscope_problem_reports','UPDATE') then
-  -- Anonymous browser role has no direct table access.
-else
-  raise exception 'anon must not have direct report table read or update privileges';
-end if;
+do $anon_report_access$
+begin
+  if has_table_privilege('anon','public.bioscope_problem_reports','SELECT')
+     or has_table_privilege('anon','public.bioscope_problem_reports','UPDATE') then
+    raise exception 'anon must not have direct report table read or update privileges';
+  end if;
+end;
+$anon_report_access$;
 
 set role authenticated;
 select set_config('request.jwt.claim.sub','33333333-3333-4333-8333-333333333333',false);
@@ -133,4 +135,4 @@ begin
     raise exception 'Cron job history must be limited to seven days';
   end if;
 end
-$$;
+$report_rate_limit_check$;
