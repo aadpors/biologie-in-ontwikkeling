@@ -12,7 +12,7 @@ for (const [name, source] of [["signup", signup], ["login", login]]) {
     assert.match(source, /async function readJsonBody\(req: Request\)/);
     assert.match(source, /req\.body\.getReader\(\)/);
     assert.match(source, /total > MAX_REQUEST_BODY_BYTES/);
-    assert.match(source, /application\\\/json/);
+    assert.ok(source.includes("application" + String.fromCharCode(92) + "/json"));
     assert.match(source, /await readJsonBody\(req\)/);
     assert.doesNotMatch(source, /await req\.json\(\)/);
     assert.match(source, /error instanceof RequestBodyError/);
