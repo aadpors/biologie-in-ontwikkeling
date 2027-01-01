@@ -1402,6 +1402,30 @@ test("syllabus selection-trace validator accepts the configured 50-candidate lon
     };
   };
 
+  const syllabusResult = {
+    status: "ready",
+    questionId: question.questionId,
+    sourceFingerprint: question.sourceFingerprint,
+    selection_trace: {
+      shortlist: [{
+        specification_ref: "P3.2, specificatie 1",
+        rationale: "Deze officiële specificatie sluit rechtstreeks aan op de gevraagde beoordeling van voedselproductie."
+      }]
+    },
+    current: {
+      endterm_code: "P3",
+      endterm_label: "P3 · Interactie in ecosystemen",
+      concept_code: "P3.2 Duurzame ontwikkeling",
+      rationale: "De vraag vraagt om een inhoudelijke afweging van duurzame productie.",
+      specification_ref: "P3.2, specificatie 1",
+      mastery_level: "beargumenteren",
+      mastery_verb: "Beoordelen",
+      evidence: "De vraag en het correctievoorschrift vragen expliciet om een duurzaamheidsargument.",
+      additional_matches: []
+    },
+    uncertainties: []
+  };
+
   const limit = REVIEW_LIMITS.maxSyllabusSpecificationCandidates;
   assert.equal(limit, 50, "The generator's configured syllabus shortlist limit is 50.");
 
@@ -1410,7 +1434,7 @@ test("syllabus selection-trace validator accepts the configured 50-candidate lon
     .filter(choice => choice.mastery_pair);
   assert.equal(choicesAtLimit.length, limit);
 
-  const accepted = validateSyllabusResult(result, {
+  const accepted = validateSyllabusResult(syllabusResult, {
     question,
     taxonomy: exactlyAtLimit.taxonomy,
     level: "havo",
@@ -1427,7 +1451,7 @@ test("syllabus selection-trace validator accepts the configured 50-candidate lon
     .filter(choice => choice.mastery_pair);
   assert.equal(choicesOverLimit.length, limit + 1);
 
-  const rejected = validateSyllabusResult(result, {
+  const rejected = validateSyllabusResult(syllabusResult, {
     question,
     taxonomy: overLimit.taxonomy,
     level: "havo",
