@@ -16,7 +16,7 @@ De tabel `public.bioscope_problem_reports` is de centrale inbox voor inhoudelijk
 
 - Bezoekers kunnen alleen via de publieke Edge Function een melding indienen nadat de Turnstile-token server-side is goedgekeurd. De browser heeft geen rechtstreeks INSERT-recht op de meldingentabel.
 - Alleen een permanente BioScope-admin met server-beheerde `app_metadata.role=admin` mag meldingen lezen en bijwerken.
-- De meldingstabel slaat geen leerlingnaam, e-mailadres, account-ID, onversleuteld IP-adres, apparaat-ID, browser-user-agent, leerlingantwoord, chatbericht of URL-query/hash op. Voor de tijdelijke snelheidslimiet wordt apart een HMAC-hash van het door Cloudflare aangeleverde IP-adres bewaard; deze wordt na 24 uur bij de volgende inzending opgeschoond.
+- De meldingstabel slaat geen leerlingnaam, e-mailadres, account-ID, onversleuteld IP-adres, apparaat-ID, browser-user-agent, leerlingantwoord, chatbericht of URL-query/hash op. Voor de tijdelijke snelheidslimiet wordt apart een HMAC-hash van het door Cloudflare aangeleverde IP-adres bewaard. De conceptmigratie plant onafhankelijke verwijdering van hashes ouder dan 24 uur elke vijf minuten; de bestaande limiter ruimt ze ook op bij een volgende geverifieerde inzending. De geplande taak is pas actief nadat de migratie is toegepast.
 - Bij oefensets wordt alleen het pad van de pagina opgeslagen; toegangscodes en andere queryparameters worden uitgesloten.
 - De meldfunctie ondersteunt geen bestanden of screenshots. Vraag melders geen persoonsgegevens in het vrije tekstveld op te nemen.
 
