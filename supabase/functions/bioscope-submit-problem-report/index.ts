@@ -59,8 +59,10 @@ function json(body, status = 200, origin = "") {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
-      "content-type": "application/json",
+      "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
       "access-control-allow-origin": allowedOrigin,
       "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
       "access-control-allow-methods": "POST, OPTIONS",
@@ -156,9 +158,16 @@ async function readJsonBody(req) {
 }
 
 async function hashIp(ip) {
+  // Domain-separate the limiter key from the Supabase API credential. This avoids
+  // using the API key itself directly as an HMAC key for application identifiers.
+  const keyContext = "bioscope:problem-reports:ip-rate-limit:v1\\n";
+  const keyMaterial = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(keyContext + SECRET_API_KEY)
+  );
   const key = await crypto.subtle.importKey(
     "raw",
-    new TextEncoder().encode(SECRET_API_KEY),
+    keyMaterial,
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign"]
@@ -206,7 +215,8 @@ Deno.serve(async req => {
   }
   if (!isAllowedOrigin(origin)) return json({ error: "Origin niet toegestaan." }, 403, origin);
   if (req.method !== "POST") return json({ error: "Gebruik POST." }, 405, origin);
-  if (!(req.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
+  const requestContentType = (req.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+  if (requestContentType !== "application/json") {
     return json({ error: "Verstuur de melding als JSON." }, 415, origin);
   }
 
