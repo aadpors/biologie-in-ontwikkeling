@@ -156,3 +156,10 @@ Onderstaande tekst is uitsluitend een invulconcept. Publiceer hem pas nadat de v
 Er is een aparte gebruikersgerichte conceptpagina aangemaakt: [privacyverklaring.html](../privacyverklaring.html). Deze pagina is gemarkeerd als concept, bevat noindex en placeholders voor verantwoordelijke, grondslagen, bewaartermijnen en contactgegevens. Zij beschrijft ook de bestaande leerling- en docentverwerkingen en onderscheidt deze van functies die alleen in de ontwikkelbranch bestaan. De pagina mag niet als definitief worden gepubliceerd voordat de verantwoordelijke alle placeholders heeft ingevuld en de tekst heeft goedgekeurd.
 
 De algemene beveiligingsbevindingen staan in [de BioScope-platformbeveiligingsreview](security/bioscope-platform-security-review.md). Die review maakt onderscheid tussen bewust beperkte SECURITY DEFINER-docent-RPC's, private tabellen zonder clientprivileges en de nog niet bewezen betrouwbaarheid van CF-Connecting-IP via de Supabase-hosted gateway.
+
+
+## 10. Extra authenticatie voor de meldingeninbox
+
+De meldingen kunnen vrije tekst bevatten die mogelijk onbedoeld persoonsgegevens bevat. Daarom is de toegang niet alleen gebaseerd op de permanente adminrol. De database vereist aanvullend AAL2 (een geverifieerde tweede factor) via een restrictive RLS-policy. De beheerinterface ondersteunt TOTP met een authenticator-app: een beheerder zonder factor kan die eerst instellen; een beheerder met een bestaande factor moet een nieuwe code verifiëren. De tweede factor wordt bij Supabase Auth geregistreerd; BioScope slaat de TOTP-secret niet op in de eigen database en logt deze niet.
+
+Deze maatregel geldt alleen voor de meldingeninbox; andere onderdelen van de bestaande beheeromgeving vallen niet automatisch onder deze aanvullende AAL2-policy. De Supabase Auth MFA-configuratie en lokale browser-/RLS-tests moeten vóór productieactivering worden geverifieerd.
