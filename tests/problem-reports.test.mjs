@@ -27,15 +27,15 @@ test("problem report storage is readable only by admins and writable only by the
 });
 
 test("local development origins are rejected by the hosted Edge Function", () => {
-  const productionOrigins = edge.match(/const PRODUCTION_ORIGINS = new Set\\(\\[([\\s\\S]*?)\\]\\);/);
-  assert.ok(productionOrigins, "Production origin allowlist must be explicit.");
-  assert.doesNotMatch(productionOrigins[1], /localhost|127\\.0\\.0\\.1/i,
+  const start = edge.indexOf("const PRODUCTION_ORIGINS = new Set([");
+  const end = edge.indexOf("]);", start);
+  assert.ok(start >= 0 && end > start, "Production origin allowlist must be explicit.");
+  const productionOrigins = edge.slice(start, end);
+  assert.doesNotMatch(productionOrigins, /localhost|127\\.0\\.0\\.1/i,
     "Localhost must never be in the hosted production allowlist.");
-  assert.match(edge,
-    /!HOSTED_EDGE_RUNTIME && LOCAL_DEVELOPMENT_ORIGINS\\.has\\(origin\\)/,
+  assert.ok(edge.includes("!HOSTED_EDGE_RUNTIME && LOCAL_DEVELOPMENT_ORIGINS.has(origin)"),
     "Local development origins may be accepted only outside the hosted runtime.");
 });
-
 test("public feedback does not collect URL query strings or learner data", () => {
   assert.match(reporter, /page_path: location\.pathname/);
   assert.doesNotMatch(reporter, /location\.(?:search|hash|href)/);
