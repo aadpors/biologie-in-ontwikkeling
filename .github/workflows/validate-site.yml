@@ -14,6 +14,7 @@ on:
       - 'tests/inventory-exam-upload-security.test.mjs'
       - 'tests/exam-renderer-output-security.test.mjs'
       - 'tests/learner-request-security.test.mjs'
+      - 'tests/site-analytics-privacy.test.mjs'
       - 'supabase/functions/bioscope-learner-accounts/index.ts'
       - 'supabase/functions/bioscope-learner-login/index.ts'
       - 'supabase/functions/bioscope-delete-learner-account/index.ts'
@@ -222,6 +223,8 @@ jobs:
         run: node --test tests/exam-renderer-output-security.test.mjs
       - name: Test learner endpoint request limits and access controls
         run: node --test tests/learner-request-security.test.mjs
+      - name: Test privacy-first telemetry default
+        run: node --test tests/site-analytics-privacy.test.mjs
       - name: Test contextenbibliotheek indexing and curriculum links
         run: |
           node --check assets/js/contextenbibliotheek.mjs
