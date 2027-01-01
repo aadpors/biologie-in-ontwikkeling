@@ -87,7 +87,7 @@ a{color:var(--green)}
 <section class="panel">
 <h3>Meldingen over een probleem</h3>
 <p>De meldfunctie is op dit moment alleen als concept in de ontwikkelbranch opgenomen en is niet beschikbaar in de productieomgeving. Bij een toekomstige activering kan een melding bestaan uit de categorie, vrije tekst, pagina- en vraaggegevens, status, interne notitie en tijdstippen.</p>
-<p>De meldfunctie vraagt niet om een naam, e-mailadres, leerlingantwoord of bijlage. Vul zelf ook geen namen of andere persoonsgegevens in de vrije tekst in. De technische spambeperking kan tijdelijk een HMAC-hash van het publieke verbindingsadres gebruiken. Het voorstel is deze hash na 24 uur automatisch te verwijderen.</p>
+<p>De meldfunctie vraagt niet om een naam, e-mailadres, leerlingantwoord of bijlage. Vul zelf ook geen namen of andere persoonsgegevens in de vrije tekst in. De technische spambeperking kan tijdelijk een HMAC-gebaseerde, gepseudonimiseerde verbindingsidentifier van het publieke IP-adres gebruiken. Deze identifier is niet hetzelfde als anonieme gegevens en kan, afhankelijk van de context en de mogelijkheid om iemand indirect te onderscheiden, als persoonsgegeven gelden. De ruwe IP-waarde wordt niet in de BioScope-rate-limittabel opgeslagen. Het voorstel is de HMAC-identifier na 24 uur automatisch te verwijderen; deze termijn moet vóór ingebruikname worden goedgekeurd.</p>
 <p>Voor de botcontrole is Cloudflare Turnstile voorzien, maar de productiewidget is nog niet ingericht. De widget kan technische signalen zoals IP-adres, browserinformatie, TLS-fingerprint, sitekey en origin verwerken. De functie wordt pas geactiveerd na een afzonderlijke privacy- en beveiligingsbeoordeling.</p>
 </section>
 
