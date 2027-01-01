@@ -535,6 +535,47 @@ export function reviewerAssessmentMatchesPrimary(lane, primary, verifier) {
 }
 
 /**
+ * Revalidate the independent Clef audit at apply time. A syllabus result is
+ * machine-verifiable only when every image batch has its own passing reviewer
+ * attestation against the exact primary mapping, valid usage metadata and
+ * indexes that collectively cover every source image.
+ */
+export function validateSyllabusVerifierImageBatches(item, {
+  maxImages = REVIEW_LIMITS.maxVerifierImages
+} = {}) {
+  const batches = item?.reviewerImageBatches;
+  const imageCount = Number(item?.imageCount);
+  if (!Array.isArray(batches) || batches.length === 0 ||
+      !Number.isInteger(imageCount) || imageCount < 0 ||
+      !Number.isInteger(maxImages) || maxImages < 1) return false;
+
+  const coveredIndexes = new Set();
+  for (let index = 0; index < batches.length; index += 1) {
+    const batch = batches[index];
+    const indexes = batch?.imageIndexes;
+    const usage = batch?.usage;
+    if (batch?.batch !== index + 1 ||
+        batch?.valid !== true ||
+        !Array.isArray(batch.errors) || batch.errors.length !== 0 ||
+        !Array.isArray(indexes) || indexes.length > maxImages ||
+        new Set(indexes).size !== indexes.length ||
+        indexes.some(value => !Number.isInteger(value) || value < 1 || value > imageCount) ||
+        !usage || !["inputTokens", "outputTokens", "estimatedNeurons"].every(key =>
+          Number.isFinite(usage[key]) && usage[key] >= 0
+        ) ||
+        !validateReviewerAttestation(batch.reviewer, item) ||
+        !reviewerAssessmentMatchesPrimary("syllabus", item.primary, batch.reviewer)) {
+      return false;
+    }
+    for (const imageIndex of indexes) coveredIndexes.add(imageIndex);
+  }
+
+  return coveredIndexes.size === imageCount &&
+    Array.from({ length: imageCount }, (_, index) => index + 1)
+      .every(imageIndex => coveredIndexes.has(imageIndex));
+}
+
+/**
  * Historical control_required review records caused only by malformed or
  * truncated model JSON are temporary transport/output failures, not content
  * decisions. Requeue only when every stored issue is one of the known parser
