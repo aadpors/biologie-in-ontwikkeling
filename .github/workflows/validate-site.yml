@@ -10,6 +10,7 @@ on:
     paths:
       - 'index.html'
       - 'bibliotheek.html'
+      - 'tests/bibliotheek-output-security.test.mjs'
       - 'contextenbibliotheek.html'
       - 'assets/css/bioscope-shell.css'
       - 'assets/site-analytics.js'
@@ -207,6 +208,8 @@ jobs:
         run: |
           node --check assets/problem-reports.js
           node --test tests/problem-reports.test.mjs
+      - name: Test teacher library output encoding and external URLs
+        run: node --test tests/bibliotheek-output-security.test.mjs
       - name: Test contextenbibliotheek indexing and curriculum links
         run: |
           node --check assets/js/contextenbibliotheek.mjs
