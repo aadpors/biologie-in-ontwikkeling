@@ -70,11 +70,13 @@ test("the homepage, student page and teacher publication page inherit the widget
 });
 
 test("the report inbox requires a verified TOTP second factor before the UI is shown", () => {
-  assert.match(admin, /mfa\\.getAuthenticatorAssuranceLevel\\(\\)/);
-  assert.match(admin, /mfa\\.listFactors\\(\\)/);
-  assert.match(admin, /mfa\\.enroll\\(/);
-  assert.match(admin, /mfa\\.challenge\\(/);
-  assert.match(admin, /mfa\\.verify\\(/);
+  assert.ok(admin.includes("supabase.auth.mfa.getAuthenticatorAssuranceLevel()"));
+  assert.ok(admin.includes("supabase.auth.mfa.listFactors()"));
+  assert.ok(admin.includes("supabase.auth.mfa.enroll("));
+  assert.ok(admin.includes("supabase.auth.mfa.challenge("));
+  assert.ok(admin.includes("supabase.auth.mfa.verify("));
+  assert.ok(admin.includes('assurance.data.currentLevel === "aal2" && assurance.data.nextLevel === "aal2"'));
+  assert.ok(admin.includes('assurance.data?.nextLevel !== "aal2"'));
   assert.match(admin, /problem-report-mfa-gate/);
   assert.match(admin, /problem-reports-content/);
 });
