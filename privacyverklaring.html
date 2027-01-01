@@ -144,11 +144,11 @@ a{color:var(--green)}
 
 <h2>7. Hoe beveiligen we gegevens?</h2>
 <ul>
-<li>Toegang tot accounts wordt server-side gecontroleerd.</li>
+<li>Toegang tot accounts wordt server-side gecontroleerd. De beheerderstoegang tot gebruikersmeldingen vereist daarnaast een geverifieerde tweede factor (authenticator-app).</li>
 <li>Databasetabellen met leerling- en beheerinformatie zijn afgeschermd met Row Level Security en beperkte databaseprivileges.</li>
 <li>Een leerling kan alleen de eigen gegevens binnen een oefenset benaderen; een docent alleen de bijbehorende eigen oefensets en deelnemersinformatie.</li>
 <li>Publieke invoerfuncties valideren invoer server-side en gebruiken misbruikbeperking. De nieuwe meldfunctie is nog niet geactiveerd.</li>
-<li>Geheimen en API-sleutels worden niet in publieke browsercode geplaatst.</li>
+<li>Geheimen en API-sleutels worden niet in publieke browsercode geplaatst. De TOTP-authenticatorsleutel voor beheerders wordt door Supabase Auth beheerd en niet in BioScope-tabellen opgeslagen.</li>
 </ul>
 <p class="small">De exacte technische maatregelen worden om veiligheidsredenen niet volledig gepubliceerd. De beveiliging wordt periodiek getest en beoordeeld.</p>
 
