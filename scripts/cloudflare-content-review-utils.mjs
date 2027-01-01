@@ -4,7 +4,7 @@ export const CLOUDFLARE_MODELS = Object.freeze({
   binasVerifier: "@cf/qwen/qwen3.8-27b"
 });
 
-export const CLOUDFLARE_REVIEW_PROMPT_VERSION = 15;
+export const CLOUDFLARE_REVIEW_PROMPT_VERSION = 16;
 export const CLOUDFLARE_SYLLABUS_REVIEW_TOOL_NAME = "submit_syllabus_review";
 
 export const CLOUDFLARE_SYLLABUS_RESPONSE_JSON_SCHEMA = Object.freeze({
@@ -111,15 +111,57 @@ const RETRYABLE_V11_TO_V12_SYLLABUS_ISSUES = new Set([
   "primary_mastery_pair_not_bound_to_specification"
 ]);
 
-export function isRetryableLegacySyllabusPromptMismatch(issues, reviewPromptVersion = 1) {
+export function isRetryableLegacySyllabusPromptMismatch(issues, reviewPromptVersion = 1, selectionTrace = null) {
   const version = Number(reviewPromptVersion == null ? 1 : reviewPromptVersion);
   if (!Number.isSafeInteger(version) || version < 1 ||
       version >= CLOUDFLARE_REVIEW_PROMPT_VERSION ||
       !Array.isArray(issues) || issues.length === 0 ||
       !issues.every(issue => typeof issue === "string")) return false;
 
+  // Prompt v16 fixes the validator's stale 30-item cap. Retry a v15 result
+  // only when the stored runner-generated longlist is exactly the configured
+  // 50 unique, sequentially ranked entries, the primary shortlist is complete
+  // and wholly drawn from that list, and the sole issue is the old cap error.
+  // Any malformed list, missing/duplicate candidate, or other issue remains
+  // terminal for manual control.
+  if (version === 15) {
+    if (issues.length !== 1 || issues[0] !== "selection_trace_longlist_invalid") return false;
+    const longlist = selectionTrace?.longlist;
+    if (!Array.isArray(longlist) || longlist.length !== REVIEW_LIMITS.maxSyllabusSpecificationCandidates) {
+      return false;
+    }
+    const references = [];
+    for (let index = 0; index < longlist.length; index += 1) {
+      const candidate = longlist[index];
+      const reference = candidate?.specification_ref;
+      if (candidate?.rank !== index + 1 ||
+          typeof reference !== "string" ||
+          !reference.trim()) return false;
+      references.push(reference);
+    }
+    const longlistSet = new Set(references);
+    if (longlistSet.size !== references.length) return false;
+
+    const shortlist = selectionTrace?.primaryShortlist;
+    if (!Array.isArray(shortlist) || shortlist.length < 2 || shortlist.length > 5) return false;
+    const shortlistReferences = [];
+    for (const candidate of shortlist) {
+      const reference = candidate?.specification_ref;
+      if (typeof reference !== "string" ||
+          !longlistSet.has(reference) ||
+          String(candidate?.rationale || "").trim().length < 20) return false;
+      shortlistReferences.push(reference);
+    }
+    if (new Set(shortlistReferences).size !== shortlistReferences.length) return false;
+
+    const finalReference = selectionTrace?.primaryFinal?.specification_ref;
+    return typeof finalReference === "string" &&
+      longlistSet.has(finalReference) &&
+      shortlistReferences.includes(finalReference);
+  }
+
   // Prompt v14 fixed the Gemma response contract and trusted source identity.
-  // Prompt v15 expands official retrieval coverage and safely partitions image
+  // Prompt v15 expanded official retrieval coverage and safely partitions image
   // evidence. Only these exact contract/coverage failures are retried; content
   // disagreement and low-confidence findings remain terminal.
   const retryableV12ToV14ContractIssues = new Set([
