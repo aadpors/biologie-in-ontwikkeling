@@ -49,6 +49,7 @@ Fase 4 mag niet parallel aan fase 3 beginnen en wacht op volledige afronding erv
 Deze fase begint pas nadat fase 3 volledig is afgerond.
 
 - Breng de relevante CvTE-syllabusonderdelen biologie havo/vwo 2028 systematisch in verband met de inhoud van de **Contextenbibliotheek** en de **wetenschappelijke bibliotheek**.
+- Deze fase is een systematische audit en harmonisatie van beide bibliotheken. Bestaande CE-/SE-verwijzingen en eerdere syllabuslabels kunnen als uitgangspunt dienen, maar gelden op zichzelf niet als bewijs dat fase 4 is afgerond. Voeg vóór deze fase geen nieuwe grootschalige syllabus-koppelingen toe.
 - Leg per relevante context of wetenschappelijke kaart de passende eindterm, specificatie, concept en eventuele relevante vaardigheid vast, met een korte inhoudelijke onderbouwing.
 - Maak onderscheid tussen een directe syllabusaansluiting, inhoudelijke verdieping en een context die alleen zijdelings relevant is. Presenteer verdieping niet als directe dekking.
 - Houd CE-syllabus, SE-examenprogramma en SLO-kerndoelen als afzonderlijke referentiekaders herkenbaar; haal die niet door elkaar.
