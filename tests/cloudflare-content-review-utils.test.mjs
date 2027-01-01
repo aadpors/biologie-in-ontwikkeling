@@ -17,6 +17,7 @@ import {
   cloudflareModelRequestOptions,
   CLOUDFLARE_NEURON_RATES,
   collectQuestionImages,
+  buildVerifierImageBatches,
   selectQuestionContextFragments,
   scopeQuestionContext,
   estimateNeuronReserve,
@@ -37,6 +38,7 @@ import {
   parseClefSyllabusDecision,
   validateReviewerAttestation,
   reviewerAssessmentMatchesPrimary,
+  validateSyllabusVerifierImageBatches,
   reviewPrompts,
   validateCloudflareModelCatalog,
   validateCloudflareModelSchema
@@ -113,8 +115,24 @@ const reviewTaxonomy = {
   }
 };
 
+test("prompt v15 retries only verifier-image and expanded-retrieval coverage failures from v14", () => {
+  for (const issue of [
+    "clef_verifier_image_limit_exceeded",
+    "selection_trace_shortlist_candidate_not_in_longlist",
+    "selection_trace_final_not_in_longlist"
+  ]) {
+    assert.equal(isRetryableLegacySyllabusPromptMismatch([issue], 14), true, issue);
+  }
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([
+    "clef_verifier_image_limit_exceeded",
+    "clef_specification_confidence_low"
+  ], 14), false, "A substantive confidence problem must not be requeued with a technical failure.");
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["unknown_ce_2028_endterm_code"], 14), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["clef_verifier_image_limit_exceeded"], 15), false);
+});
+
 test("version 12 retries only v11 longlist-contract and primary mastery-binding failures", () => {
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 14);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 15);
   assert.equal(isRetryableLegacySyllabusPromptMismatch([
     "selection_trace_shortlist_candidate_not_in_longlist",
     "selection_trace_final_not_in_longlist"
@@ -449,7 +467,7 @@ test("Gemma returns bounded JSON for independent Clef verification; Qwen remains
     reasoning_effort: "low",
     chat_template_kwargs: { enable_thinking: false }
   });
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 14);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 15);
   assert.throws(() => cloudflareModelRequestOptions("unknown-model"), /Onbekend Cloudflare-model/);
 });
 
@@ -704,6 +722,117 @@ test("invalid reservation settlements are rejected", () => {
   assert.throws(() => settleNeuronReservation({ estimatedNeuronsReserved: 50 }, 100, 10), /Ongeldige Neuron/);
 });
 
+test("verifier image batches include every image and repeat question and answer evidence", () => {
+  const images = [
+    { kind: "context", alt: "Contextfragment 1" },
+    { kind: "question", alt: "Examenopgave 20" },
+    { kind: "context", alt: "Contextfragment 2" },
+    { kind: "official_answer_model", alt: "Officieel correctievoorschrift" },
+    { kind: "context", alt: "Contextfragment 3" },
+    { kind: "context", alt: "Contextfragment 4" }
+  ];
+  const result = buildVerifierImageBatches(images, 4);
+  assert.equal(result.valid, true);
+  assert.equal(result.batches.length, 2);
+  assert.equal(result.batches.every(batch => batch.images.length <= 4), true);
+  assert.deepEqual(result.batches.map(batch => batch.imageIndexes), [[1, 2, 4, 3], [2, 4, 5, 6]].map(indexes => indexes.sort((a, b) => a - b)));
+  assert.equal(result.batches.every(batch => batch.images.some(image => image.kind === "question")), true);
+  assert.equal(result.batches.every(batch => batch.images.some(image => image.kind === "official_answer_model")), true);
+  const contextualIndexes = result.batches.flatMap(batch =>
+    batch.imageIndexes.filter(index => images[index - 1].kind === "context")
+  );
+  assert.equal(new Set(contextualIndexes).size, 4);
+  assert.deepEqual([...new Set(contextualIndexes)].sort((a, b) => a - b), [1, 3, 5, 6]);
+
+  const invalid = buildVerifierImageBatches([
+    { kind: "question" },
+    { kind: "official_answer_model" },
+    { kind: "official_correction_supplement" },
+    { kind: "diagram" },
+    { kind: "table" }
+  ], 4);
+  assert.equal(invalid.valid, false);
+  assert.equal(invalid.reason, "clef_verifier_non_context_image_limit_exceeded");
+});
+
+test("apply-time verifier batch audit requires every independent decision and complete image coverage", () => {
+  const questionId = "havo-2024-t1-q01";
+  const sourceFingerprint = "a".repeat(64);
+  const primary = {
+    questionId,
+    sourceFingerprint,
+    status: "ready",
+    uncertainties: [],
+    current: {
+      endterm_code: "P3",
+      endterm_label: "P3 · Interactie in ecosystemen",
+      concept_code: "P3.2 Duurzame ontwikkeling",
+      specification_ref: "P3.2, specificatie 1",
+      mastery_level: "verklaren",
+      mastery_verb: "Beoordelen",
+      additional_matches: []
+    }
+  };
+  const makeReviewer = () => ({
+    questionId,
+    sourceFingerprint,
+    verdict: "pass",
+    issues: [],
+    rationale: "Onafhankelijke controle op de officiële specificatie, broninhoud en antwoordmodel is afgerond.",
+    checks: {
+      source_content: true,
+      taxonomy_or_table_index: true,
+      official_answer_alignment: true,
+      policy_and_uncertainty: true
+    },
+    assessment: {
+      status: "ready",
+      current: { ...primary.current },
+      additional_matches: [],
+      uncertainties: []
+    }
+  });
+  const usage = { inputTokens: 14000, outputTokens: 0, estimatedNeurons: 310 };
+  const item = {
+    questionId,
+    sourceFingerprint,
+    imageCount: 6,
+    primary,
+    reviewerImageBatches: [
+      { batch: 1, imageIndexes: [1, 2, 3, 4], valid: true, errors: [], usage, reviewer: makeReviewer() },
+      { batch: 2, imageIndexes: [2, 4, 5, 6], valid: true, errors: [], usage, reviewer: makeReviewer() }
+    ]
+  };
+  assert.equal(validateSyllabusVerifierImageBatches(item), true);
+
+  const missingImage = structuredClone(item);
+  missingImage.reviewerImageBatches[1].imageIndexes = [2, 4, 5];
+  assert.equal(validateSyllabusVerifierImageBatches(missingImage), false,
+    "Every original image index must be covered by at least one passing verifier batch.");
+
+  const badIndependentDecision = structuredClone(item);
+  badIndependentDecision.reviewerImageBatches[1].reviewer.assessment.current.concept_code = "P3.1 Voedselrelatie";
+  assert.equal(validateSyllabusVerifierImageBatches(badIndependentDecision), false,
+    "Every independent batch decision must exactly match the fingerprint-bound primary mapping.");
+
+  const oversizedBatch = structuredClone(item);
+  oversizedBatch.reviewerImageBatches[0].imageIndexes.push(5);
+  assert.equal(validateSyllabusVerifierImageBatches(oversizedBatch), false);
+
+  const missingUsage = structuredClone(item);
+  missingUsage.reviewerImageBatches[1].usage = null;
+  assert.equal(validateSyllabusVerifierImageBatches(missingUsage), false);
+
+  const emptyImageSet = {
+    ...item,
+    imageCount: 0,
+    reviewerImageBatches: [{
+      batch: 1, imageIndexes: [], valid: true, errors: [], usage, reviewer: makeReviewer()
+    }]
+  };
+  assert.equal(validateSyllabusVerifierImageBatches(emptyImageSet), true);
+});
+
 test("image selection only allows the repository's raw GitHub images and deduplicates", () => {
   const item = { kind: "context", url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/a.png", sha256: "b".repeat(64) };
   const safe = collectQuestionImages({ contextImages: [item, item] }, { questionImages: [] });
@@ -777,7 +906,7 @@ test("question-level context selection blocks automated review when fragment met
     contentType: "image/png"
   }));
   const result = collectQuestionImages({
-    context: { fragments: [{ id: "unrecognised-fragment", order: 1, pageNumber: 1 }] },
+    context: { fragments: [{ id: "fragment-1797839386949-65", order: 1, pageNumber: 1 }] },
     contextImages: images
   }, { questionNumber: 1, officialAssessment: { answerText: "Een volledig correctievoorschrift voor de vraag." }, questionImages: [] }, 8, {
     sourceCommit: commit
@@ -832,6 +961,36 @@ test("context fragment metadata is strictly scoped to fragments introduced by th
   }, { questionNumber: 1 });
   assert.equal(ambiguous.valid, false);
   assert.equal(ambiguous.reason, "context_fragment_metadata_ambiguous");
+
+  const explicitScope = {
+    context: {
+      fragments: [
+        { id: "auto-context-before-p12-q22", order: 8, pageNumber: 12 },
+        { id: "fragment-1797839386949-65", order: 9, pageNumber: 12, questionNumbers: [24, 27, 28] },
+        { id: "auto-context-before-p13-q25", order: 10, pageNumber: 13 }
+      ]
+    }
+  };
+  assert.deepEqual(
+    selectQuestionContextFragments(explicitScope, { questionNumber: 23 }).fragments.map(item => item.order),
+    [8],
+    "Automatically anchored context remains cumulative."
+  );
+  assert.deepEqual(
+    selectQuestionContextFragments(explicitScope, { questionNumber: 24 }).fragments.map(item => item.order),
+    [8, 9],
+    "An explicit manual fragment is included for its listed question."
+  );
+  assert.deepEqual(
+    selectQuestionContextFragments(explicitScope, { questionNumber: 25 }).fragments.map(item => item.order),
+    [8, 10],
+    "A manual fragment scoped to question 24 must not leak into question 25."
+  );
+  assert.deepEqual(
+    selectQuestionContextFragments(explicitScope, { questionNumber: 27 }).fragments.map(item => item.order),
+    [8, 9, 10],
+    "Manual scope and subsequently introduced automatic context both remain available."
+  );
 
   const groupWithFullQuestionRange = {
     context: { ...group.context, questionNumbers: [13, 14, 15, 16, 17, 18] },
@@ -1730,7 +1889,7 @@ test("Clef specification choice lists are built separately from the official hav
     prompts.candidateLonglist.map(choice => choice.specification_ref),
     "De samengestelde primaire keuzeopties moeten exact de runner-longlist volgen."
   );
-  assert.equal(prompts.primary.validSpecificationChoices.length <= 30, true);
+  assert.equal(prompts.primary.validSpecificationChoices.length <= 50, true);
   assert.equal(Object.hasOwn(prompts.primary, "candidateLonglist"), false,
     "De ruwe tweede longlist wordt niet dubbel naar Gemma gestuurd.");
   assert.ok(prompts.primary.validSpecificationChoices.every(choice =>
@@ -1768,6 +1927,11 @@ test("syllabus candidate longlist is deterministic, biology-aware and restricted
     const choices = buildSyllabusSpecificationChoices(level, officialTaxonomy);
     const evidence = "voedselproductie ecosystemen fotosynthese duurzame ontwikkeling populatie genetische variatie";
     const first = buildSyllabusCandidateLonglist(level, officialTaxonomy, evidence, 20);
+    const expanded = buildSyllabusCandidateLonglist(
+      level, officialTaxonomy, evidence, REVIEW_LIMITS.maxSyllabusSpecificationCandidates
+    );
+    assert.equal(expanded.length, REVIEW_LIMITS.maxSyllabusSpecificationCandidates);
+
     const second = buildSyllabusCandidateLonglist(level, officialTaxonomy, evidence, 20);
     assert.equal(first.length, 20);
     assert.deepEqual(first, second, "De automatische longlist moet reproduceerbaar zijn.");
@@ -1798,7 +1962,7 @@ test("syllabus candidate longlist is deterministic, biology-aware and restricted
     "Een serieuze alternatieve specificatie binnen hetzelfde sterk passende concept moet zichtbaar blijven voor de primaire modelkeuze.");
   assert.ok(sibling.retrieval_score < target.retrieval_score,
     "De alternatieve specificatie behoudt haar eigen lagere ruwe retrievalscore; de score wordt niet kunstmatig opgehoogd.");
-  assert.ok(havoLonglist.length <= 30);
+  assert.ok(havoLonglist.length <= 50);
   assert.ok(target.matched_terms.includes("abiotisch"));
   assert.ok(target.matched_terms.includes("biotisch"));
   assert.equal(havoLonglist.every(item => item.matched_terms.every(term => !/^\\d+$/.test(term))), true);
@@ -2298,7 +2462,7 @@ test("apply persists lane audit metadata for an all-deferred batch without chang
     "A deferred item must stay eligible; only audit scheduling metadata may be persisted.");
 });
 
-test("apply persists primary model claims and official specification binding in the review ledger", (t) => {
+test("apply persists model claims, official specification binding and per-batch verifier audits", (t) => {
   const { root, questionId } = createBinasApplyFixture(t);
   const reviewPath = path.join(root, "review-result.json");
   const review = JSON.parse(fs.readFileSync(reviewPath, "utf8"));
@@ -2315,8 +2479,23 @@ test("apply persists primary model claims and official specification binding in 
     matched: true,
     correctedFields: ["endterm_code", "concept_code", "mastery_level", "mastery_verb"]
   };
+  const reviewerImageBatches = [{
+    batch: 1,
+    imageIndexes: [1, 2, 4, 5],
+    valid: true,
+    errors: [],
+    usage: { inputTokens: 1200, outputTokens: 0, estimatedNeurons: 18 },
+    reviewer: {
+      questionId,
+      sourceFingerprint: question.sourceFingerprint,
+      verdict: "pass",
+      confidence: { primary_specification: 0.94, source_sufficient: 0.98 },
+      decisionEvidence: { primary_specification: { confidence: 0.94 } }
+    }
+  }];
   review.results[0].primaryModelClaims = modelClaims;
   review.results[0].primarySpecificationBinding = binding;
+  review.results[0].reviewerImageBatches = reviewerImageBatches;
   fs.writeFileSync(reviewPath, JSON.stringify(review, null, 2) + "\n");
 
   runBinasApply(root);
@@ -2325,6 +2504,8 @@ test("apply persists primary model claims and official specification binding in 
   ));
   assert.deepEqual(ledger.questions[questionId].binas.primaryModelClaims, modelClaims);
   assert.deepEqual(ledger.questions[questionId].binas.primarySpecificationBinding, binding);
+  assert.deepEqual(ledger.questions[questionId].binas.reviewerImageBatches, reviewerImageBatches,
+    "The apply step must persist each independent image-batch verdict and measured model usage.");
 });
 
 test("apply integration keeps new BiNaS table mappings as unverified private-page candidates", (t) => {
@@ -2611,7 +2792,7 @@ test("prompt v14 retries only repaired v12/v13 output-contract failures", () => 
     "primary_invalid_skill_specification_ref",
     "primary_invalid_skill_mastery_fields"
   ];
-  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 14);
+  assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 15);
   for (let version = 1; version <= 10; version += 1) {
     assert.equal(isRetryableLegacySyllabusPromptMismatch(issues, version), true);
     assert.equal(isRetryableLegacySyllabusPromptMismatch(["syllabus_uncertainties_missing"], version), true);
@@ -2686,6 +2867,27 @@ test("prior review terminality retries only repaired v11-v13 contracts", () => {
     reviewPromptVersion: 14,
     errors: ["additional_matches_not_array"]
   }), true);
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 14,
+    errors: ["clef_verifier_image_limit_exceeded"]
+  }), false, "Prompt v15 can retry a v14 result blocked only by the four-image schema limit.");
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 14,
+    errors: ["selection_trace_final_not_in_longlist"]
+  }), false, "Prompt v15 can retry a v14 result blocked only by the old candidate-list bound.");
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 14,
+    errors: ["clef_verifier_image_limit_exceeded", "clef_specification_confidence_low"]
+  }), true, "A substantive confidence problem remains terminal when combined with a technical limitation.");
+  assert.equal(isPriorReviewTerminal({
+    status: "control_required",
+    reviewPromptVersion: 14,
+    errors: ["unknown_ce_2028_endterm_code"]
+  }), true, "Unknown official codes are not retried automatically.");
+
   assert.equal(isPriorReviewTerminal({
     status: "control_required",
     reviewPromptVersion: 11,

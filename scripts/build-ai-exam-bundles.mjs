@@ -21,6 +21,34 @@ export function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
 }
 
+function sourceContextFragmentDescriptor(fragment, questionNumber) {
+  const descriptor = {
+    id: fragment.id,
+    title: fragment.title || "",
+    order: fragment.order,
+    pageNumber: fragment.pageNumber ?? null
+  };
+  const id = String(fragment?.id || "");
+  const hasQuestionBoundary = /(?:^|[-_])q\d+$/i.test(id) || /(?:^|[-_])between[-_]p?\d+[-_]\d+[-_]\d+$/i.test(id);
+  if (!hasQuestionBoundary) {
+    const sourceNumbers = Array.isArray(fragment.questionNumbers)
+      ? fragment.questionNumbers
+      : [questionNumber];
+    const questionNumbers = [...new Set(sourceNumbers
+      .map(Number)
+      .filter(number => Number.isInteger(number) && number > 0))]
+      .sort((a, b) => a - b);
+    if (!questionNumbers.length && Number.isInteger(Number(questionNumber)) && Number(questionNumber) > 0) {
+      questionNumbers.push(Number(questionNumber));
+    }
+    if (!questionNumbers.length) {
+      throw new Error("Onvoldoende expliciete vraagkoppeling voor contextfragment: " + id);
+    }
+    descriptor.questionNumbers = questionNumbers;
+  }
+  return descriptor;
+}
+
 export function answerSnippetFilename(question) {
   const level = LEVEL_PREFIX[question.level];
   const kind = QUESTION_KIND[question.interactionType];
@@ -305,12 +333,7 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       standalone: context.standalone === true,
       standaloneEvidence: standaloneContextEvidence,
       questionNumbers: context.questionNumbers || [],
-      fragments: relevantFragments.map(fragment => ({
-        id: fragment.id,
-        title: fragment.title || "",
-        order: fragment.order,
-        pageNumber: fragment.pageNumber ?? null
-      }))
+      fragments: relevantFragments.map(fragment => sourceContextFragmentDescriptor(fragment, question.number))
     },
     sourceDocuments: (exam.sourceDocuments || []).map(document => ({
       type: document.type || "overig",
@@ -368,12 +391,7 @@ export function createQuestionBundle(dataset, question, context, exam, sourceRoo
       standalone: context.standalone === true,
       standaloneEvidence: standaloneContextEvidence,
       questionNumbers: context.questionNumbers || [],
-      fragments: relevantFragments.map(fragment => ({
-        id: fragment.id,
-        title: fragment.title || "",
-        order: fragment.order,
-        pageNumber: fragment.pageNumber ?? null
-      }))
+      fragments: relevantFragments.map(fragment => sourceContextFragmentDescriptor(fragment, question.number))
     },
     question: {
       id: question.id,

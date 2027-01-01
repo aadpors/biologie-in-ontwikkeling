@@ -14,6 +14,7 @@ import {
   validateSyllabusResult,
   validateReviewerAttestation,
   reviewerAssessmentMatchesPrimary,
+  validateSyllabusVerifierImageBatches,
   isRetryableModelOutputFailure
 } from "./cloudflare-content-review-utils.mjs";
 
@@ -220,6 +221,11 @@ function main() {
       questionId,
       sourceFingerprint: item.sourceFingerprint
     });
+    if (review.lane === "syllabus" && item.status === "machine_verified" &&
+        !validateSyllabusVerifierImageBatches(item)) {
+      skipped.push({ questionId, reason: "independent_verifier_image_batch_audit_invalid" });
+      continue;
+    }
     if (item.status === "machine_verified" || item.status === "machine_verified_no_binas_needed" ||
         item.status === "candidate_requires_private_binas_page") {
       if (!verifierPass || !item.primary ||
@@ -273,6 +279,9 @@ function main() {
       reviewerUsage: item.reviewerUsage || null,
       reviewerModel: item.reviewerModel || review.models.verifier,
       reviewerDiagnostics: item.reviewerDiagnostics || null,
+      ...(Array.isArray(item.reviewerImageBatches)
+        ? { reviewerImageBatches: item.reviewerImageBatches }
+        : {}),
       selectionTrace: item.selectionTrace || null,
       ...(item.primaryModelClaims && typeof item.primaryModelClaims === "object"
         ? { primaryModelClaims: item.primaryModelClaims } : {}),
@@ -300,6 +309,9 @@ function main() {
         reviewerConfidence: item.reviewer?.confidence || null,
         reviewerChecks: item.reviewer?.checks || null,
         reviewerDiagnostics: item.reviewerDiagnostics || null,
+        reviewerImageBatches: Array.isArray(item.reviewerImageBatches)
+          ? item.reviewerImageBatches
+          : null,
         selectionTrace: item.selectionTrace || null,
         issues: record.errors
       };
