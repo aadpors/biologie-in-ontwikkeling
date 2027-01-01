@@ -58,15 +58,26 @@ Deze functie is niet in het gehoste Supabase-project gedeployed. De e-mailnotifi
 
 ### 5. Leerlingaccounts, login en verwijdering
 
-De bestaande leerlingaccount-Edge Functions zijn in de ontwikkelbranch verder afgebakend:
-- registratie en login accepteren uitsluitend een exact JSON-mediatype en lezen de request-stream met een maximale grootte van 8 KiB;
-- de productie-origins zijn beperkt tot `https://bioscope.edu.eu.org` en `https://aadpors.github.io`; localhost en 127.0.0.1 worden alleen toegelaten wanneer de functie niet in een gehoste Supabase-runtime draait;
-- registratie weigert zwakke/patroonmatige PIN's, maakt een niet-anoniem Auth-account met een willekeurige leerlingcode en rolt een gedeeltelijk aangemaakt account terug als het leerlingprofiel niet kan worden opgeslagen;
-- login valideert de leerlingcode en PIN, voert een HMAC-gebaseerde rate-limit per IP/leerlingcode uit en verifieert daarna server-side de Auth-identiteit, accountsoort en het gekoppelde leerlingprofiel;
-- het verwijderendpoint accepteert alleen een geldig, niet-anoniem leerlingtoken voor een account met `bioscope_account_type=learner` en verwijdert uitsluitend dat eigen account;
-- de endpointtests controleren onder meer ongeldige Origin's, zwakke PIN's, rate-limits, te grote bodies en verwijderpogingen zonder geldig token.
+De werkelijk gedeployde leerling-Edge Functions zijn read-only uitgelezen. Alle drie draaien op versie 3 en gebruiken nog `@supabase/supabase-js@2.49.1`:
+- `bioscope-learner-accounts`: SHA-256 `9f29175d6dfcb6deeeda1509664d60a1100721be1682b122f728fffa5eed6238`, `verify_jwt=false`;
+- `bioscope-learner-login`: SHA-256 `f3a387cd157dce6beed443521e2fff55d96a679ef3f271f7de005be8c6fdfd5e`, `verify_jwt=false`;
+- `bioscope-delete-learner-account`: SHA-256 `4f121132a48650077d7a7f4d623744014836c8739c624c7ade9ecef9fd6d7a3b`, `verify_jwt=false`.
 
-**Resterend risico:** de rate-limit gebruikt `CF-Connecting-IP`. De betrouwbaarheid van die header bij de gehoste Supabase-origin is niet bevestigd. Login stuurt daarnaast `Sb-Forwarded-For` naar Supabase Auth met een geheime API-key. Supabase vereist dat IP-adresdoorgifte voor een project expliciet is ingeschakeld via Authentication → Rate Limits; de status van deze instelling kon niet read-only worden vastgesteld. Zonder die instelling kan Supabase Auth de egress-IP van de Edge Function zien in plaats van het eindgebruikersadres. Zie [Supabase: IP forwarding](https://supabase.com/docs/guides/auth/rate-limits/ip-forwarding) en [Auth rate limits](https://supabase.com/docs/guides/auth/rate-limits). Deze twee IP-afhankelijke beveiligingen blijven vrijgavepunten totdat de instelling en headers in een gehoste test zijn geverifieerd.
+`verify_jwt=false` is hier niet op zichzelf een bewijs van ontbrekende authenticatie: signup is bewust publiek, login controleert de leerlingcode en PIN, en delete controleert het Bearer-token met `auth.getUser()`, de niet-anonieme accountstatus en `bioscope_account_type=learner`. De applicatie voert die controles zelf uit. Er zijn wel concrete verschillen tussen live en preview:
+
+| Onderdeel | Live gedeployde code | Previewbranch |
+|---|---|---|
+| Supabase JS SDK | 2.49.1 | 2.121.0 |
+| Origin | GitHub Pages plus localhost/127.0.0.1 | BioScope-domein en GitHub Pages; localhost alleen buiten gehoste runtime |
+| JSON-body | `req.json()` zonder streamlimiet bij signup/login | Strikt JSON, maximaal 8 KiB |
+| PIN-/loginbeveiliging | Basis-PIN-controle en HMAC-limieten aanwezig | Behouden; HMAC-sleutelafleiding extra domeingescheiden |
+| Fouten/headers | Verschillend per endpoint; geen uniforme no-store/nosniff/no-referrer-set | Uniforme, beperkte foutafhandeling en securityheaders |
+
+De productie-originlijsten bevatten nog geen `bioscope.edu.eu.org` en laten localhost ook bij de gehoste functie toe. Een browser-origincheck is geen vervanging voor authenticatie; de server-side accountcontroles blijven noodzakelijk. De bodylimiet voorkomt vooral dat een onbevoegde of geautoriseerde aanroeper grote JSON-documenten laat parsen voordat PIN-/accountcontroles plaatsvinden.
+
+In de preview zijn de drie functies aangepast. Signup en login krijgen de 8-KiB-streamlimiet; alle drie gebruiken in een gehoste runtime alleen de productie-origins. De lokale browserflow blijft voor ontwikkeltests beschikbaar. Er zijn regressietests voor de limits, origins en accountverwijdering toegevoegd.
+
+**IP-forwarding blijft een vrijgavepunt.** Live signup/login gebruiken `CF-Connecting-IP` als bron voor hun eigen HMAC-rate-limit. Login stuurt bovendien `Sb-Forwarded-For` naar Supabase Auth met een geheime API-key. Supabase vereist dat IP-adresdoorgifte voor een project expliciet is ingeschakeld via Authentication → Rate Limits; de status van deze instelling is niet read-only vastgesteld. Zonder die instelling kan Supabase Auth de egress-IP van de Edge Function zien in plaats van het eindgebruikersadres. Zie [Supabase: IP forwarding](https://supabase.com/docs/guides/auth/rate-limits/ip-forwarding) en [Auth rate limits](https://supabase.com/docs/guides/auth/rate-limits). Ook moet worden bevestigd dat de gehoste gateway `CF-Connecting-IP` betrouwbaar overschrijft. De rate-limit mag niet als effectieve bescherming worden beschouwd voordat beide punten gehost zijn getest.
 
 De leerling-PIN is 8–12 cijfers. Supabase geeft voor een willekeurige PIN van acht cijfers circa (2^{27}) mogelijke combinaties; menselijke PIN-keuzes zijn doorgaans voorspelbaarder. De code weigert eenvoudige patronen en rate-limiting is bedoeld als aanvullende bescherming, niet als vervanging voor sterke authenticatie. Supabase Leaked Password Protection gebruikt de HaveIBeenPwned-database maar is volgens de huidige documentatie alleen beschikbaar op Pro en hoger. Het project staat op Free; deze extra controle is daarom niet ingeschakeld en er is geen betaalde upgrade gedaan. Zie [Supabase: Password security](https://supabase.com/docs/guides/auth/password-security).
 
@@ -115,17 +126,20 @@ Deze inventarisatie is een momentopname van live policies en tabelprivileges. Zi
 
 ### 10. Bestaande examen-upload Edge Function
 
-De read-only inventarisatie van het Supabase-project laat zien dat `inventory-exam-upload` actief is (versie 4) en dat Supabase JWT-verificatie voor deze functie vereist. De deployed bundel kon via de Supabase-beheerinterface niet worden opgehaald: de API retourneerde een interne fout. De precieze live broncode en hash kunnen daarom niet met de repository worden vergeleken. De onderstaande codebevindingen gelden voor de repositoryversie die in deze reviewbranch stond, niet als bewezen beschrijving van de live bundle.
+De werkelijk gedeployde Supabase Edge Function `inventory-exam-upload` is read-only uitgelezen. Zij is actief op versie 4, heeft `verify_jwt=true` en deployed SHA-256 `97b0ac8883b72b2a905e41d695fb13a8d6ccb45768b560a88a7886de223615be`. De volgende bevindingen komen uit de live bundle zelf en zijn dus niet alleen vermoedens op basis van de repository.
 
 De gehoste Supabase Edge Function runtime heeft volgens de actuele [officiële limieten](https://supabase.com/docs/guides/functions/limits) maximaal 256 MB geheugen per worker en maximaal 2 seconden CPU-tijd; het Free-plan heeft een wall-clocklimiet van 150 seconden. Dit maakt de oude 1 GB-uitpaklimiet ongeschikt als geheugenbeveiliging.
 
-In die repositoryversie:
-- was CORS ingesteld op `*`;
-- werd JSON gelezen zonder expliciete bodylimiet;
-- werd ZIP-inhoud volledig met `unzipSync` in geheugen uitgepakt voordat de limiet op de uitgepakte omvang werd gecontroleerd;
-- stond een limiet van 1 GB voor uitgepakte bestanden, terwijl een Supabase Edge Function-worker een veel lagere geheugenlimiet heeft;
-- ontbrak een atomische claim op de verwerkingsstatus, waardoor meerdere verzoeken dezelfde job gelijktijdig konden verwerken;
-- ontbrak een limiet op het aantal PDF-pagina's.
+De live bundle bevat:
+- Supabase JS SDK `2.49.1` en `fflate@0.8.2` voor ZIP-uitpakken;
+- CORS `Access-Control-Allow-Origin: *` en geen Origin-allowlist;
+- `req.json()` zonder expliciete bodylimiet;
+- een permanente-admincontrole via `auth.getUser()`, `is_anonymous=false` en `app_metadata.role=admin`; dat is een relevante beveiligingslaag en de functie vereist ook platform-JWT-verificatie;
+- volledige ZIP-uitpakactie met `unzipSync(sourceBytes)` voordat het totale uitgepakte formaat wordt gecontroleerd. De limiet van 1 GiB wordt dus pas na de geheugengebruikende decompressie getoetst;
+- geen controle dat de downloadgrootte overeenkomt met de geregistreerde uploadgrootte;
+- geen maximum voor PDF-paginatal of geëxtraheerde tekst;
+- geen atomische claim: de statuscontrole staat `processing` toe en twee verzoeken kunnen dezelfde job tegelijk opnieuw starten;
+- foutmeldingen uit interne uitzonderingen worden teruggeschreven in jobstatus/events en ook in het HTTP-antwoord teruggegeven.
 
 De actuele databasepolicies zijn afzonderlijk read-only gecontroleerd:
 - `exam_ingest_jobs` en `exam_ingest_events` hebben SELECT-/beheerpolicies voor `authenticated` met `is_anonymous=false` en `app_metadata.role=admin`;
@@ -133,7 +147,7 @@ De actuele databasepolicies zijn afzonderlijk read-only gecontroleerd:
 - de rol `anon` heeft op de twee job-/eventtabellen geen SELECT-, INSERT-, UPDATE- of DELETE-rechten;
 - de bucket `exam-inbox` staat op `public=false`, met een huidige limiet van 500 MiB en MIME-types waaronder PDF én ZIP.
 
-Daarmee zijn de tijdelijke brede policies uit de oorspronkelijke ingest-migratie in de live database aantoonbaar vervangen. Het resterende risico zit niet in een anonieme tabeltoegang, maar in de niet-geverifieerde inhoud van de actieve v4 Edge Function en de toegestane ZIP-upload/afhandeling.
+Daarmee zijn de tijdelijke brede policies uit de oorspronkelijke ingest-migratie in de live database aantoonbaar vervangen. De admin-only policies beperken het risico van anonieme of niet-bevoegde toegang. Ze voorkomen niet dat de geautoriseerde functie door een fout, een gecompromitteerd adminaccount of een grote ZIP onbedoeld veel geheugen gebruikt.
 
 De productie-database bevatte tijdens de read-only controle 28 historische uploadjobs. Alle 28 waren PDF's; er waren geen ZIP-jobs. De private bucket bevatte 56 objecten: 28 PDF's en 28 JSON-inventarisbestanden, geen ZIP- of binaire objecten. Het grootste object was 6.818.994 bytes (circa 6,5 MiB); het 95e percentiel van de uploads was circa 6,1 MiB. De meest recente job dateerde van 17 november 2026.
 
@@ -150,7 +164,7 @@ De previewbranch bevat nu een aangescherpte versie:
 
 De 16 MiB-grens ligt boven alle 28 historische PDF-uploads, maar is een nieuwe functionele limiet die vóór vrijgave moet worden beoordeeld. De ZIP-uitzetting is bewust een tijdelijke beperking in de preview. De live Storage-bucket staat ZIP-bestanden nog toe tot 500 MiB; zolang de deployed functie niet kon worden vergeleken, is niet bewezen dat de live handler ZIP's weigert of veilig begrenst. De combinatie van een private bucket en admin-only policies beschermt tegen anonieme toegang, maar voorkomt geen te grote geheugenbelasting door een geautoriseerde adminupload.
 
-**Vrijgaveblokkade:** de actuele deployed bundel van `inventory-exam-upload` moet eerst via een betrouwbare route worden opgehaald en met de repository worden vergeleken. Daarna moet de aangescherpte functie apart worden gereviewd en pas na expliciete toestemming worden gedeployed. De nieuwe code in deze PR heeft de actieve functie in productie niet gewijzigd. De lokale configuratie houdt `verify_jwt=true`.
+**Vrijgaveblokkade:** de live bundle is nu bekend en de tekortkomingen zijn bevestigd. De aangescherpte functie en bucketlimiet moeten als één gecontroleerde wijziging worden uitgerold, eerst na review van de PDF- en ZIP-beperking en daarna uitsluitend met expliciete toestemming. De nieuwe code in deze PR heeft de actieve functie of bucket in productie niet gewijzigd. De lokale configuratie houdt `verify_jwt=true`.
 
 ### 11. Browser-output en XSS
 
