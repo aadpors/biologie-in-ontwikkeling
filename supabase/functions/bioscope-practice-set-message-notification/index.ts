@@ -34,6 +34,7 @@ const AUTH = SUPABASE_URL && PUBLISHABLE_API_KEY
   ? createClient(SUPABASE_URL, PUBLISHABLE_API_KEY, { auth: { autoRefreshToken: false, persistSession: false } })
   : null;
 const ALLOWED_ORIGINS = new Set([
+  "https://bioscope.edu.eu.org",
   "https://aadpors.github.io",
   "http://localhost:3000",
   "http://127.0.0.1:3000"
@@ -44,8 +45,10 @@ function json(body: unknown, status = 200, origin = "") {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
-      "content-type": "application/json",
+      "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
       "access-control-allow-origin": allowedOrigin,
       "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
       "access-control-allow-methods": "POST, OPTIONS",
@@ -58,6 +61,40 @@ function escapeHtml(value: string) {
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[char] || char));
 }
+const MAX_REQUEST_BODY_BYTES = 8192;
+
+async function readJsonBody(req: Request) {
+  const contentLength = req.headers.get("content-length");
+  if (contentLength !== null && Number(contentLength) > MAX_REQUEST_BODY_BYTES) {
+    throw new Error("request_too_large");
+  }
+  const reader = req.body?.getReader();
+  if (!reader) throw new Error("missing_request_body");
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_REQUEST_BODY_BYTES) {
+        await reader.cancel();
+        throw new Error("request_too_large");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+}
+
 function questionLabel(id: string) {
   const match = /^(havo|vwo)-(\d{4})-t(\d)-q(\d+)$/i.exec(id);
   return match ? "Vraag " + Number(match[4]) + " · " + match[1].toUpperCase() + " " + match[2] + " · tijdvak " + match[3] : id;
@@ -68,7 +105,8 @@ Deno.serve(async req => {
   if (req.method === "OPTIONS") return json({ ok: true }, 200, origin);
   if (!ALLOWED_ORIGINS.has(origin)) return json({ error: "Deze website mag geen notificaties versturen." }, 403, origin);
   if (req.method !== "POST") return json({ error: "Gebruik POST." }, 405, origin);
-  if (!(req.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
+  const requestContentType = (req.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+  if (requestContentType !== "application/json") {
     return json({ error: "Verstuur de notificatiegegevens als JSON." }, 415, origin);
   }
   if (!ADMIN || !AUTH || !SECRET_API_KEY || !PUBLISHABLE_API_KEY ||
@@ -88,7 +126,10 @@ Deno.serve(async req => {
       return json({ error: "Alleen een aangemelde leerling kan een docentnotificatie versturen." }, 403, origin);
     }
 
-    const body = await req.json();
+    const body = await readJsonBody(req);
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return json({ error: "De notificatie bevat ongeldige gegevens." }, 400, origin);
+    }
     const conversationId = typeof body.conversation_id === "string" ? body.conversation_id : "";
     const messageId = typeof body.message_id === "string" ? body.message_id : "";
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(conversationId) ||
@@ -155,16 +196,18 @@ Deno.serve(async req => {
           HTMLPart: html,
           CustomID: "bioscope-practice-set-" + conversationId + "-" + messageId
         }]
-      })
+      }),
+      signal: AbortSignal.timeout(10000)
     });
     if (!mailResponse.ok) {
-      const responseText = await mailResponse.text().catch(() => "");
-      console.error("Mailjet send failed:", mailResponse.status, responseText.slice(0, 1000));
+      // Do not log provider response bodies: they can contain recipient or message metadata.
+      console.error("BioScope teacher notification provider returned a non-success status:", mailResponse.status);
       return json({ error: "Het bericht is opgeslagen, maar de e-mail aan de docent kon niet worden verstuurd." }, 502, origin);
     }
     return json({ sent: true }, 200, origin);
-  } catch (error) {
-    console.error("Practice-set message notification failed:", error);
+  } catch {
+    // Keep exception details and request data out of platform logs.
+    console.error("BioScope teacher notification could not be completed.");
     return json({ error: "Het bericht is opgeslagen, maar de e-mailnotificatie kon niet worden verstuurd." }, 503, origin);
   }
 });
