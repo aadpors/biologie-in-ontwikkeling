@@ -134,5 +134,5 @@ begin
   ) then
     raise exception 'Cron job history must be limited to seven days';
   end if;
-end
+end;
 $report_rate_limit_check$;
