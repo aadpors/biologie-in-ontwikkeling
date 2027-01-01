@@ -33,6 +33,9 @@
     },
     "bioscope-practice-set-message-notification": {
       "verify_jwt": true
+    },
+    "inventory-exam-upload": {
+      "verify_jwt": true
     }
   },
   "db": {
