@@ -113,7 +113,7 @@ test("shared context group merges every context fragment and explicit question s
     pageNumber: 2,
     questionNumbers: [1]
   });
-  firstEntry.bundleSha256 = digest(JSON.stringify(firstBundle, null, 2) + "\\n");
+  firstEntry.bundleSha256 = digest(JSON.stringify(firstBundle, null, 2) + "\n");
 
   const secondId = "havo-2022-t1-q02";
   const secondEntry = data.manifest.questions[secondId];
