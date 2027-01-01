@@ -17,6 +17,7 @@ import {
   cloudflareModelRequestOptions,
   CLOUDFLARE_NEURON_RATES,
   collectQuestionImages,
+  buildVerifierImageBatches,
   selectQuestionContextFragments,
   scopeQuestionContext,
   estimateNeuronReserve,
@@ -112,6 +113,22 @@ const reviewTaxonomy = {
     }
   }
 };
+
+test("prompt v15 retries only verifier-image and expanded-retrieval coverage failures from v14", () => {
+  for (const issue of [
+    "clef_verifier_image_limit_exceeded",
+    "selection_trace_shortlist_candidate_not_in_longlist",
+    "selection_trace_final_not_in_longlist"
+  ]) {
+    assert.equal(isRetryableLegacySyllabusPromptMismatch([issue], 14), true, issue);
+  }
+  assert.equal(isRetryableLegacySyllabusPromptMismatch([
+    "clef_verifier_image_limit_exceeded",
+    "clef_specification_confidence_low"
+  ], 14), false, "A substantive confidence problem must not be requeued with a technical failure.");
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["unknown_ce_2028_endterm_code"], 14), false);
+  assert.equal(isRetryableLegacySyllabusPromptMismatch(["clef_verifier_image_limit_exceeded"], 15), false);
+});
 
 test("version 12 retries only v11 longlist-contract and primary mastery-binding failures", () => {
   assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 14);
@@ -704,6 +721,39 @@ test("invalid reservation settlements are rejected", () => {
   assert.throws(() => settleNeuronReservation({ estimatedNeuronsReserved: 50 }, 100, 10), /Ongeldige Neuron/);
 });
 
+test("verifier image batches include every image and repeat question and answer evidence", () => {
+  const images = [
+    { kind: "context", alt: "Contextfragment 1" },
+    { kind: "question", alt: "Examenopgave 20" },
+    { kind: "context", alt: "Contextfragment 2" },
+    { kind: "official_answer_model", alt: "Officieel correctievoorschrift" },
+    { kind: "context", alt: "Contextfragment 3" },
+    { kind: "context", alt: "Contextfragment 4" }
+  ];
+  const result = buildVerifierImageBatches(images, 4);
+  assert.equal(result.valid, true);
+  assert.equal(result.batches.length, 2);
+  assert.equal(result.batches.every(batch => batch.images.length <= 4), true);
+  assert.deepEqual(result.batches.map(batch => batch.imageIndexes), [[1, 2, 4, 3], [2, 4, 5, 6]].map(indexes => indexes.sort((a, b) => a - b)));
+  assert.equal(result.batches.every(batch => batch.images.some(image => image.kind === "question")), true);
+  assert.equal(result.batches.every(batch => batch.images.some(image => image.kind === "official_answer_model")), true);
+  const contextualIndexes = result.batches.flatMap(batch =>
+    batch.imageIndexes.filter(index => images[index - 1].kind === "context")
+  );
+  assert.equal(new Set(contextualIndexes).size, 4);
+  assert.deepEqual([...new Set(contextualIndexes)].sort((a, b) => a - b), [1, 3, 5, 6]);
+
+  const invalid = buildVerifierImageBatches([
+    { kind: "question" },
+    { kind: "official_answer_model" },
+    { kind: "official_correction_supplement" },
+    { kind: "diagram" },
+    { kind: "table" }
+  ], 4);
+  assert.equal(invalid.valid, false);
+  assert.equal(invalid.reason, "clef_verifier_non_context_image_limit_exceeded");
+});
+
 test("image selection only allows the repository's raw GitHub images and deduplicates", () => {
   const item = { kind: "context", url: "https://raw.githubusercontent.com/aadpors/biologie-in-ontwikkeling/af572c753057da60c3102a87dc7cceb444f14e02/a.png", sha256: "b".repeat(64) };
   const safe = collectQuestionImages({ contextImages: [item, item] }, { questionImages: [] });
@@ -832,6 +882,36 @@ test("context fragment metadata is strictly scoped to fragments introduced by th
   }, { questionNumber: 1 });
   assert.equal(ambiguous.valid, false);
   assert.equal(ambiguous.reason, "context_fragment_metadata_ambiguous");
+
+  const explicitScope = {
+    context: {
+      fragments: [
+        { id: "auto-context-before-p12-q22", order: 8, pageNumber: 12 },
+        { id: "fragment-manually-selected-p12", order: 9, pageNumber: 12, questionNumbers: [24, 27, 28] },
+        { id: "auto-context-before-p13-q25", order: 10, pageNumber: 13 }
+      ]
+    }
+  };
+  assert.deepEqual(
+    selectQuestionContextFragments(explicitScope, { questionNumber: 23 }).fragments.map(item => item.order),
+    [8],
+    "Automatically anchored context remains cumulative."
+  );
+  assert.deepEqual(
+    selectQuestionContextFragments(explicitScope, { questionNumber: 24 }).fragments.map(item => item.order),
+    [8, 9],
+    "An explicit manual fragment is included for its listed question."
+  );
+  assert.deepEqual(
+    selectQuestionContextFragments(explicitScope, { questionNumber: 25 }).fragments.map(item => item.order),
+    [8, 10],
+    "A manual fragment scoped to question 24 must not leak into question 25."
+  );
+  assert.deepEqual(
+    selectQuestionContextFragments(explicitScope, { questionNumber: 27 }).fragments.map(item => item.order),
+    [8, 9, 10],
+    "Manual scope and subsequently introduced automatic context both remain available."
+  );
 
   const groupWithFullQuestionRange = {
     context: { ...group.context, questionNumbers: [13, 14, 15, 16, 17, 18] },
@@ -1768,6 +1848,11 @@ test("syllabus candidate longlist is deterministic, biology-aware and restricted
     const choices = buildSyllabusSpecificationChoices(level, officialTaxonomy);
     const evidence = "voedselproductie ecosystemen fotosynthese duurzame ontwikkeling populatie genetische variatie";
     const first = buildSyllabusCandidateLonglist(level, officialTaxonomy, evidence, 20);
+    const expanded = buildSyllabusCandidateLonglist(
+      level, officialTaxonomy, evidence, REVIEW_LIMITS.maxSyllabusSpecificationCandidates
+    );
+    assert.equal(expanded.length, REVIEW_LIMITS.maxSyllabusSpecificationCandidates);
+
     const second = buildSyllabusCandidateLonglist(level, officialTaxonomy, evidence, 20);
     assert.equal(first.length, 20);
     assert.deepEqual(first, second, "De automatische longlist moet reproduceerbaar zijn.");
@@ -1798,7 +1883,7 @@ test("syllabus candidate longlist is deterministic, biology-aware and restricted
     "Een serieuze alternatieve specificatie binnen hetzelfde sterk passende concept moet zichtbaar blijven voor de primaire modelkeuze.");
   assert.ok(sibling.retrieval_score < target.retrieval_score,
     "De alternatieve specificatie behoudt haar eigen lagere ruwe retrievalscore; de score wordt niet kunstmatig opgehoogd.");
-  assert.ok(havoLonglist.length <= 30);
+  assert.ok(havoLonglist.length <= 50);
   assert.ok(target.matched_terms.includes("abiotisch"));
   assert.ok(target.matched_terms.includes("biotisch"));
   assert.equal(havoLonglist.every(item => item.matched_terms.every(term => !/^\\d+$/.test(term))), true);
