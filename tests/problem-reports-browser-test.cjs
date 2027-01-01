@@ -55,6 +55,9 @@ const fs = require("node:fs");
     assert.equal(await page.locator(".bs-problem-dialog").getAttribute("aria-describedby"),
       "bs-problem-intro bs-problem-context");
     assert.equal(await page.locator("#bs-problem-context").count(), 1);
+    assert.match(await page.locator(".bs-problem-helper").innerText(),
+      /geen namen of andere persoonsgegevens.*alleen BioScope-beheerders/i,
+      "De privacywaarschuwing en beperkte inzage moeten zichtbaar zijn.");
     await page.waitForFunction(() => window.__turnstileOptions?.action === "problem_report");
     assert.equal(await page.evaluate(() => window.__turnstileOptions.sitekey), "1x00000000000000000000AA");
     assert.equal(await page.locator("#bs-problem-category").inputValue(), "");
