@@ -163,6 +163,7 @@ do $report_rate_limit_check$
 declare
   v_reports regclass := 'public.bioscope_problem_reports'::regclass;
   v_attempts regclass := 'bioscope_private.problem_report_attempts'::regclass;
+  v_token_claims regclass := 'bioscope_private.problem_report_token_claims'::regclass;
 begin
   if not exists (
     select 1
@@ -198,34 +199,44 @@ begin
   if has_table_privilege('anon', v_attempts, 'SELECT') or has_table_privilege('authenticated', v_attempts, 'SELECT') then
     raise exception 'Browser roles must not read rate-limit data';
   end if;
-  if has_function_privilege('anon', 'public.consume_bioscope_problem_report_slot(text, text)', 'EXECUTE')
-    or has_function_privilege('authenticated', 'public.consume_bioscope_problem_report_slot(text, text)', 'EXECUTE') then
-    raise exception 'Browser roles must not execute the rate-limit function';
+  if has_function_privilege('anon', 'public.reserve_bioscope_problem_report_slot(text)', 'EXECUTE')
+    or has_function_privilege('authenticated', 'public.reserve_bioscope_problem_report_slot(text)', 'EXECUTE')
+    or has_function_privilege('anon', 'public.claim_bioscope_problem_report_token(text)', 'EXECUTE')
+    or has_function_privilege('authenticated', 'public.claim_bioscope_problem_report_token(text)', 'EXECUTE') then
+    raise exception 'Browser roles must not execute report rate-limit or token-claim functions';
   end if;
-  if not has_function_privilege('service_role', 'public.consume_bioscope_problem_report_slot(text, text)', 'EXECUTE') then
-    raise exception 'Service role must execute the rate-limit function';
+  if not has_function_privilege('service_role', 'public.reserve_bioscope_problem_report_slot(text)', 'EXECUTE')
+     or not has_function_privilege('service_role', 'public.claim_bioscope_problem_report_token(text)', 'EXECUTE') then
+    raise exception 'Service role must execute both report protection functions';
   end if;
-  if to_regprocedure('public.consume_bioscope_problem_report_slot(text)') is not null then
-    raise exception 'The obsolete one-argument rate-limit function must not remain';
+  if to_regprocedure('public.consume_bioscope_problem_report_slot(text)') is not null
+     or to_regprocedure('public.consume_bioscope_problem_report_slot(text, text)') is not null then
+    raise exception 'Obsolete combined rate-limit function must not remain';
+  end if;
+  if not (select relrowsecurity from pg_catalog.pg_class where oid = v_token_claims) then
+    raise exception 'Turnstile token-claim table must have RLS enabled';
+  end if;
+  if has_table_privilege('anon', v_token_claims, 'SELECT')
+     or has_table_privilege('authenticated', v_token_claims, 'SELECT') then
+    raise exception 'Browser roles must not read token-claim hashes';
   end if;
   if not exists (
     select 1 from pg_catalog.pg_indexes
      where schemaname = 'bioscope_private'
-       and indexname = 'problem_report_attempts_token_hash_uidx'
+       and tablename = 'problem_report_token_claims'
        and indexdef ilike '%unique%'
        and indexdef ilike '%token_hash%'
   ) then
     raise exception 'Turnstile token hashes must have a unique database constraint';
   end if;
-  if not exists (
+  if exists (
     select 1
       from information_schema.columns
      where table_schema = 'bioscope_private'
        and table_name = 'problem_report_attempts'
        and column_name = 'token_hash'
-       and is_nullable = 'YES'
   ) then
-    raise exception 'Token hashes must be nullable so their short retention can be enforced';
+    raise exception 'IP rate-limit attempts must not store Turnstile token hashes';
   end if;
   if not exists (select 1 from pg_catalog.pg_extension where extname = 'pg_cron') then
     raise exception 'pg_cron must be enabled for independent rate-limit cleanup';
@@ -234,12 +245,19 @@ begin
     select 1 from cron.job
      where jobname = 'bioscope-problem-report-attempt-cleanup'
        and schedule = '*/5 * * * *'
-       and command ilike '%update bioscope_private.problem_report_attempts%'
-       and command ilike '%interval ''10 minutes''%'
        and command ilike '%delete from bioscope_private.problem_report_attempts%'
        and command ilike '%interval ''24 hours''%'
   ) then
-    raise exception 'The 24-hour rate-limit cleanup must run every five minutes';
+    raise exception 'The 24-hour IP attempt cleanup must run every five minutes';
+  end if;
+  if not exists (
+    select 1 from cron.job
+     where jobname = 'bioscope-problem-report-token-cleanup'
+       and schedule = '*/5 * * * *'
+       and command ilike '%delete from bioscope_private.problem_report_token_claims%'
+       and command ilike '%interval ''10 minutes''%'
+  ) then
+    raise exception 'One-time Turnstile token hashes must be removed after ten minutes';
   end if;
   if not exists (
     select 1 from cron.job
