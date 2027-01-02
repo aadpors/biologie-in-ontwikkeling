@@ -1,3 +1,3 @@
-// Public key only. Populate after creating a Turnstile widget for the
-// approved production hostname. Keep its matching secret in Supabase Function Secrets.
-export const PROBLEM_REPORTS_TURNSTILE_SITE_KEY = "";
+// Public sitekey for the BioScope problem-report widget.
+// The matching secret must remain in Supabase Edge Function Secrets.
+export const PROBLEM_REPORTS_TURNSTILE_SITE_KEY = "0x4AAAAAAHNxGVeSefPgQq7N";
