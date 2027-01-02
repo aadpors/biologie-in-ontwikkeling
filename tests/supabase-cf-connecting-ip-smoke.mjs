@@ -1,26 +1,27 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 
-// Paired read-only requests to Supabase REST. Both select zero rows. The
+// Paired CORS preflights to the same Supabase REST endpoint. Preflight does
+// not read table rows or require the caller to have table privileges. The
 // baseline should reach the Supabase gateway. The second request deliberately
 // supplies a reserved TEST-NET address as CF-Connecting-IP; Cloudflare should
-// reject the client-supplied platform header before forwarding the request.
+// reject that client-controlled platform header before forwarding the request.
+// This does not prove that every possible direct-origin path is unavailable.
 const endpoint = new URL(
-  "https://xhlkjruauimxrjyvqiac.supabase.co/rest/v1/publication_feedback?select=publication_id&limit=0"
+  "https://xhlkjruauimxrjyvqiac.supabase.co/rest/v1/publication_feedback?select=publication_id"
 );
-const publishableKey = "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt";
 const forgedIp = "198.51.100.77"; // TEST-NET-2; never a real client address.
 const marker = "BioScope-CF-Connecting-IP-Audit/" + randomUUID();
-const browserAgent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 ";
 
-async function request(extraHeaders = {}) {
+async function preflight(extraHeaders = {}) {
   const response = await fetch(endpoint, {
-    method: "GET",
+    method: "OPTIONS",
     headers: {
-      apikey: publishableKey,
-      authorization: "Bearer " + publishableKey,
-      accept: "application/json",
-      "user-agent": browserAgent + marker + (extraHeaders["cf-connecting-ip"] ? "-spoof" : "-baseline"),
+      origin: "https://bioscope.edu.eu.org",
+      "access-control-request-method": "GET",
+      "access-control-request-headers": "apikey,authorization,content-type",
+      "user-agent": "BioScope-CF-Connecting-IP-Audit " +
+        marker + (extraHeaders["cf-connecting-ip"] ? "-spoof" : "-baseline"),
       ...extraHeaders
     },
     signal: AbortSignal.timeout(15000)
@@ -28,17 +29,16 @@ async function request(extraHeaders = {}) {
   return { response, body: await response.text(), ray: response.headers.get("cf-ray") };
 }
 
-const baseline = await request();
+const baseline = await preflight();
 assert.equal(
   baseline.response.status,
   200,
-  "The baseline zero-row Supabase REST request should succeed; status=" + baseline.response.status +
+  "The baseline Supabase REST preflight should succeed; status=" + baseline.response.status +
     "; cf-ray=" + (baseline.ray || "missing") + "; response=" + baseline.body.slice(0, 300)
 );
 assert.ok(baseline.ray, "The baseline response should contain a Cloudflare Ray ID.");
-assert.deepEqual(JSON.parse(baseline.body), [], "The baseline limit=0 request must return no table rows.");
 
-const spoof = await request({ "cf-connecting-ip": forgedIp });
+const spoof = await preflight({ "cf-connecting-ip": forgedIp });
 assert.equal(
   spoof.response.status,
   403,
@@ -52,10 +52,10 @@ assert.match(
   "The spoof request must be rejected by the Cloudflare edge, not by an application-level response."
 );
 
-console.log("CF_HEADER_AUDIT_BASELINE_USER_AGENT=" + marker + "-baseline");
+console.log("CF_HEADER_AUDIT_BASELINE_USER_AGENT=BioScope-CF-Connecting-IP-Audit " + marker + "-baseline");
 console.log("CF_HEADER_AUDIT_BASELINE_RAY=" + baseline.ray);
 console.log("CF_HEADER_AUDIT_BASELINE_STATUS=" + baseline.response.status);
-console.log("CF_HEADER_AUDIT_SPOOF_USER_AGENT=" + marker + "-spoof");
+console.log("CF_HEADER_AUDIT_SPOOF_USER_AGENT=BioScope-CF-Connecting-IP-Audit " + marker + "-spoof");
 console.log("CF_HEADER_AUDIT_FORGED_IP=" + forgedIp);
 console.log("CF_HEADER_AUDIT_SPOOF_RAY=" + spoof.ray);
 console.log("CF_HEADER_AUDIT_SPOOF_STATUS=" + spoof.response.status);
