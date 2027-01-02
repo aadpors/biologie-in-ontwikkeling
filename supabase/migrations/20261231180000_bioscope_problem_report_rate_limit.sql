@@ -2,7 +2,8 @@
 -- De pre-Siteverify limiter bewaart uitsluitend een HMAC-hash van het door
 -- Cloudflare aangeleverde client-IP. Een geldige Siteverify-token wordt daarna
 -- apart als SHA-256-hash geclaimd. Ruwe IP-adressen en ruwe tokens worden nooit
--- opgeslagen; attempt-hashes blijven maximaal 24 uur en tokenhashes 10 minuten.
+-- opgeslagen; de verwijderdrempels zijn 24 uur voor IP-attempts en 10 minuten voor tokenclaims.
+-- Door de vijfminuten-cron is de feitelijke maximale bewaartijd circa 24u5m en 15m.
 
 create table if not exists bioscope_private.problem_report_attempts (
   id bigint generated always as identity primary key,
@@ -156,8 +157,9 @@ select cron.schedule(
   $job$
 );
 
--- Voorstel voor retentie van meldingsinhoud: maximaal 180 dagen vanaf ontvangst.
--- Dit is een technische concepttermijn en moet vóór vrijgave door de
+-- Voorstel: meldingen komen na 180 dagen vanaf ontvangst in aanmerking voor verwijdering.
+-- De dagelijkse cron betekent feitelijk maximaal bijna 181 dagen. Dit is een technische
+-- concepttermijn en moet vóór vrijgave door de
 -- verwerkingsverantwoordelijke/privacy officer worden goedgekeurd.
 select cron.schedule(
   'bioscope-problem-report-report-retention',
