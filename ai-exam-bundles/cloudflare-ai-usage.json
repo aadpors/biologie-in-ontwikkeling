@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
-  "dayUtc": "2027-01-01",
-  "estimatedNeuronsReserved": 12054,
-  "calls": 29,
-  "requestAttempts": 34,
-  "lastUpdatedAt": "2027-01-01T23:34:33.771Z",
-  "quotaBlockedUntil": "2027-01-02T01:04:33.932Z",
+  "dayUtc": "2027-01-02",
+  "estimatedNeuronsReserved": 6475,
+  "calls": 23,
+  "requestAttempts": 23,
+  "lastUpdatedAt": "2027-01-02T00:45:19.623Z",
+  "quotaBlockedUntil": null,
   "modelAccessBlocked": false,
-  "modelAccessBlockReason": "Cloudflare Workers AI daily free allocation exhausted; retry after a 90-minute quiet period.",
+  "modelAccessBlockReason": null,
   "measuredUsage": {
-    "calls": 29,
-    "inputTokens": 561379,
-    "outputTokens": 9531,
-    "estimatedNeurons": 6598,
+    "calls": 23,
+    "inputTokens": 427788,
+    "outputTokens": 4494,
+    "estimatedNeurons": 6475,
     "byModel": {
       "primary": {
-        "calls": 23,
-        "inputTokens": 465358,
-        "outputTokens": 9531,
-        "estimatedNeurons": 4500
+        "calls": 11,
+        "inputTokens": 235152,
+        "outputTokens": 4494,
+        "estimatedNeurons": 2266
       },
       "verifier": {
-        "calls": 6,
-        "inputTokens": 96021,
+        "calls": 12,
+        "inputTokens": 192636,
         "outputTokens": 0,
-        "estimatedNeurons": 2098
+        "estimatedNeurons": 4209
       }
     }
   }
