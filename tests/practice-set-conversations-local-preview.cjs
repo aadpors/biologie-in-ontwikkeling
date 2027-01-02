@@ -151,11 +151,29 @@ async function openChatFromQuestion(page, questionId, expectedQuestionLabel) {
         });
       }
     }
+    const widget = document.querySelector("#practiceSetChatWidget");
+    const widgetStyle = widget ? getComputedStyle(widget) : null;
+    const widgetRect = widget?.getBoundingClientRect();
+    const main = document.querySelector("main");
+    const contextStage = document.querySelector("#contextStage");
     return {
       windowX: window.scrollX,
       windowY: window.scrollY,
       documentHeight: document.scrollingElement?.scrollHeight || null,
+      bodyHeight: document.body.getBoundingClientRect().height,
+      mainHeight: main?.getBoundingClientRect().height || null,
+      contextStageHeight: contextStage?.getBoundingClientRect().height || null,
       viewportHeight: window.innerHeight,
+      widget: widget && widgetStyle ? {
+        hidden: widget.hidden,
+        display: widgetStyle.display,
+        position: widgetStyle.position,
+        height: widgetStyle.height,
+        top: widgetRect?.top ?? null,
+        bottom: widgetRect?.bottom ?? null,
+        offsetParent: widget.offsetParent?.tagName || null,
+        offsetTop: widget.offsetTop
+      } : null,
       ancestors
     };
   });
