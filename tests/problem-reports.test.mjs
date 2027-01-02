@@ -155,7 +155,7 @@ test("the rate limiter stores only HMAC hashes and enforces classroom-friendly c
 
 test("the public submit function is configured without JWT but uses server-side bot verification", () => {
   assert.match(config, /"bioscope-submit-problem-report"\s*:\s*\{\s*"verify_jwt"\s*:\s*false\s*\}/);
-  assert.match(sitekeyConfig, /PROBLEM_REPORTS_TURNSTILE_SITE_KEY = ""/);
+  assert.match(sitekeyConfig, /PROBLEM_REPORTS_TURNSTILE_SITE_KEY = "[A-Za-z0-9_-]{20,}"/);
   assert.match(edge, /CLOUDFLARE_TURNSTILE_SECRET_KEY/);
   assert.match(edge, /Deno\.env\.get\("SB_REGION"\)/);
   assert.match(edge, /Deno\.env\.get\("DENO_DEPLOYMENT_ID"\)/);
