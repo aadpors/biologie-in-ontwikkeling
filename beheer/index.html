@@ -631,6 +631,7 @@ const problemReportCategoryLabels={
 };
 const problemReportStatusLabels={new:"Nieuw",in_progress:"In behandeling",resolved:"Afgehandeld"};
 let problemReportsCache=[];
+let problemReportsLoadGeneration=0;
 let problemReportMfaFactorId = "";
 let problemReportMfaMode = "";
 let problemReportMfaBusy = false;
@@ -658,6 +659,7 @@ function clearProblemReportMfaSetup() {
   problemReportMfaMode = "";
 }
 function clearProblemReportSensitiveState() {
+  problemReportsLoadGeneration++;
   problemReportsCache = [];
   $("problem-reports-list")?.replaceChildren();
   for (const id of ["problem-report-total", "problem-report-new", "problem-report-progress", "problem-report-resolved"]) {
@@ -896,10 +898,12 @@ function updateProblemReportStats(){
   $("problem-report-resolved").textContent=number(totals.resolved);
 }
 async function loadProblemReports(){
+  const loadGeneration=++problemReportsLoadGeneration;
   const messageNode=$("problem-reports-message");
   if(!messageNode)return;
   try {
     const allowed = await ensureProblemReportMfa();
+    if (loadGeneration !== problemReportsLoadGeneration) return;
     if (!allowed) {
       problemReportsCache=[];
       updateProblemReportStats();
@@ -907,6 +911,7 @@ async function loadProblemReports(){
       return;
     }
   } catch {
+    if (loadGeneration !== problemReportsLoadGeneration) return;
     problemReportsCache=[];
     $("problem-reports-content").hidden = true;
     $("problem-report-mfa-gate").classList.remove("hidden");
@@ -921,6 +926,7 @@ async function loadProblemReports(){
     const {data,error}=await supabase.from("bioscope_problem_reports")
       .select("id,category,description,page_key,page_path,page_title,report_origin,question_id,question_number,exam_level,exam_year,exam_period,context_label,status,admin_note,created_at,updated_at,resolved_at")
       .order("created_at",{ascending:false}).limit(500);
+    if (loadGeneration !== problemReportsLoadGeneration) return;
     if(error)throw error;
     problemReportsCache=Array.isArray(data)?data:[];
     updateProblemReportStats();renderProblemReports();
@@ -929,6 +935,7 @@ async function loadProblemReports(){
       :problemReportsCache.length+" melding(en) opgehaald.";
     messageNode.className="dash-message";
   }catch(error){
+    if (loadGeneration !== problemReportsLoadGeneration) return;
     problemReportsCache=[];updateProblemReportStats();renderProblemReports();
     messageNode.textContent="Gebruikersmeldingen konden niet worden opgehaald. Controleer of de Supabase-migratie is toegepast en de adminrol correct is ingesteld.";
     messageNode.className="dash-message warn";
