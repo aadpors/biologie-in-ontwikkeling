@@ -44,15 +44,16 @@ De aparte limiettabel staat in het niet-blootgestelde schema `bioscope_private`.
 
 ## Vrijgavevoorwaarden
 
-De publieke sitekey is nog bewust leeg in `assets/problem-reports-config.js`. Voor een productie-uitrol moet eerst een Cloudflare Turnstile-widget worden aangemaakt voor de definitieve BioScope-hostnaam. De publieke sitekey wordt daarna in het configbestand gezet; de bijbehorende geheime sleutel wordt uitsluitend als Supabase Function Secret `CLOUDFLARE_TURNSTILE_SECRET_KEY` opgeslagen. Gebruik nooit de officiële testkeys in productie.
+De Cloudflare Turnstile-widget `BioScope meldingen` is aangemaakt in modus `managed` voor `bioscope.edu.eu.org`, `aadpors.github.io`, `localhost` en `127.0.0.1`. De publieke sitekey staat op deze previewbranch in `assets/problem-reports-config.js`. De gebruiker bevestigt dat de bijbehorende geheime sleutel rechtstreeks als Supabase Function Secret `CLOUDFLARE_TURNSTILE_SECRET_KEY` is opgeslagen; deze verbinding kan de geheime waarde niet uitlezen of onafhankelijk verifiëren. Gebruik nooit de officiële testkeys in productie. De live BioScope-site gebruikt de widget nog niet.
 
-Zolang één van deze configuratiegegevens ontbreekt, weigert de Edge Function de inzending (fail closed). De testsecret en testmodus worden uitsluitend in de tijdelijke omgeving van de lokale CI-test geladen. De database-migraties en Edge Function in deze PR zijn alleen bronbestanden; ze zijn niet op productie toegepast of gedeployed.
+Zolang de geheime sleutel in de omgeving waar de functie draait ontbreekt, weigert de Edge Function de inzending (fail closed). De testsecret en testmodus worden uitsluitend in de tijdelijke omgeving van de lokale CI-test geladen. De database-migraties en Edge Function in deze PR zijn alleen bronbestanden; ze zijn niet op productie toegepast of gedeployed. Er is dus nog geen echte gehoste Siteverify-aanroep met deze geheime sleutel uitgevoerd.
 
 ## Aanvullende vrijgavevoorwaarden
 
 - Laat vóór publieke activering de voorsteltermijn van 180 dagen voor meldinginhoud goedkeuren of aanpassen. De automatische verwijdertaak staat in de conceptmigratie, maar draait pas nadat die migratie bewust op een omgeving is toegepast. De HMAC-hashes worden onafhankelijk elke vijf minuten na 24 uur verwijderd.
 - Werk vóór activering de algemene privacyverklaring bij en laat deze goedkeuren. Er staat nu een conceptpagina privacyverklaring.html met placeholders en noindex; beschrijf daarin de gegevens in de melding, het doel, de beperkte beheerderstoegang, de goedgekeurde bewaartermijn en de tijdelijke HMAC-hash voor misbruikbeperking. De invoer waarschuwt gebruikers om geen persoonsgegevens te vermelden, maar kan dat niet technisch afdwingen.
 - Controleer bij de eerste gehoste test dat `CF-Connecting-IP` niet door een aanroeper kan worden vervalst. De lokale CI draait zonder de publieke Supabase/Cloudflare-ingangslaag en bewijst die netwerk-eigenschap dus niet.
+- Voer na het veilig configureren van de Supabase Function Secret een echte gehoste Turnstile-test uit: één verse token moet slagen en hergebruik van dezelfde token moet worden geweigerd. Die test is nog niet uitgevoerd.
 
 ## Privacyreview
 
