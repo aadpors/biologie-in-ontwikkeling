@@ -191,6 +191,51 @@ test("prompt v16 requeues only exact v15 50-candidate longlist-cap false rejecti
   ), false, "A shortlist retrieval miss must not be hidden by retrying the cap error.");
 });
 
+test("apply treats only structurally valid v15 longlist-cap records as retryable", () => {
+  const longlist = Array.from(
+    { length: REVIEW_LIMITS.maxSyllabusSpecificationCandidates },
+    (_, index) => ({
+      rank: index + 1,
+      specification_ref: `M2.3, specificatie ${index + 1}`
+    })
+  );
+  const trace = {
+    longlist,
+    primaryShortlist: [
+      {
+        specification_ref: longlist[0].specification_ref,
+        rationale: "Dit is de gekozen officiële specificatie uit de gegenereerde kandidatenlijst."
+      },
+      {
+        specification_ref: longlist[1].specification_ref,
+        rationale: "Dit is een serieuze alternatieve specificatie uit dezelfde officiële lijst."
+      }
+    ],
+    primaryFinal: { specification_ref: longlist[0].specification_ref }
+  };
+  const prior = {
+    status: "control_required",
+    reviewPromptVersion: 15,
+    errors: ["selection_trace_longlist_invalid"],
+    selectionTrace: trace
+  };
+
+  assert.equal(isPriorReviewTerminal(prior, "syllabus"), false,
+    "Een v15-record met de volledige, unieke vijftigdelige selectietrace moet opnieuw beoordeeld kunnen worden.");
+  assert.equal(isPriorReviewTerminal({ ...prior, selectionTrace: null }, "syllabus"), true,
+    "Zonder opgeslagen selectietrace mag de herstart niet automatisch plaatsvinden.");
+
+  const mixedFailure = {
+    ...prior,
+    errors: ["selection_trace_longlist_invalid", "clef_specification_confidence_low"]
+  };
+  assert.equal(isPriorReviewTerminal(mixedFailure, "syllabus"), true,
+    "Een inhoudelijke onzekerheid naast de technische fout blijft geblokkeerd.");
+
+  assert.equal(isPriorReviewTerminal({ ...prior, reviewPromptVersion: 16 }, "syllabus"), true,
+    "Een v16-resultaat wordt niet door de v15-uitzondering herstart.");
+});
+
 test("version 12 retries only v11 longlist-contract and primary mastery-binding failures", () => {
   assert.equal(CLOUDFLARE_REVIEW_PROMPT_VERSION, 16);
   assert.equal(isRetryableLegacySyllabusPromptMismatch([

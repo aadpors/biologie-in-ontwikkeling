@@ -91,7 +91,7 @@ export function isPriorReviewTerminal(prior, lane = prior?.lane || "syllabus") {
   }
   if (prior.status === "control_required") {
     if (lane === "syllabus" &&
-        isRetryableLegacySyllabusPromptMismatch(prior.errors, prior.reviewPromptVersion)) return false;
+        isRetryableLegacySyllabusPromptMismatch(prior.errors, prior.reviewPromptVersion, prior.selectionTrace)) return false;
     return !isRetryableModelOutputFailure(prior.errors);
   }
   return false;
@@ -252,11 +252,7 @@ function main() {
 
     const prior = ledger.questions?.[questionId]?.[review.lane];
     if (prior?.sourceFingerprint === item.sourceFingerprint &&
-        isPriorReviewTerminal(prior, review.lane) &&
-        !(
-          review.lane === "syllabus" &&
-          isRetryableLegacySyllabusPromptMismatch(prior.errors, prior.reviewPromptVersion)
-        )) {
+        isPriorReviewTerminal(prior, review.lane)) {
       skipped.push({ questionId, reason: "same_fingerprint_already_recorded" });
       continue;
     }
