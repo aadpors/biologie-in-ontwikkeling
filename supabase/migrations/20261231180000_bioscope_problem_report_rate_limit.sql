@@ -6,9 +6,12 @@
 create table if not exists bioscope_private.problem_report_attempts (
   id bigint generated always as identity primary key,
   ip_hash text not null,
-  token_hash text not null,
+  token_hash text,
   created_at timestamptz not null default now()
 );
+
+alter table bioscope_private.problem_report_attempts
+  add column if not exists token_hash text;
 
 create index if not exists problem_report_attempts_hash_created_idx
   on bioscope_private.problem_report_attempts(ip_hash, created_at desc);
