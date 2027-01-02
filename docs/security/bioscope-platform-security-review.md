@@ -206,7 +206,7 @@ In `bibliotheek.html` werden velden uit de publicatiedataset eerder rechtstreeks
 
 - Geen productie-DML of -DDL.
 - Geen Edge Function gedeployed.
-- Geen Turnstile widget of secret geconfigureerd.
+- De Cloudflare Turnstile-widget `BioScope meldingen` is aangemaakt en de publieke sitekey staat op de previewbranch. De gebruiker bevestigt dat `CLOUDFLARE_TURNSTILE_SECRET_KEY` rechtstreeks in Supabase Edge Function Secrets is opgeslagen; deze verbinding kan dit niet onafhankelijk uitlezen. De widget is nog niet in productie gebruikt en de meldings-Edge Function is niet gedeployed.
 - Geen Supabase Auth- of projectbrede instelling aangepast.
 - Geen externe privacyverantwoordelijke benaderd.
 
