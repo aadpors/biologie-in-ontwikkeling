@@ -140,10 +140,16 @@ test("the Edge Function requires Turnstile, trusted host and server-side validat
   assert.match(edge, /reader\.cancel\(\)/);
   assert.doesNotMatch(edge, /req\.json\(\)/);
   assert.doesNotMatch(edge, /headers\.get\(["']x-forwarded-for["']\)/i);
-  assert.match(edge, /consume_bioscope_problem_report_slot/);
+  assert.match(edge, /reserve_bioscope_problem_report_slot/);
+  assert.match(edge, /claim_bioscope_problem_report_token/);
   assert.match(edge, /async function hashToken\(token\)/);
   assert.match(edge, /p_token_hash: tokenHash/);
-  assert.match(edge, /slotResult === "duplicate_token"/);
+  assert.match(edge, /claimResult === "duplicate_token"/);
+  const reserveIndex = edge.indexOf('rpc("reserve_bioscope_problem_report_slot"');
+  const verifyIndex = edge.indexOf("verifyTurnstile(body.turnstileToken", reserveIndex);
+  const claimIndex = edge.indexOf('rpc("claim_bioscope_problem_report_token"');
+  assert.ok(reserveIndex >= 0 && verifyIndex > reserveIndex && claimIndex > verifyIndex,
+    "The IP rate limit must run before Siteverify and token claiming after Siteverify");
   assert.match(edge, /bioscope:problem-reports:ip-rate-limit:v1/);
   assert.match(edge, /x-content-type-options/);
   assert.match(edge, /referrer-policy/);
@@ -159,11 +165,13 @@ test("the rate limiter stores privacy-preserving digests and enforces classroom-
   assert.ok(!rateLimitMigration.includes(" on bioscope_private.problem_report_attempts to service_role;"));
   assert.match(rateLimitMigration, /v_recent_count >= 40 or v_daily_count >= 200/);
   assert.match(rateLimitMigration, /interval '24 hours'/);
-  assert.match(rateLimitMigration, /revoke all on function public\.consume_bioscope_problem_report_slot\(text, text\) from public, anon, authenticated/i);
-  assert.match(rateLimitMigration, /grant execute on function public\.consume_bioscope_problem_report_slot\(text, text\) to service_role/i);
-  assert.match(rateLimitMigration, /create unique index if not exists problem_report_attempts_token_hash_uidx/i);
-  assert.match(rateLimitMigration, /set token_hash = null[\s\S]*?interval '10 minutes'/i);
-  assert.match(rateLimitMigration, /drop function if exists public\.consume_bioscope_problem_report_slot\(text\)/i);
+  assert.match(rateLimitMigration, /create table if not exists bioscope_private\.problem_report_token_claims/i);
+  assert.match(rateLimitMigration, /revoke all on function public\.reserve_bioscope_problem_report_slot\(text\) from public, anon, authenticated/i);
+  assert.match(rateLimitMigration, /grant execute on function public\.reserve_bioscope_problem_report_slot\(text\) to service_role/i);
+  assert.match(rateLimitMigration, /revoke all on function public\.claim_bioscope_problem_report_token\(text\) from public, anon, authenticated/i);
+  assert.match(rateLimitMigration, /grant execute on function public\.claim_bioscope_problem_report_token\(text\) to service_role/i);
+  assert.match(rateLimitMigration, /problem_report_token_claims[\s\S]*?interval '10 minutes'/i);
+  assert.match(rateLimitMigration, /drop function if exists public\.consume_bioscope_problem_report_slot\(text, text\)/i);
   assert.ok(reportRetention.includes("interval '180 days'"));
   assert.ok(reportRetention.includes("bioscope-problem-report-report-retention"));
 });
