@@ -18,17 +18,18 @@ const fs = require("node:fs");
     "  ];",
     "  const practiceSets = [{ id: 'set-1', title: 'Biologie toets', status: 'published', updated_at: new Date().toISOString() }];",
     "  const problemReports = [{ id: 'report-1', category: 'content_error', description: 'De antwoordindicatie lijkt niet aan te sluiten bij de bron.', page_key: 'practice', page_path: '/examenoefenen.html', page_title: 'BioScope | Examenoefenen', report_origin: 'question', question_id: 'havo-2025-t1-q04', question_number: 4, exam_level: 'havo', exam_year: 2025, exam_period: 1, context_label: 'Celbiologie', status: 'new', admin_note: '', created_at: new Date().toISOString(), updated_at: new Date().toISOString(), resolved_at: null }];",
+  "  let authStateListener = null;",
     "  return {",
-    "    auth: { getUser: async () => ({ data: { user }, error: null }), signOut: async () => { window.__signedOut = true; return { error: null }; }, signInWithPassword: async () => ({ error: null }), resetPasswordForEmail: async (email, options) => { window.__resetEmail = { email, ...options }; return { error: null }; }, updateUser: async ({ password }) => { window.__updatedPassword = password; return { data: { user }, error: null }; }, onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }), mfa: { getAuthenticatorAssuranceLevel: async () => { const current = localStorage.getItem('mockAal') || (role === 'admin' ? 'aal2' : 'aal1'); const hasFactor = localStorage.getItem('mockVerifiedFactor') === '1' || role === 'adminchallenge' || role === 'admin'; const next = hasFactor ? 'aal2' : current; return { data: { currentLevel: current, nextLevel: next }, error: null }; }, listFactors: async () => ({ data: { totp: localStorage.getItem('mockVerifiedFactor') === '1' || role === 'adminchallenge' || role === 'admin' ? [{ id: 'mock-factor', status: 'verified' }] : [], phone: [] }, error: null }), enroll: async () => ({ data: { id: 'mock-new-factor', totp: { qr_code: 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%201%201%22/%3E', secret: 'MOCK-TOTP-SECRET' } }, error: null }), challenge: async ({ factorId }) => ({ data: { id: 'mock-challenge-' + factorId }, error: null }), verify: async () => { localStorage.setItem('mockAal', 'aal2'); localStorage.setItem('mockVerifiedFactor', '1'); return { data: {}, error: null }; }, unenroll: async () => { localStorage.removeItem('mockVerifiedFactor'); return { data: {}, error: null }; } } },",
-    "    from(table) { const rows = table === 'teacher_practice_sets' ? practiceSets : table === 'bioscope_problem_reports' ? problemReports : events; const query = { select() { return query; }, gte() { return query; }, order() { return query; }, limit() { return query; }, update(payload) { query.updatePayload = payload; return query; }, eq(column, value) { if (table === 'bioscope_problem_reports') { const forceNoMatch = window.__problemReportUpdateNoMatch === true; window.__problemReportUpdateNoMatch = false; const row = forceNoMatch ? null : problemReports.find(item => item.id === value); if (row) Object.assign(row, query.updatePayload); window.__problemReportUpdate = { column, value, payload: query.updatePayload, matchedRows: row ? 1 : 0 }; return Promise.resolve({ data: row ? [{ id: value }] : [], error: null }); } return Promise.resolve({ error: null }); }, then(resolve) { return Promise.resolve({ data: rows, error: null }).then(resolve); } }; return query; },",
+    "    auth: { getUser: async () => ({ data: { user }, error: null }), signOut: async () => { window.__signedOut = true; authStateListener?.('SIGNED_OUT', null); return { error: null }; }, signInWithPassword: async () => ({ error: null }), resetPasswordForEmail: async (email, options) => { window.__resetEmail = { email, ...options }; return { error: null }; }, updateUser: async ({ password }) => { window.__updatedPassword = password; return { data: { user }, error: null }; }, onAuthStateChange: callback => { authStateListener = callback; return { data: { subscription: { unsubscribe() { authStateListener = null; } } } }; }, mfa: { getAuthenticatorAssuranceLevel: async () => { const current = localStorage.getItem('mockAal') || (role === 'admin' ? 'aal2' : 'aal1'); const hasFactor = localStorage.getItem('mockVerifiedFactor') === '1' || role === 'adminchallenge' || role === 'admin'; const next = hasFactor ? 'aal2' : current; return { data: { currentLevel: current, nextLevel: next }, error: null }; }, listFactors: async () => ({ data: { totp: localStorage.getItem('mockVerifiedFactor') === '1' || role === 'adminchallenge' || role === 'admin' ? [{ id: 'mock-factor', status: 'verified' }] : [], phone: [] }, error: null }), enroll: async () => { const result = { data: { id: 'mock-new-factor', totp: { qr_code: 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%201%201%22/%3E', secret: 'MOCK-TOTP-SECRET' } }, error: null }; if (localStorage.getItem('mockDelayMfaEnrollment') === '1') return await new Promise(resolve => { window.__releaseMfaEnrollment = () => resolve(result); }); return result; }, challenge: async ({ factorId }) => ({ data: { id: 'mock-challenge-' + factorId }, error: null }), verify: async () => { localStorage.setItem('mockAal', 'aal2'); localStorage.setItem('mockVerifiedFactor', '1'); return { data: {}, error: null }; }, unenroll: async () => { localStorage.removeItem('mockVerifiedFactor'); return { data: {}, error: null }; } } },",
+    "    from(table) { const rows = table === 'teacher_practice_sets' ? practiceSets : table === 'bioscope_problem_reports' ? problemReports : events; const query = { select() { return query; }, gte() { return query; }, order() { return query; }, limit() { return query; }, update(payload) { query.updatePayload = payload; return query; }, eq(column, value) { if (table === 'bioscope_problem_reports') { const forceNoMatch = window.__problemReportUpdateNoMatch === true; window.__problemReportUpdateNoMatch = false; const row = forceNoMatch ? null : problemReports.find(item => item.id === value); if (row) Object.assign(row, query.updatePayload); window.__problemReportUpdate = { column, value, payload: query.updatePayload, matchedRows: row ? 1 : 0 }; return Promise.resolve({ data: row ? [{ id: value }] : [], error: null }); } return Promise.resolve({ error: null }); }, then(resolve) { const result = () => ({ data: rows, error: null }); if (table === 'bioscope_problem_reports' && localStorage.getItem('mockDelayProblemReports') === '1') return new Promise(release => { window.__releaseProblemReports = () => release(result()); }).then(resolve); return Promise.resolve(result()).then(resolve); } }; return query; },",
     "    rpc(name) { if (name === 'get_teacher_practice_set_report') return Promise.resolve({ data: { set: { question_count: 12 }, participants: [{ answered_count: 4, scored_count: 3, ai_response_count: 2 }] }, error: null }); if (name === 'get_teacher_practice_set_conversation_report') return Promise.resolve({ data: [{ message_count: 2, unread_for_teacher_count: 1 }], error: null }); return Promise.resolve({ data: null, error: { message: 'Unexpected RPC ' + name } }); }",
     "  };",
     "}"
   ].join("\n");
 
-  async function openRole(role, recovery = false) {
+  async function openRole(role, recovery = false, initialState = {}) {
     const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
-    await context.addInitScript(value => localStorage.setItem("mockRole", value), role);
+    await context.addInitScript(({ value, state }) => { localStorage.setItem("mockRole", value); for (const [key, setting] of Object.entries(state)) localStorage.setItem(key, setting); }, { value: role, state: initialState });
     const page = await context.newPage();
     const githubUrls = [];
     page.on("pageerror", error => errors.push(role + ": " + error.message));
@@ -161,6 +162,36 @@ const fs = require("node:fs");
     ]);
     assert.equal(traceDownload.suggestedFilename(), "bioscope-syllabus-2028-selectievergelijkingen.json");
     await admin.page.waitForFunction(() => document.querySelector("#practice-set-count").textContent === "1");
+    // A report query already in flight must not restore private inbox content after logout.
+    const delayedReports = await openRole("admin", false, { mockDelayProblemReports: "1" });
+    await delayedReports.page.locator("#admin-view").waitFor({ state: "visible" });
+    await delayedReports.page.waitForFunction(() => typeof window.__releaseProblemReports === "function");
+    await delayedReports.page.locator("#signout-button").click();
+    await delayedReports.page.locator("#login-view").waitFor({ state: "visible" });
+    assert.equal(await delayedReports.page.locator("#problem-reports-list").innerText(), "",
+      "Uitloggen moet de meldingsinhoud direct uit de DOM verwijderen.");
+    await delayedReports.page.evaluate(() => window.__releaseProblemReports());
+    await delayedReports.page.waitForTimeout(100);
+    assert.equal(await delayedReports.page.locator("#problem-reports-list").innerText(), "",
+      "Een laat antwoord van Supabase mag de gewiste meldingen niet opnieuw tonen.");
+    await delayedReports.context.close();
+
+    // A pending TOTP enrollment must not restore its QR code or secret after logout.
+    const delayedMfa = await openRole("adminaal1", false, { mockDelayMfaEnrollment: "1" });
+    await delayedMfa.page.locator("#admin-view").waitFor({ state: "visible" });
+    await delayedMfa.page.locator("#problem-report-mfa-enroll-start").click();
+    await delayedMfa.page.waitForFunction(() => typeof window.__releaseMfaEnrollment === "function");
+    await delayedMfa.page.locator("#signout-button").click();
+    await delayedMfa.page.locator("#login-view").waitFor({ state: "visible" });
+    assert.equal(await delayedMfa.page.locator("#problem-report-mfa-secret").innerText(), "",
+      "Uitloggen moet het tijdelijke TOTP-geheim uit de DOM wissen.");
+    await delayedMfa.page.evaluate(() => window.__releaseMfaEnrollment());
+    await delayedMfa.page.waitForTimeout(100);
+    assert.equal(await delayedMfa.page.locator("#problem-report-mfa-secret").innerText(), "",
+      "Een late MFA-enrollmentrespons mag het TOTP-geheim niet terugplaatsen.");
+    assert.equal(await delayedMfa.page.locator("#problem-report-mfa-enroll-setup").isVisible(), false);
+    await delayedMfa.context.close();
+
     // Reports are separately gated by a verified second factor, even for an admin.
     const aal1Admin = await openRole("adminaal1");
     await aal1Admin.page.locator("#admin-view").waitFor({ state: "visible" });
