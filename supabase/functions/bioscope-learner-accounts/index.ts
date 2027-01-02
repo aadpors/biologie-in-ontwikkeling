@@ -1,8 +1,10 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 
 const SUPABASE_URL = (Deno.env.get("SUPABASE_URL") || "").replace(/\/$/, "");
-const HOSTED_EDGE_RUNTIME = Boolean(Deno.env.get("SB_REGION"));
+const HOSTED_EDGE_RUNTIME = Boolean(
+  Deno.env.get("SB_REGION") || Deno.env.get("DENO_DEPLOYMENT_ID")
+);
 
 function getDefaultApiKey(envName: string, prefix: string, localFallbackNames: string[]) {
   try {
@@ -39,14 +41,73 @@ const AUTH = SUPABASE_URL && PUBLISHABLE_API_KEY
   ? createClient(SUPABASE_URL, PUBLISHABLE_API_KEY, { auth: { autoRefreshToken: false, persistSession: false } })
   : null;
 const ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-const ALLOWED_ORIGINS = new Set([
-  "https://aadpors.github.io",
+const MAX_REQUEST_BODY_BYTES = 8 * 1024;
+
+class RequestBodyError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}
+
+async function readJsonBody(req: Request) {
+  const contentType = req.headers.get("content-type") || "";
+  if (!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(contentType)) {
+    throw new RequestBodyError(415, "Verstuur de aanmeldgegevens als JSON.");
+  }
+  if (!req.body) throw new RequestBodyError(400, "JSON-invoer ontbreekt.");
+
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_REQUEST_BODY_BYTES) {
+        await reader.cancel();
+        throw new RequestBodyError(413, "De aanvraag is groter dan 8 KiB.");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  if (total === 0) throw new RequestBodyError(400, "JSON-invoer ontbreekt.");
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  try {
+    const body = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      throw new RequestBodyError(400, "Ongeldige JSON-invoer.");
+    }
+    return body as Record<string, unknown>;
+  } catch (error) {
+    if (error instanceof RequestBodyError) throw error;
+    throw new RequestBodyError(400, "Ongeldige JSON-invoer.");
+  }
+}
+
+const PRODUCTION_ORIGINS = new Set([
+  "https://bioscope.edu.eu.org",
+  "https://aadpors.github.io"
+]);
+const LOCAL_DEVELOPMENT_ORIGINS = new Set([
   "http://localhost:3000",
   "http://127.0.0.1:3000"
 ]);
+function isAllowedOrigin(origin: string) {
+  return PRODUCTION_ORIGINS.has(origin) ||
+    (!HOSTED_EDGE_RUNTIME && LOCAL_DEVELOPMENT_ORIGINS.has(origin));
+}
 
 function json(body: unknown, status = 200, origin = "") {
-  const allowedOrigin = ALLOWED_ORIGINS.has(origin) ? origin : "null";
+  const allowedOrigin = isAllowedOrigin(origin) ? origin : "null";
   return new Response(JSON.stringify(body), {
     status,
     headers: {
@@ -82,18 +143,15 @@ async function hashIp(ip: string) {
 Deno.serve(async req => {
   const origin = req.headers.get("origin") || "";
   if (req.method === "OPTIONS") return json({ ok: true }, 200, origin);
-  if (!ALLOWED_ORIGINS.has(origin)) return json({ error: "Deze website mag geen leerlingaccount aanmaken." }, 403, origin);
+  if (!isAllowedOrigin(origin)) return json({ error: "Deze website mag geen leerlingaccount aanmaken." }, 403, origin);
   if (req.method !== "POST") return json({ error: "Gebruik POST." }, 405, origin);
-  if (!(req.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
-    return json({ error: "Verstuur accountgegevens als JSON." }, 415, origin);
-  }
   if (!ADMIN || !SECRET_API_KEY || !SUPABASE_URL ||
       (HOSTED_EDGE_RUNTIME && !SECRET_API_KEY.startsWith("sb_secret_"))) {
     return json({ error: "Account aanmaken is tijdelijk niet beschikbaar." }, 503, origin);
   }
 
   try {
-    const body = await req.json();
+    const body = await readJsonBody(req);
     const pin = typeof body.pin === "string" ? body.pin : "";
     if (!/^\d{8,12}$/.test(pin) || isWeakPin(pin)) {
       return json({ error: "Kies een pincode van 8 tot 12 cijfers. Gebruik geen herhaling of eenvoudige telreeks." }, 400, origin);
@@ -144,7 +202,10 @@ Deno.serve(async req => {
       return json({ error: "Het leerlingprofiel kon niet veilig worden opgeslagen." }, 500, origin);
     }
     return json({ learner_code: code }, 201, origin);
-  } catch {
+  } catch (error) {
+    if (error instanceof RequestBodyError) {
+      return json({ error: error.message }, error.status, origin);
+    }
     return json({ error: "Het verzoek kon niet worden verwerkt." }, 400, origin);
   }
 });

@@ -97,10 +97,10 @@ body.report-page{font-family:'DM Sans',Arial,sans-serif}
  </section>
  <section id="report-error" class="report-panel" hidden><h2>Rapportage niet beschikbaar</h2><p id="report-error-message" class="report-muted"></p></section>
 </main>
-<footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Docentrapportage · Formatief oefenen</span><span>Leerlingcodes zijn pseudoniem; deel geen rapportages buiten de bevoegde docentomgeving.</span></div></footer>
+<footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Docentrapportage · Formatief oefenen</span><span>Leerlingcodes zijn pseudoniem; deel geen rapportages buiten de bevoegde docentomgeving.</span><span><a href="./privacyverklaring.html">Privacyverklaring (concept)</a></span></div></footer>
 <script type="module">
 const localPreview = (() => { try { return localStorage.getItem("bioscope-local-preview") === "1"; } catch { return false; } })();
-const { createClient } = await (localPreview ? import("./preview/practice-set-conversations/supabase-preview-mock.js") : import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm"));
+const { createClient } = await (localPreview ? import("./preview/practice-set-conversations/supabase-preview-mock.js") : import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm"));
 "use strict";
 const supabase=createClient("https://xhlkjruauimxrjyvqiac.supabase.co","sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
@@ -408,5 +408,6 @@ async function init(){
 init().catch(error=>showError(error.message||String(error)));
 </script>
 <script type="module" src="./assets/js/bioscope-tooltips.js"></script>
+<script type="module" src="./assets/problem-reports.js"></script>
 </body>
 </html>

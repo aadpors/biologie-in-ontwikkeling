@@ -15,6 +15,50 @@ footer{border-top:1px solid var(--line);background:#fff;padding:19px 0;color:var
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:1fr}.content-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-columns{grid-template-columns:1fr}}
 @media(max-width:520px){.shell{padding:0 17px}main{padding-top:27px}.panel{padding:18px}.head{align-items:flex-start}.back{padding-top:8px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:25px}.content-stats{grid-template-columns:1fr 1fr}.page-row{grid-template-columns:82px 1fr 30px}.bars{gap:2px}}
 .trace-list{display:grid;gap:12px;margin-top:14px}.trace-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}.trace-card.mismatch{border-left:4px solid #b98c3f}.trace-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.trace-head strong{color:var(--forest)}.trace-tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#edf2eb;color:var(--forest);font-size:10px;font-weight:800}.trace-tag.warn{background:#f8f2e4;color:#70541b}.trace-finals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.trace-final{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fbfcfa;min-width:0}.trace-final b{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}.trace-final span{font-size:12px;overflow-wrap:anywhere}.trace-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}.trace-details details{border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:0}.trace-details summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--forest)}.trace-details ol{margin:8px 0 0;padding-left:22px}.trace-details li{font-size:11px;margin:6px 0;overflow-wrap:anywhere}.trace-note{font-size:11px;color:var(--muted);margin:8px 0 0}.trace-count-note{font-size:11px;color:var(--muted);margin:8px 0 0}@media(max-width:700px){.trace-finals,.trace-details{grid-template-columns:1fr}} 
+
+.problem-report-panel{margin-top:16px}
+.problem-report-mfa{margin:12px 0;padding:17px;border:1px solid #d5dfd4;border-left:4px solid #537b5b;border-radius:10px;background:#f7faf4}
+.problem-report-mfa h4{margin:0;color:var(--forest);font-size:14px}
+.problem-report-mfa p{margin:6px 0;color:var(--muted);font-size:12px}
+.problem-report-mfa-controls{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:12px}
+.problem-report-mfa-controls label{display:grid;gap:4px;min-width:220px;color:var(--muted);font-size:11px;font-weight:800}
+.problem-report-mfa-controls input{min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:14px 'DM Sans',Arial,sans-serif;letter-spacing:.14em}
+.problem-report-mfa-controls button,.problem-report-mfa button{min-height:40px;padding:8px 12px;border:0;border-radius:8px;background:var(--forest);color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+.problem-report-mfa button:disabled{opacity:.55;cursor:wait}
+.problem-report-mfa-qr{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px}
+.problem-report-mfa-qr img{width:168px;height:168px;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.problem-report-mfa-secret{display:block;max-width:100%;padding:8px 10px;border-radius:7px;background:#edf2eb;color:var(--forest);font:12px/1.5 monospace;overflow-wrap:anywhere;user-select:all}
+.problem-report-mfa-status{margin:10px 0 0!important;color:var(--muted);font-size:11px!important}
+.problem-report-mfa-status.error{color:var(--red)}
+.problem-report-content[hidden]{display:none!important}
+.problem-report-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+.problem-report-stat{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fbfcfa}
+.problem-report-stat span{display:block;color:var(--muted);font-size:10px;font-weight:700}
+.problem-report-stat strong{display:block;margin-top:4px;color:var(--forest);font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
+.problem-report-filter{display:flex;align-items:center;gap:10px;margin:15px 0;color:var(--muted);font-size:11px;font-weight:700}
+.problem-report-filter select{min-height:36px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:12px 'DM Sans',Arial,sans-serif}
+.problem-reports-list{display:grid;gap:10px}
+.problem-report-card{padding:14px;border:1px solid var(--line);border-radius:11px;background:#fff;min-width:0}
+.problem-report-card.is-new{border-left:4px solid #c18a3d}
+.problem-report-card.is-resolved{opacity:.82}
+.problem-report-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.problem-report-card-head strong{display:block;color:var(--forest);font-size:13px}
+.problem-report-date{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+.problem-report-status{display:inline-flex;align-items:center;padding:4px 8px;border-radius:20px;background:#f8f2e4;color:#70541b;font-size:10px;font-weight:800}
+.problem-report-status.in_progress{background:#edf3e9;color:#315d3d}
+.problem-report-status.resolved{background:#eef1f0;color:#58665d}
+.problem-report-meta{display:flex;gap:6px 12px;flex-wrap:wrap;margin:9px 0;color:var(--muted);font-size:10px}
+.problem-report-repeat{padding:3px 7px;border-radius:20px;background:#f8f2e4;color:#70541b;font-weight:800}
+.problem-report-description{margin:8px 0 12px;color:var(--ink);font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.problem-report-admin{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(180px,1.3fr) auto;align-items:end;gap:9px}
+.problem-report-admin label{display:grid;gap:4px;color:var(--muted);font-size:10px;font-weight:800}
+.problem-report-admin select,.problem-report-admin textarea{width:100%;min-height:37px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:11px 'DM Sans',Arial,sans-serif}
+.problem-report-admin textarea{min-height:38px;resize:vertical}
+.problem-report-admin button{min-height:37px;padding:7px 11px;border:0;border-radius:7px;background:var(--forest);color:#fff;font-size:10px;font-weight:800;cursor:pointer}
+.problem-report-admin button:disabled{opacity:.55;cursor:wait}
+.problem-report-privacy{margin:12px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+@media(max-width:720px){.problem-report-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.problem-report-admin{grid-template-columns:1fr}.problem-report-admin button{width:100%}}
+
 </style>
 </head>
 <body>
@@ -132,6 +176,68 @@ footer{border-top:1px solid var(--line);background:#fff;padding:19px 0;color:var
 <div id="practice-sets-list" class="practice-list"><div class="dash-empty">Oefensetgegevens worden geladen…</div></div>
 <div id="practice-dashboard-message" class="dash-message" role="status" aria-live="polite">De oefensetrapportages worden geladen…</div>
 
+<section class="chart-panel problem-report-panel" aria-labelledby="problem-reports-title">
+  <div class="dashboard-head">
+    <div><h3 id="problem-reports-title">Gebruikersmeldingen</h3><p>Inhoudelijke en technische signalen uit de leerling- en docentomgeving.</p></div>
+    <button class="btn secondary" id="problem-reports-refresh" type="button">Meldingen verversen</button>
+  </div>
+  <div id="problem-report-mfa-gate" class="problem-report-mfa hidden" aria-live="polite">
+    <h4>Extra verificatie voor gebruikersmeldingen</h4>
+    <p id="problem-report-mfa-copy">Voor inzage in meldingen is naast je beheerderswachtwoord een code uit een authenticator-app vereist.</p>
+    <div id="problem-report-mfa-enroll-controls" class="hidden">
+      <button id="problem-report-mfa-enroll-start" type="button">Authenticator-app instellen</button>
+      <div id="problem-report-mfa-enroll-setup" class="hidden">
+        <p>Scan de QR-code met een authenticator-app. Bewaar de geheime sleutel veilig en deel deze nooit. Voer daarna de gegenereerde zescijferige code in.</p>
+        <div class="problem-report-mfa-qr">
+          <img id="problem-report-mfa-qr" alt="QR-code voor BioScope beheerverificatie">
+          <div><p>Handmatige sleutel</p><code id="problem-report-mfa-secret" class="problem-report-mfa-secret"></code></div>
+        </div>
+        <div class="problem-report-mfa-controls">
+          <label for="problem-report-mfa-enroll-code">Code uit je authenticator-app
+            <input id="problem-report-mfa-enroll-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6">
+          </label>
+          <button id="problem-report-mfa-enroll-verify" type="button">Tweede factor bevestigen</button>
+        </div>
+      </div>
+      <div id="problem-report-mfa-incomplete" class="hidden">
+        <p>Er bestaat nog een niet-afgeronde authenticatorinstelling. Deze wordt eerst veilig opgeruimd voordat je opnieuw begint.</p>
+        <button id="problem-report-mfa-incomplete-reset" type="button">Onvoltooide instelling opruimen</button>
+      </div>
+    </div>
+    <div id="problem-report-mfa-challenge" class="hidden">
+      <p>Open je geregistreerde authenticator-app en voer de huidige zescijferige code in.</p>
+      <div class="problem-report-mfa-controls">
+        <label for="problem-report-mfa-challenge-code">Code uit je authenticator-app
+          <input id="problem-report-mfa-challenge-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6">
+        </label>
+        <button id="problem-report-mfa-challenge-verify" type="button">Verifieer en open meldingen</button>
+      </div>
+    </div>
+    <p id="problem-report-mfa-status" class="problem-report-mfa-status" role="status" aria-live="polite"></p>
+  </div>
+  <div id="problem-reports-content" class="problem-report-content" hidden>
+  <div class="problem-report-stats">
+    <div class="problem-report-stat"><span>Totaal opgehaald</span><strong id="problem-report-total">—</strong></div>
+    <div class="problem-report-stat"><span>Nieuw</span><strong id="problem-report-new">—</strong></div>
+    <div class="problem-report-stat"><span>In behandeling</span><strong id="problem-report-progress">—</strong></div>
+    <div class="problem-report-stat"><span>Afgehandeld</span><strong id="problem-report-resolved">—</strong></div>
+  </div>
+  <div class="problem-report-filter">
+    <label for="problem-report-status-filter">Toon meldingen</label>
+    <select id="problem-report-status-filter">
+      <option value="all">Alle statussen</option>
+      <option value="new">Nieuw</option>
+      <option value="in_progress">In behandeling</option>
+      <option value="resolved">Afgehandeld</option>
+    </select>
+  </div>
+  <div id="problem-reports-list" class="problem-reports-list"><div class="dash-empty">Meldingen worden geladen…</div></div>
+  <div id="problem-reports-message" class="dash-message" role="status" aria-live="polite">Meldingen worden opgehaald…</div>
+  <p class="problem-report-privacy">De meldingen zijn uitsluitend toegankelijk voor permanente beheerders met een recent geverifieerde tweede factor (AAL2). Namen, e-mailadressen, leerlingantwoorden of URL-toegangscodes worden niet door de meldmodule gevraagd.</p>
+  </div>
+</section>
+
+
 <div class="side-note">Deze gebruiksregistratie telt paginaweergaven en enkele functionele interacties. Er worden geen unieke bezoekers, namen, e-mailadressen, IP-adressen, cookies of apparaat-ID's in de gebruiksevents opgeslagen. Een paginaweergave is geen afzonderlijke bezoeker; herhaald openen of verversen telt opnieuw.</div>
 <div id="dashboard-message" class="message" role="status" aria-live="polite"></div>
 </div>
@@ -141,7 +247,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:19px 0;color:var
 </main>
 <footer><div class="shell">BioScope · Beheeromgeving · Alleen toegankelijk voor beheerders</div></footer>
 <script type="module">
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm";
 const SUPABASE_URL = "https://xhlkjruauimxrjyvqiac.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JMTRtNzb0FY30ukrmpvdRg_z2B9oRgt";
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
@@ -515,6 +621,364 @@ async function loadPracticeDashboard(){
   }
 }
 
+
+const problemReportCategoryLabels={
+  content_error:"Inhoudelijke fout",
+  unclear_content:"Vraag of uitleg is onduidelijk",
+  technical_issue:"Technisch probleem",
+  image_or_source:"Ontbrekende of verkeerde afbeelding/bron",
+  other:"Anders"
+};
+const problemReportStatusLabels={new:"Nieuw",in_progress:"In behandeling",resolved:"Afgehandeld"};
+let problemReportsCache=[];
+let problemReportsLoadGeneration=0;
+let problemReportMfaFactorId = "";
+let problemReportMfaMode = "";
+let problemReportMfaBusy = false;
+let problemReportMfaGeneration = 0;
+
+function setProblemReportMfaMessage(text, kind = "") {
+  const node = $("problem-report-mfa-status");
+  node.textContent = text;
+  node.className = "problem-report-mfa-status" + (kind ? " " + kind : "");
+}
+function showProblemReportMfaGate(messageText, mode) {
+  $("problem-report-mfa-gate").classList.remove("hidden");
+  $("problem-reports-content").hidden = true;
+  $("problem-report-mfa-copy").textContent = messageText;
+  $("problem-report-mfa-enroll-controls").classList.toggle("hidden", mode !== "enroll" && mode !== "incomplete");
+  $("problem-report-mfa-enroll-setup").classList.add("hidden");
+  $("problem-report-mfa-incomplete").classList.toggle("hidden", mode !== "incomplete");
+  $("problem-report-mfa-challenge").classList.toggle("hidden", mode !== "challenge");
+}
+function clearProblemReportMfaSetup() {
+  $("problem-report-mfa-qr").removeAttribute("src");
+  $("problem-report-mfa-secret").textContent = "";
+  $("problem-report-mfa-enroll-code").value = "";
+  $("problem-report-mfa-challenge-code").value = "";
+  problemReportMfaFactorId = "";
+  problemReportMfaMode = "";
+}
+function clearProblemReportSensitiveState() {
+  problemReportsLoadGeneration++;
+  problemReportMfaGeneration++;
+  problemReportMfaBusy = false;
+  problemReportsCache = [];
+  $("problem-reports-list")?.replaceChildren();
+  for (const id of ["problem-report-total", "problem-report-new", "problem-report-progress", "problem-report-resolved"]) {
+    const node = $(id);
+    if (node) node.textContent = "0";
+  }
+  const filter = $("problem-report-status-filter");
+  if (filter) filter.value = "all";
+  const content = $("problem-reports-content");
+  if (content) content.hidden = true;
+  const gate = $("problem-report-mfa-gate");
+  if (gate) gate.classList.add("hidden");
+  clearProblemReportMfaSetup();
+  for (const [id, label] of [
+    ["problem-report-mfa-enroll-start", null],
+    ["problem-report-mfa-enroll-verify", "Tweede factor bevestigen"],
+    ["problem-report-mfa-challenge-verify", "Verifieer en open meldingen"],
+    ["problem-report-mfa-incomplete-reset", null]
+  ]) {
+    const button = $(id);
+    if (!button) continue;
+    button.disabled = false;
+    if (label) button.textContent = label;
+  }
+  const messageNode = $("problem-reports-message");
+  if (messageNode) {
+    messageNode.textContent = "";
+    messageNode.className = "dash-message";
+  }
+}
+async function ensureProblemReportMfa(generation = problemReportMfaGeneration) {
+  const gate = $("problem-report-mfa-gate");
+  const content = $("problem-reports-content");
+  if (!gate || !content) return false;
+  const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (generation !== problemReportMfaGeneration) return false;
+  if (assurance.error || !assurance.data) throw assurance.error || new Error("MFA-status ontbreekt.");
+  if (assurance.data.currentLevel === "aal2" && assurance.data.nextLevel === "aal2") {
+    gate.classList.add("hidden");
+    content.hidden = false;
+    clearProblemReportMfaSetup();
+    return true;
+  }
+
+  const listed = await supabase.auth.mfa.listFactors();
+  if (generation !== problemReportMfaGeneration) return false;
+  if (listed.error || !listed.data) throw listed.error || new Error("Authenticatorstatus ontbreekt.");
+  const verified = (listed.data.totp || []).find(factor => factor.status === "verified");
+  if (verified) {
+    problemReportMfaFactorId = verified.id;
+    problemReportMfaMode = "challenge";
+    showProblemReportMfaGate("Je beheerdersaccount heeft een authenticator ingesteld. Verifieer een nieuwe code om de meldingen te openen.", "challenge");
+  } else {
+    const incomplete = (listed.data.totp || []).filter(factor => factor.status === "unverified");
+    if (incomplete.length) {
+      problemReportMfaFactorId = incomplete[0].id;
+      problemReportMfaMode = "incomplete";
+      showProblemReportMfaGate("Er staat een niet-afgeronde authenticatorinstelling. Ruim deze eerst op en stel de tweede factor daarna opnieuw in.", "incomplete");
+    } else {
+      problemReportMfaMode = "enroll";
+      showProblemReportMfaGate("Voor inzage in gebruikersmeldingen is een authenticator-app nodig. Dit is een eenmalige instelling voor je beheerdersaccount.", "enroll");
+    }
+  }
+  setProblemReportMfaMessage("De inhoud van de meldingen blijft afgeschermd totdat de tweede factor is bevestigd.");
+  return false;
+}
+async function startProblemReportMfaEnrollment() {
+  if (problemReportMfaBusy) return;
+  const generation = ++problemReportMfaGeneration;
+  problemReportMfaBusy = true;
+  $("problem-report-mfa-enroll-start").disabled = true;
+  try {
+    const { data, error } = await supabase.auth.mfa.enroll({
+      factorType: "totp",
+      friendlyName: "BioScope beheer"
+    });
+    if (generation !== problemReportMfaGeneration) return;
+    if (error || !data?.id || !data?.totp?.qr_code || !data?.totp?.secret) {
+      throw error || new Error("De authenticator kon niet worden ingesteld.");
+    }
+    problemReportMfaFactorId = data.id;
+    problemReportMfaMode = "enroll";
+    const qrCode = String(data.totp.qr_code);
+    $("problem-report-mfa-qr").src = qrCode.startsWith("data:image/")
+      ? qrCode
+      : "data:image/svg+xml;charset=utf-8," + encodeURIComponent(qrCode);
+    $("problem-report-mfa-secret").textContent = data.totp.secret;
+    $("problem-report-mfa-enroll-setup").classList.remove("hidden");
+    $("problem-report-mfa-enroll-code").focus();
+    setProblemReportMfaMessage("Scan de QR-code en bevestig de eerste code. De geheime sleutel wordt niet naar BioScope-servers of logs gestuurd.");
+  } catch {
+    if (generation !== problemReportMfaGeneration) return;
+    setProblemReportMfaMessage("De authenticator kon niet worden ingesteld. Controleer of MFA in Supabase Auth is ingeschakeld en probeer opnieuw.", "error");
+  } finally {
+    if (generation === problemReportMfaGeneration) {
+      problemReportMfaBusy = false;
+      $("problem-report-mfa-enroll-start").disabled = false;
+    }
+  }
+}
+async function verifyProblemReportMfa() {
+  if (problemReportMfaBusy || !problemReportMfaFactorId) return;
+  const isEnrollment = problemReportMfaMode === "enroll";
+  const codeInput = $(isEnrollment ? "problem-report-mfa-enroll-code" : "problem-report-mfa-challenge-code");
+  const code = codeInput.value.trim();
+  if (!/^\d{6}$/.test(code)) {
+    setProblemReportMfaMessage("Vul de huidige zescijferige code in.", "error");
+    codeInput.focus();
+    return;
+  }
+  const generation = problemReportMfaGeneration;
+  const button = $(isEnrollment ? "problem-report-mfa-enroll-verify" : "problem-report-mfa-challenge-verify");
+  problemReportMfaBusy = true;
+  button.disabled = true;
+  button.textContent = "Controleren…";
+  try {
+    const challenge = await supabase.auth.mfa.challenge({ factorId: problemReportMfaFactorId });
+    if (generation !== problemReportMfaGeneration) return;
+    if (challenge.error || !challenge.data?.id) throw challenge.error || new Error("MFA-challenge ontbreekt.");
+    const verified = await supabase.auth.mfa.verify({
+      factorId: problemReportMfaFactorId,
+      challengeId: challenge.data.id,
+      code
+    });
+    if (generation !== problemReportMfaGeneration) return;
+    if (verified.error) throw verified.error;
+    const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (generation !== problemReportMfaGeneration) return;
+    if (assurance.error || assurance.data?.currentLevel !== "aal2" || assurance.data?.nextLevel !== "aal2") {
+      throw assurance.error || new Error("De sessie heeft nog geen AAL2-bevestiging.");
+    }
+    clearProblemReportMfaSetup();
+    setProblemReportMfaMessage("Tweede factor bevestigd. De meldingen worden nu opgehaald.");
+    await loadProblemReports();
+  } catch {
+    if (generation !== problemReportMfaGeneration) return;
+    setProblemReportMfaMessage("De code is niet geaccepteerd of de verificatie is niet beschikbaar. Probeer de actuele code opnieuw.", "error");
+    codeInput.value = "";
+    codeInput.focus();
+  } finally {
+    if (generation === problemReportMfaGeneration) {
+      problemReportMfaBusy = false;
+      button.disabled = false;
+      button.textContent = isEnrollment ? "Tweede factor bevestigen" : "Verifieer en open meldingen";
+    }
+  }
+}
+async function clearProblemReportIncompleteMfa() {
+  if (problemReportMfaBusy || !problemReportMfaFactorId) return;
+  const generation = problemReportMfaGeneration;
+  const button = $("problem-report-mfa-incomplete-reset");
+  problemReportMfaBusy = true;
+  button.disabled = true;
+  try {
+    const { error } = await supabase.auth.mfa.unenroll({ factorId: problemReportMfaFactorId });
+    if (generation !== problemReportMfaGeneration) return;
+    if (error) throw error;
+    clearProblemReportMfaSetup();
+    await ensureProblemReportMfa();
+    if (generation !== problemReportMfaGeneration) return;
+    setProblemReportMfaMessage("Onvoltooide instelling opgeruimd. Je kunt nu opnieuw beginnen.");
+  } catch {
+    if (generation !== problemReportMfaGeneration) return;
+    setProblemReportMfaMessage("De onvoltooide factor kon niet worden opgeruimd. Neem contact op met de platformbeheerder; de meldingen blijven afgeschermd.", "error");
+  } finally {
+    if (generation === problemReportMfaGeneration) {
+      problemReportMfaBusy = false;
+      button.disabled = false;
+    }
+  }
+}
+$("problem-report-mfa-enroll-start").addEventListener("click",startProblemReportMfaEnrollment);
+$("problem-report-mfa-enroll-verify").addEventListener("click",verifyProblemReportMfa);
+$("problem-report-mfa-challenge-verify").addEventListener("click",verifyProblemReportMfa);
+$("problem-report-mfa-incomplete-reset").addEventListener("click",clearProblemReportIncompleteMfa);
+$("problem-report-mfa-enroll-code").addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();verifyProblemReportMfa();}});
+$("problem-report-mfa-challenge-code").addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();verifyProblemReportMfa();}});
+function problemReportText(tag,className,value){
+  const node=document.createElement(tag);
+  if(className)node.className=className;
+  node.textContent=value??"";
+  return node;
+}
+function renderProblemReports(){
+  const root=$("problem-reports-list");
+  if(!root)return;
+  root.replaceChildren();
+  const statusFilter=$("problem-report-status-filter")?.value||"all";
+  const repeatCounts=new Map();
+  for(const report of problemReportsCache){
+    if(report.question_id)repeatCounts.set(report.question_id,(repeatCounts.get(report.question_id)||0)+1);
+  }
+  const rows=problemReportsCache.filter(report=>statusFilter==="all"||report.status===statusFilter);
+  if(!rows.length){
+    root.append(problemReportText("div","dash-empty",problemReportsCache.length?"Geen meldingen met deze status.":"Er zijn nog geen gebruikersmeldingen."));
+    return;
+  }
+  for(const report of rows){
+    const card=problemReportText("article","problem-report-card"+(report.status==="new"?" is-new":"")+(report.status==="resolved"?" is-resolved":""));
+    const head=problemReportText("div","problem-report-card-head","");
+    const heading=problemReportText("div","","");
+    const title=problemReportText("strong","",problemReportCategoryLabels[report.category]||"Overige melding");
+    const date=problemReportText("small","problem-report-date",new Date(report.created_at).toLocaleString("nl-NL",{dateStyle:"medium",timeStyle:"short"}));
+    heading.append(title,date);
+    const status=problemReportText("span","problem-report-status "+(report.status||"new"),problemReportStatusLabels[report.status]||"Nieuw");
+    head.append(heading,status);
+    const meta=problemReportText("div","problem-report-meta","");
+    meta.append(problemReportText("span","",report.page_title||report.page_key||"BioScope-pagina"));
+    if(report.report_origin==="question"&&report.question_id){
+      meta.append(problemReportText("span","",report.question_id));
+      const repetitions=repeatCounts.get(report.question_id)||1;
+      if(repetitions>1)meta.append(problemReportText("span","problem-report-repeat",repetitions+" recente meldingen over deze vraag"));
+    }
+    if(report.exam_level&&report.exam_year&&report.exam_period){
+      meta.append(problemReportText("span","",report.exam_level.toUpperCase()+" "+report.exam_year+" · tijdvak "+report.exam_period));
+    }
+    if(report.context_label)meta.append(problemReportText("span","",report.context_label));
+    const pageLink=document.createElement("a");
+    try{
+      const safeUrl=new URL(report.page_path||"",location.origin);
+      if(safeUrl.origin===location.origin&&safeUrl.pathname){
+        pageLink.href=safeUrl.href;pageLink.target="_blank";pageLink.rel="noopener noreferrer";pageLink.textContent="Open gemelde pagina";
+        meta.append(pageLink);
+      }
+    }catch{}
+    const description=problemReportText("p","problem-report-description",report.description||"");
+    const controls=problemReportText("div","problem-report-admin","");
+    const statusLabel=problemReportText("label","","Status");
+    const statusSelect=document.createElement("select");
+    for(const [value,label] of Object.entries(problemReportStatusLabels)){
+      const option=document.createElement("option");option.value=value;option.textContent=label;statusSelect.append(option);
+    }
+    statusSelect.value=problemReportStatusLabels[report.status]?report.status:"new";
+    statusLabel.append(statusSelect);
+    const noteLabel=problemReportText("label","","Notitie voor de kwaliteitscontrole");
+    const note=document.createElement("textarea");note.maxLength=1000;note.rows=2;note.value=report.admin_note||"";note.placeholder="Oorzaak, vervolgactie of oplossing…";noteLabel.append(note);
+    const save=problemReportText("button","","Opslaan");save.type="button";
+    save.addEventListener("click",async()=>{
+      save.disabled=true;save.textContent="Opslaan…";
+      const nextStatus=statusSelect.value,now=new Date().toISOString();
+      const {data:updatedRows,error}=await supabase.from("bioscope_problem_reports").update({
+        status:nextStatus,admin_note:note.value.trim()||null,updated_at:now,resolved_at:nextStatus==="resolved"?now:null
+      }).select("id").eq("id",report.id);
+      if(error||!updatedRows?.length){
+        $("problem-reports-message").textContent=error
+          ?"Opslaan is niet gelukt. Controleer de verbinding en probeer opnieuw."
+          :"De wijziging is niet door de database bevestigd. Controleer je beheerdersrechten en vernieuw de inbox.";
+        $("problem-reports-message").className="dash-message error";save.disabled=false;save.textContent="Opnieuw proberen";return;
+      }
+      report.status=nextStatus;report.admin_note=note.value.trim()||null;report.updated_at=now;report.resolved_at=nextStatus==="resolved"?now:null;
+      $("problem-reports-message").textContent="Melding bijgewerkt.";
+      $("problem-reports-message").className="dash-message";
+      renderProblemReports();
+      updateProblemReportStats();
+    });
+    controls.append(statusLabel,noteLabel,save);
+    card.append(head,meta,description,controls);
+    root.append(card);
+  }
+}
+function updateProblemReportStats(){
+  const totals={new:0,in_progress:0,resolved:0};
+  for(const report of problemReportsCache)if(Object.hasOwn(totals,report.status))totals[report.status]++;
+  $("problem-report-total").textContent=number(problemReportsCache.length)+(problemReportsCache.length===500?" +":"");
+  $("problem-report-new").textContent=number(totals.new);
+  $("problem-report-progress").textContent=number(totals.in_progress);
+  $("problem-report-resolved").textContent=number(totals.resolved);
+}
+async function loadProblemReports(){
+  const loadGeneration=++problemReportsLoadGeneration;
+  const messageNode=$("problem-reports-message");
+  if(!messageNode)return;
+  try {
+    const allowed = await ensureProblemReportMfa();
+    if (loadGeneration !== problemReportsLoadGeneration) return;
+    if (!allowed) {
+      problemReportsCache=[];
+      updateProblemReportStats();
+      renderProblemReports();
+      return;
+    }
+  } catch {
+    if (loadGeneration !== problemReportsLoadGeneration) return;
+    problemReportsCache=[];
+    $("problem-reports-content").hidden = true;
+    $("problem-report-mfa-gate").classList.remove("hidden");
+    $("problem-report-mfa-copy").textContent = "De tweede factor kon niet worden gecontroleerd. De meldingen blijven uit veiligheid afgeschermd.";
+    $("problem-report-mfa-enroll-controls").classList.add("hidden");
+    $("problem-report-mfa-challenge").classList.add("hidden");
+    setProblemReportMfaMessage("Verificatie niet beschikbaar. Vernieuw de pagina of neem contact op met de platformbeheerder.", "error");
+    return;
+  }
+  messageNode.textContent="Gebruikersmeldingen ophalen…";messageNode.className="dash-message";
+  try{
+    const {data,error}=await supabase.from("bioscope_problem_reports")
+      .select("id,category,description,page_key,page_path,page_title,report_origin,question_id,question_number,exam_level,exam_year,exam_period,context_label,status,admin_note,created_at,updated_at,resolved_at")
+      .order("created_at",{ascending:false}).limit(500);
+    if (loadGeneration !== problemReportsLoadGeneration) return;
+    if(error)throw error;
+    problemReportsCache=Array.isArray(data)?data:[];
+    updateProblemReportStats();renderProblemReports();
+    messageNode.textContent=problemReportsCache.length===500
+      ?"De 500 meest recente meldingen worden getoond. Oudere meldingen blijven in Supabase bewaard."
+      :problemReportsCache.length+" melding(en) opgehaald.";
+    messageNode.className="dash-message";
+  }catch(error){
+    if (loadGeneration !== problemReportsLoadGeneration) return;
+    problemReportsCache=[];updateProblemReportStats();renderProblemReports();
+    messageNode.textContent="Gebruikersmeldingen konden niet worden opgehaald. Controleer of de Supabase-migratie is toegepast en de adminrol correct is ingesteld.";
+    messageNode.className="dash-message warn";
+    console.warn("BioScope-gebruikersmeldingen:",error);
+  }
+}
+$("problem-report-status-filter").addEventListener("change",renderProblemReports);
+$("problem-reports-refresh").addEventListener("click",loadProblemReports);
+
 async function verify(){
   const {data,error}=await supabase.auth.getUser();
   if(error||!data.user){show("login-view");return;}
@@ -522,7 +986,7 @@ async function verify(){
     show("denied-view");$("signed-in-user").textContent=data.user.email||"Aangemeld account";return;
   }
   show("admin-view");$("admin-user").textContent=data.user.email||"Beheerdersaccount";
-  await Promise.all([loadPackage(),loadDashboard(),loadAiSourceDashboard(),loadPracticeDashboard()]);
+  await Promise.all([loadPackage(),loadDashboard(),loadAiSourceDashboard(),loadPracticeDashboard(),loadProblemReports()]);
 }
 $("login-form").addEventListener("submit",async event=>{
   event.preventDefault();const button=$("login-button");button.disabled=true;button.textContent="Controleren…";
@@ -566,14 +1030,18 @@ $("cancel-recovery").addEventListener("click",async()=>{
 });
 async function signOut(){await supabase.auth.signOut();show("login-view");message("Je bent uitgelogd.");}
 $("signout-button").addEventListener("click",signOut);$("denied-signout").addEventListener("click",signOut);
-$("refresh-dashboard").addEventListener("click",()=>Promise.all([loadPackage(),loadDashboard(),loadAiSourceDashboard(),loadPracticeDashboard()]));
+$("refresh-dashboard").addEventListener("click",()=>Promise.all([loadPackage(),loadDashboard(),loadAiSourceDashboard(),loadPracticeDashboard(),loadProblemReports()]));
 supabase.auth.onAuthStateChange(event=>{
   if(event==="PASSWORD_RECOVERY"){show("recovery-view");message("Stel een nieuw wachtwoord in.");}
-  else if(event==="SIGNED_OUT")show("login-view");
+  else if(event==="SIGNED_OUT"){
+    clearProblemReportSensitiveState();
+    show("login-view");
+  }
 });
 const recoveryRequested=new URLSearchParams(location.hash.slice(1)).get("type")==="recovery";
 if(recoveryRequested){show("recovery-view");message("Stel een nieuw wachtwoord in.");}
 else verify().catch(()=>message("De aanmeldservice is tijdelijk niet bereikbaar.","error"));
 </script>
+<footer style="max-width:1180px;margin:18px auto;padding:10px 24px;color:#66736b;font-size:12px"><a href="../privacyverklaring.html">Privacyverklaring (concept)</a></footer>
 </body>
 </html>
