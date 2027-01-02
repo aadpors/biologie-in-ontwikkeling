@@ -119,6 +119,15 @@ test("admin review panel is wired to the existing protected admin session", () =
 
 test("the Edge Function requires Turnstile, trusted host and server-side validation", () => {
   assert.match(edge, /siteverify/);
+  const allowedFieldsStart = edge.indexOf("const allowedFields = new Set([");
+  const allowedFieldsEnd = edge.indexOf("]);", allowedFieldsStart);
+  assert.ok(allowedFieldsStart >= 0 && allowedFieldsEnd > allowedFieldsStart,
+    "The report Edge Function must keep an explicit request-field allowlist.");
+  const allowedFieldsBlock = edge.slice(allowedFieldsStart, allowedFieldsEnd);
+  assert.doesNotMatch(allowedFieldsBlock, /email|user_id|learner_answer|session_id|ip_address/i,
+    "Personal identifiers and learner answers must not be accepted report fields.");
+  assert.ok(edge.includes("Object.keys(body).some(field => !allowedFields.has(field))"),
+    "Unexpected request fields must be rejected, not silently forwarded.");
   assert.doesNotMatch(edge, /remoteip/, "The optional client IP must not be sent separately to Siteverify.");
   assert.match(edge, /result\?\.success !== true/);
   assert.match(edge, /result\.hostname === expectedHostname/);
