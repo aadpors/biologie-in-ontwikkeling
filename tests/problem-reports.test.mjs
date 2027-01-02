@@ -229,6 +229,13 @@ test("admin problem-report content is cleared from memory and the DOM on sign-ou
   assert.ok(admin.includes("problemReportsCache = [];"));
   assert.ok(admin.includes("let problemReportsLoadGeneration=0;"));
   assert.ok(admin.includes("problemReportsLoadGeneration++;"));
+  assert.ok(admin.includes("let problemReportMfaGeneration = 0;"));
+  assert.ok(admin.includes("problemReportMfaGeneration++;"));
+  assert.ok(admin.includes("const generation = ++problemReportMfaGeneration;"));
+  assert.ok(admin.includes("async function ensureProblemReportMfa(generation = problemReportMfaGeneration)"));
+  assert.ok(admin.includes("if (generation !== problemReportMfaGeneration) return false;"));
+  assert.ok(admin.includes("if (generation !== problemReportMfaGeneration) return;"));
+  assert.ok(admin.includes("problemReportMfaBusy = false;"));
   assert.ok(admin.includes("const loadGeneration=++problemReportsLoadGeneration;"));
   const staleRequestGuard = "if (loadGeneration !== problemReportsLoadGeneration) return;";
   assert.ok(admin.split(staleRequestGuard).length - 1 >= 4,
