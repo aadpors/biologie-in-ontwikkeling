@@ -1,6 +1,6 @@
 # BioScope — beveiligingsreview
 
-**Peildatum:** 1 januari 2027  
+**Peildatum:** 2 januari 2027  
 **Status:** technische review in de ontwikkelbranch; geen productieaanpassingen uitgevoerd.
 
 ## Scope en uitgangspunt
@@ -20,7 +20,9 @@ Deze technische review behandelt de meldfunctie, relevante Supabase-toegangsbeve
 - HMAC-sleutelafleiding gebruikt een eigen domeincontext, zodat de Supabase API-sleutel niet rechtstreeks als HMAC-sleutel wordt gebruikt.
 - Het IP-limiet is netwerkbreed. Bij een gedeeld school-IP deelt iedereen achter hetzelfde publieke adres dezelfde limiet. Het is geen gebruikersidentificatie.
 
-**Nog niet bewezen:** Supabase moet bevestigen dat de hosted gateway de CF-Connecting-IP-header betrouwbaar overschrijft en doorgeeft. Cloudflare waarschuwt dat IP-headers geen authenticatiebewijs zijn en dat de edge-originroute moet worden vertrouwd/geauthenticeerd. Een lokale test met een zelf ingestelde header kan dit niet bewijzen. Zolang dit niet is bevestigd met een gehoste spoof-test, is de IP-rate-limiter een vrijgaveblokkade. Een header die door een aanroeper kan worden vervalst, mag niet als betrouwbare rate-limit-identiteit worden behandeld.
+**Gehoste controle op de publieke projecthostname (2 januari 2027):** een normale, read-only CORS-preflight bereikte de Supabase API Gateway (HTTP 200). Het bijbehorende Gateway-event bevatte het veld `cf_connecting_ip`, een Cloudflare-Ray-ID en edge-colo-metadata. Dezelfde preflight met een door de client ingestelde `CF-Connecting-IP` werd door Cloudflare geweigerd (HTTP 403 / Error 1000); de unieke spoof-marker kwam niet in de Supabase Gateway-logs voor. Dit bevestigt dat de geteste publieke Supabase-hostname deze client-side spoof-aanvraag aan de Cloudflare-edge blokkeert.
+
+**Beperking en resterend vrijgavepunt:** deze controle bewijst niet dat iedere denkbare alternatieve directe originroute onmogelijk is en bewijst niet hoe Supabase een vervalste header zou verwerken wanneer een aanroeper buiten de geteste publieke route rechtstreeks een origin kon bereiken. Cloudflare waarschuwt dat visitor-IP-headers geen authenticatiebewijs zijn en dat de edge-originverbinding moet worden vertrouwd/geauthenticeerd. Behoud de IP-rate-limiter daarom als vrijgavepunt totdat de managed Supabase-route en afwezigheid van een bruikbare directe-originroute voldoende zijn bevestigd; anders moet de IP-afhankelijke limiter worden verwijderd of vervangen. Een header die door een aanroeper kan worden vervalst, mag niet als betrouwbare rate-limit-identiteit worden behandeld.
 
 ### 2. Meldings- en hashretentie
 
