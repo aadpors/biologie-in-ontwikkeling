@@ -51893,7 +51893,7 @@
       }
     }
   },
-  "generatedAt": "2027-01-02T08:48:37.932Z",
+  "generatedAt": "2027-01-02T13:39:27.582Z",
   "models": {
     "primary": "@cf/google/gemma-4-26b-a4b-it",
     "verifier": "@cf/cloudflare/clef-2",
@@ -51941,7 +51941,7 @@
   },
   "lastRun": {
     "lane": "syllabus",
-    "createdAt": "2027-01-02T08:48:36.407Z",
+    "createdAt": "2027-01-02T13:39:26.196Z",
     "selectedQuestionCount": 11,
     "processedCount": 1,
     "appliedCount": 0,
