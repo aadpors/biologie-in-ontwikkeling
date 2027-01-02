@@ -208,7 +208,7 @@ In `bibliotheek.html` werden velden uit de publicatiedataset eerder rechtstreeks
 
 - Geen productie-DML of -DDL.
 - Geen Edge Function gedeployed.
-- De Cloudflare Turnstile-widget `BioScope meldingen` is aangemaakt en de publieke sitekey staat op de previewbranch. De gebruiker bevestigt dat `CLOUDFLARE_TURNSTILE_SECRET_KEY` rechtstreeks in Supabase Edge Function Secrets is opgeslagen; deze verbinding kan dit niet onafhankelijk uitlezen. De widget is nog niet in productie gebruikt en de meldings-Edge Function is niet gedeployed.
+- De Cloudflare Turnstile-widget `BioScope meldingen` is aangemaakt en de publieke sitekey staat op de previewbranch. De gebruiker bevestigt dat `CLOUDFLARE_TURNSTILE_SECRET_KEY` rechtstreeks in Supabase Edge Function Secrets is opgeslagen; deze verbinding kan dit niet onafhankelijk uitlezen. De widget is nog niet in productie gebruikt en de meldings-Edge Function is niet gedeployed. Het Turnstile Privacy Addendum (18 juni 2025) beschrijft Cloudflare zowel als verwerker voor botdetectie als zelfstandig verwerkingsverantwoordelijke voor het gebruik van Signals om Turnstile te verbeteren; voor EU/UK noemt het addendum gerechtvaardigd belang. Dit zelfstandige doel en de mogelijke doorgifte buiten de EER zijn afzonderlijke privacyvrijgavepunten, niet iets dat alleen met een verwerkersovereenkomst kan worden afgedekt.
 - Geen Supabase Auth- of projectbrede instelling aangepast.
 - Geen externe privacyverantwoordelijke benaderd.
 
