@@ -113,41 +113,39 @@ const limiterKey = createHash("sha256")
   .digest();
 const ipHash = createHmac("sha256", limiterKey).update(limitedIp).digest("hex");
 for (let index = 0; index < 40; index++) {
-  const response = await fetch(baseUrl + "/rest/v1/rpc/consume_bioscope_problem_report_slot", {
+  const response = await fetch(baseUrl + "/rest/v1/rpc/reserve_bioscope_problem_report_slot", {
     method: "POST",
     headers: {
       apikey: serviceRoleKey,
       authorization: "Bearer " + serviceRoleKey,
       "content-type": "application/json"
     },
-    body: JSON.stringify({
-    p_ip_hash: ipHash,
-    p_token_hash: createHash("sha256").update("rate-limit-seed-" + index).digest("hex")
-  })
+    body: JSON.stringify({ p_ip_hash: ipHash })
   });
   assert.equal(response.status, 200, "Rate-limit RPC must accept service-role calls");
   assert.equal(await response.json(), "accepted", "Each of the first 40 attempts should be accepted");
 }
-const deniedAttempt = await fetch(baseUrl + "/rest/v1/rpc/consume_bioscope_problem_report_slot", {
+const deniedAttempt = await fetch(baseUrl + "/rest/v1/rpc/reserve_bioscope_problem_report_slot", {
   method: "POST",
   headers: {
     apikey: serviceRoleKey,
     authorization: "Bearer " + serviceRoleKey,
     "content-type": "application/json"
   },
-  body: JSON.stringify({
-    p_ip_hash: ipHash,
-    p_token_hash: createHash("sha256").update("rate-limit-denied-token").digest("hex")
-  })
+  body: JSON.stringify({ p_ip_hash: ipHash })
 });
 assert.equal(deniedAttempt.status, 200);
 assert.equal(await deniedAttempt.json(), "rate_limited", "The 41st attempt must be denied by the database limiter");
 
 const limited = await post(
-  report("Over-limit BioScope report", token + ".rate-limit-e2e"),
+  report("Over-limit BioScope report", "forged-token-must-not-reach-siteverify"),
   { ...baseHeaders, "cf-connecting-ip": limitedIp }
 );
-assert.equal(limited.status, 429, "The Edge Function must enforce the database rate limit");
+assert.equal(
+  limited.status,
+  429,
+  "An over-limit IP must be rejected before the Edge Function calls Siteverify, even when its token is forged"
+);
 
 const query = new URLSearchParams({
   select: "id,description,page_path,question_id",
