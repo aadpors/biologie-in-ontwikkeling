@@ -182,11 +182,23 @@ async function hashIp(ip) {
   return [...new Uint8Array(signature)].map(value => value.toString(16).padStart(2, "0")).join("");
 }
 
+async function hashToken(token) {
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(token)
+  );
+  return [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, "0")).join("");
+}
+
 async function verifyTurnstile(token, expectedHostname) {
   if (!TURNSTILE_SECRET || !isText(token, 1, 2048)) return { ok: false, unavailable: !TURNSTILE_SECRET };
   let result;
   try {
-    const payload = new URLSearchParams({ secret: TURNSTILE_SECRET, response: token });
+    // Cloudflare's documented test secret only accepts its fixed dummy token.
+    // In local CI, every synthetic token maps to that fixed upstream token while
+    // retaining a unique application token hash for replay/concurrency tests.
+    const siteVerifyToken = LOCAL_TURNSTILE_TEST_MODE ? TURNSTILE_TEST_TOKEN : token;
+    const payload = new URLSearchParams({ secret: TURNSTILE_SECRET, response: siteVerifyToken });
     const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
       method: "POST",
       headers: { "content-type": "application/x-www-form-urlencoded" },
@@ -204,8 +216,12 @@ async function verifyTurnstile(token, expectedHostname) {
     // Cloudflare's documented test keys use one fixed dummy token and return
     // hostname=example.com without an action claim. Restrict the local-only
     // shortcut to that exact token so arbitrary strings never pass CI.
+    const testPrefix = TURNSTILE_TEST_TOKEN + ".";
+    const hasUniqueTestSuffix = token.startsWith(testPrefix) &&
+      /^[A-Za-z0-9_-]{1,64}$/.test(token.slice(testPrefix.length));
     return {
-      ok: token === TURNSTILE_TEST_TOKEN && result.hostname === "example.com"
+      ok: result.hostname === "example.com" &&
+        (token === TURNSTILE_TEST_TOKEN || hasUniqueTestSuffix)
     };
   }
   return {
@@ -262,16 +278,27 @@ Deno.serve(async req => {
       }, verification.unavailable ? 503 : 403, origin);
     }
 
-    const ipHash = await hashIp(ip);
-    const { data: allowed, error: limitError } = await ADMIN.rpc("consume_bioscope_problem_report_slot", {
-      p_ip_hash: ipHash
+    const [ipHash, tokenHash] = await Promise.all([
+      hashIp(ip),
+      hashToken(body.turnstileToken)
+    ]);
+    const { data: slotResult, error: limitError } = await ADMIN.rpc("consume_bioscope_problem_report_slot", {
+      p_ip_hash: ipHash,
+      p_token_hash: tokenHash
     });
     if (limitError) {
       console.error("BioScope problem-report rate limiter unavailable");
       return json({ error: "De meldservice is tijdelijk niet beschikbaar." }, 503, origin);
     }
-    if (allowed !== true) {
+    if (slotResult === "duplicate_token") {
+      return json({ error: "Deze botcontrole is al gebruikt. Voer de controle opnieuw uit." }, 409, origin);
+    }
+    if (slotResult === "rate_limited") {
       return json({ error: "Er zijn vanaf deze verbinding te veel meldingen verstuurd. Probeer het later opnieuw." }, 429, origin);
+    }
+    if (slotResult !== "accepted") {
+      console.error("BioScope problem-report rate limiter returned an unexpected result");
+      return json({ error: "De meldservice is tijdelijk niet beschikbaar." }, 503, origin);
     }
 
     const { error: insertError } = await ADMIN
