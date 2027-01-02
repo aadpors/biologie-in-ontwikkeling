@@ -302,15 +302,15 @@ insert into public.bioscope_problem_reports (
   ('00000000-0000-4000-8000-000000000231','technical_issue','Recent report retention fixture','practice','/examenoefenen.html','BioScope test','page','new',now() - interval '179 days');
 
 select command from cron.job
- where jobname = 'bioscope-problem-report-attempt-cleanup';
+ where jobname = 'bioscope-problem-report-attempt-cleanup'
 \gexec
 
 select command from cron.job
- where jobname = 'bioscope-problem-report-token-cleanup';
+ where jobname = 'bioscope-problem-report-token-cleanup'
 \gexec
 
 select command from cron.job
- where jobname = 'bioscope-problem-report-report-retention';
+ where jobname = 'bioscope-problem-report-report-retention'
 \gexec
 
 do $scheduled_cleanup_behavior$
