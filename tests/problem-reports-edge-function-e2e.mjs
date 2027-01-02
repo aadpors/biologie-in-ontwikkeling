@@ -19,7 +19,7 @@ const baseHeaders = {
   origin,
   "cf-connecting-ip": "198.51.100.20"
 };
-const report = description => ({
+const report = (description, tokenValue = token) => ({
   category: "content_error",
   description,
   page_key: "practice",
@@ -32,7 +32,7 @@ const report = description => ({
   exam_year: 2025,
   exam_period: 1,
   context_label: "Celbiologie",
-  turnstileToken: token
+  turnstileToken: tokenValue
 });
 async function post(body, headers = baseHeaders) {
   return fetch(endpoint, { method: "POST", headers, body: JSON.stringify(body) });
@@ -86,9 +86,24 @@ const invalidToken = await post({
 });
 assert.equal(invalidToken.status, 403, "A forged Turnstile token must be rejected");
 
-const good = await post(report("Valid BioScope report from local E2E test"));
-assert.equal(good.status, 200, "A valid Turnstile submission within the limit must be accepted");
-assert.equal((await good.json()).ok, true);
+// Two nearly simultaneous requests carrying the same valid token must not
+// create two reports, even when the local Cloudflare test key accepts both
+// Siteverify calls before the database sees them.
+const replayBody = report("Valid BioScope report from local E2E test");
+const concurrent = await Promise.all([post(replayBody), post(replayBody)]);
+assert.deepEqual(
+  concurrent.map(response => response.status).sort((a, b) => a - b),
+  [200, 409],
+  "Exactly one concurrent redemption may claim a Turnstile token"
+);
+const accepted = concurrent.find(response => response.status === 200);
+assert.equal((await accepted.json()).ok, true);
+
+const crossIpReplay = await post(
+  report("Cross-IP replay must be rejected"),
+  { ...baseHeaders, "cf-connecting-ip": "198.51.100.23" }
+);
+assert.equal(crossIpReplay.status, 409, "A redeemed token must also be rejected from a different IP");
 
 // Seed the rate limiter directly with the service role. The production Edge
 // Function uses the same server-held key and HMAC algorithm for the client IP.
@@ -105,10 +120,13 @@ for (let index = 0; index < 40; index++) {
       authorization: "Bearer " + serviceRoleKey,
       "content-type": "application/json"
     },
-    body: JSON.stringify({ p_ip_hash: ipHash })
+    body: JSON.stringify({
+    p_ip_hash: ipHash,
+    p_token_hash: createHash("sha256").update("rate-limit-seed-" + index).digest("hex")
+  })
   });
   assert.equal(response.status, 200, "Rate-limit RPC must accept service-role calls");
-  assert.equal(await response.json(), true, "Each of the first 40 attempts should be accepted");
+  assert.equal(await response.json(), "accepted", "Each of the first 40 attempts should be accepted");
 }
 const deniedAttempt = await fetch(baseUrl + "/rest/v1/rpc/consume_bioscope_problem_report_slot", {
   method: "POST",
@@ -117,15 +135,18 @@ const deniedAttempt = await fetch(baseUrl + "/rest/v1/rpc/consume_bioscope_probl
     authorization: "Bearer " + serviceRoleKey,
     "content-type": "application/json"
   },
-  body: JSON.stringify({ p_ip_hash: ipHash })
+  body: JSON.stringify({
+    p_ip_hash: ipHash,
+    p_token_hash: createHash("sha256").update("rate-limit-denied-token").digest("hex")
+  })
 });
 assert.equal(deniedAttempt.status, 200);
-assert.equal(await deniedAttempt.json(), false, "The 41st attempt must be denied by the database limiter");
+assert.equal(await deniedAttempt.json(), "rate_limited", "The 41st attempt must be denied by the database limiter");
 
-const limited = await post(report("Over-limit BioScope report"), {
-  ...baseHeaders,
-  "cf-connecting-ip": limitedIp
-});
+const limited = await post(
+  report("Over-limit BioScope report", token + ".rate-limit-e2e"),
+  { ...baseHeaders, "cf-connecting-ip": limitedIp }
+);
 assert.equal(limited.status, 429, "The Edge Function must enforce the database rate limit");
 
 const query = new URLSearchParams({
