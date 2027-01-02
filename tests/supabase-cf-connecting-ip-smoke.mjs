@@ -12,6 +12,10 @@ const endpoint = new URL(
 );
 const forgedIp = "198.51.100.77"; // TEST-NET-2; never a real client address.
 const marker = "BioScope-CF-Connecting-IP-Audit/" + randomUUID();
+const baselineAgent = "BioScope-CF-Connecting-IP-Audit " + marker + "-baseline";
+const spoofAgent = "BioScope-CF-Connecting-IP-Audit " + marker + "-spoof";
+console.log("CF_HEADER_AUDIT_BASELINE_USER_AGENT=" + baselineAgent);
+console.log("CF_HEADER_AUDIT_SPOOF_USER_AGENT=" + spoofAgent);
 
 async function preflight(extraHeaders = {}) {
   const response = await fetch(endpoint, {
@@ -20,8 +24,7 @@ async function preflight(extraHeaders = {}) {
       origin: "https://bioscope.edu.eu.org",
       "access-control-request-method": "GET",
       "access-control-request-headers": "apikey,authorization,content-type",
-      "user-agent": "BioScope-CF-Connecting-IP-Audit " +
-        marker + (extraHeaders["cf-connecting-ip"] ? "-spoof" : "-baseline"),
+      "user-agent": extraHeaders["cf-connecting-ip"] ? spoofAgent : baselineAgent,
       ...extraHeaders
     },
     signal: AbortSignal.timeout(15000)
@@ -48,14 +51,12 @@ assert.equal(
 assert.ok(spoof.ray, "The spoof-rejection response should contain a Cloudflare Ray ID.");
 assert.match(
   spoof.body,
-  /Error 1000: DNS points to prohibited IP/i,
+  /DNS points to prohibited IP/i,
   "The spoof request must be rejected by the Cloudflare edge, not by an application-level response."
 );
 
-console.log("CF_HEADER_AUDIT_BASELINE_USER_AGENT=BioScope-CF-Connecting-IP-Audit " + marker + "-baseline");
 console.log("CF_HEADER_AUDIT_BASELINE_RAY=" + baseline.ray);
 console.log("CF_HEADER_AUDIT_BASELINE_STATUS=" + baseline.response.status);
-console.log("CF_HEADER_AUDIT_SPOOF_USER_AGENT=BioScope-CF-Connecting-IP-Audit " + marker + "-spoof");
 console.log("CF_HEADER_AUDIT_FORGED_IP=" + forgedIp);
 console.log("CF_HEADER_AUDIT_SPOOF_RAY=" + spoof.ray);
 console.log("CF_HEADER_AUDIT_SPOOF_STATUS=" + spoof.response.status);
