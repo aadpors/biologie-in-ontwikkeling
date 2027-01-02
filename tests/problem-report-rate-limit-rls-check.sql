@@ -282,3 +282,84 @@ begin
   end if;
 end;
 $report_rate_limit_check$;
+
+-- Execute the exact cleanup commands registered in pg_cron against disposable
+-- old/recent fixtures. This tests the job SQL itself, not just its schedule.
+insert into bioscope_private.problem_report_attempts(ip_hash,created_at)
+values
+  (repeat('a',64), now() - interval '25 hours'),
+  (repeat('b',64), now() - interval '23 hours');
+
+insert into bioscope_private.problem_report_token_claims(token_hash,created_at)
+values
+  (repeat('c',64), now() - interval '11 minutes'),
+  (repeat('d',64), now() - interval '5 minutes');
+
+insert into public.bioscope_problem_reports (
+  id,category,description,page_key,page_path,page_title,report_origin,status,created_at
+) values
+  ('00000000-0000-4000-8000-000000000230','technical_issue','Old open report cleanup fixture','practice','/examenoefenen.html','BioScope test','page','new',now() - interval '181 days'),
+  ('00000000-0000-4000-8000-000000000231','technical_issue','Recent report retention fixture','practice','/examenoefenen.html','BioScope test','page','new',now() - interval '179 days');
+
+select command from cron.job
+ where jobname = 'bioscope-problem-report-attempt-cleanup';
+\gexec
+
+select command from cron.job
+ where jobname = 'bioscope-problem-report-token-cleanup';
+\gexec
+
+select command from cron.job
+ where jobname = 'bioscope-problem-report-report-retention';
+\gexec
+
+do $scheduled_cleanup_behavior$
+begin
+  if exists (
+    select 1 from bioscope_private.problem_report_attempts
+     where ip_hash = repeat('a',64)
+  ) then
+    raise exception 'The scheduled IP cleanup must remove attempt records older than 24 hours';
+  end if;
+  if not exists (
+    select 1 from bioscope_private.problem_report_attempts
+     where ip_hash = repeat('b',64)
+  ) then
+    raise exception 'The scheduled IP cleanup must preserve recent attempt records';
+  end if;
+  if exists (
+    select 1 from bioscope_private.problem_report_token_claims
+     where token_hash = repeat('c',64)
+  ) then
+    raise exception 'The scheduled token cleanup must remove claims older than ten minutes';
+  end if;
+  if not exists (
+    select 1 from bioscope_private.problem_report_token_claims
+     where token_hash = repeat('d',64)
+  ) then
+    raise exception 'The scheduled token cleanup must preserve recent token claims';
+  end if;
+  if exists (
+    select 1 from public.bioscope_problem_reports
+     where id = '00000000-0000-4000-8000-000000000230'
+  ) then
+    raise exception 'The report-retention job must remove old open reports';
+  end if;
+  if not exists (
+    select 1 from public.bioscope_problem_reports
+     where id = '00000000-0000-4000-8000-000000000231'
+  ) then
+    raise exception 'The report-retention job must preserve recent reports';
+  end if;
+end;
+$scheduled_cleanup_behavior$;
+
+delete from bioscope_private.problem_report_attempts
+ where ip_hash in (repeat('a',64), repeat('b',64));
+delete from bioscope_private.problem_report_token_claims
+ where token_hash in (repeat('c',64), repeat('d',64));
+delete from public.bioscope_problem_reports
+ where id in (
+   '00000000-0000-4000-8000-000000000230',
+   '00000000-0000-4000-8000-000000000231'
+ );
