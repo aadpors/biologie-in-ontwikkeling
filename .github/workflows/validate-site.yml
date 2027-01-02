@@ -215,6 +215,8 @@ jobs:
         run: |
           node --check assets/problem-reports.js
           node --test tests/problem-reports.test.mjs
+      - name: Verify Supabase gateway overwrites client-supplied CF-Connecting-IP
+        run: node tests/supabase-cf-connecting-ip-smoke.mjs
       - name: Test teacher library output encoding and external URLs
         run: node --test tests/bibliotheek-output-security.test.mjs
       - name: Test exam upload Edge Function security boundaries
