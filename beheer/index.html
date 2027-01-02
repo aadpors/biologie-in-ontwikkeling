@@ -657,6 +657,26 @@ function clearProblemReportMfaSetup() {
   problemReportMfaFactorId = "";
   problemReportMfaMode = "";
 }
+function clearProblemReportSensitiveState() {
+  problemReportsCache = [];
+  $("problem-reports-list")?.replaceChildren();
+  for (const id of ["problem-report-total", "problem-report-new", "problem-report-progress", "problem-report-resolved"]) {
+    const node = $(id);
+    if (node) node.textContent = "0";
+  }
+  const filter = $("problem-report-status-filter");
+  if (filter) filter.value = "all";
+  const content = $("problem-reports-content");
+  if (content) content.hidden = true;
+  const gate = $("problem-report-mfa-gate");
+  if (gate) gate.classList.add("hidden");
+  clearProblemReportMfaSetup();
+  const messageNode = $("problem-reports-message");
+  if (messageNode) {
+    messageNode.textContent = "";
+    messageNode.className = "dash-message";
+  }
+}
 async function ensureProblemReportMfa() {
   const gate = $("problem-report-mfa-gate");
   const content = $("problem-reports-content");
@@ -972,7 +992,10 @@ $("signout-button").addEventListener("click",signOut);$("denied-signout").addEve
 $("refresh-dashboard").addEventListener("click",()=>Promise.all([loadPackage(),loadDashboard(),loadAiSourceDashboard(),loadPracticeDashboard(),loadProblemReports()]));
 supabase.auth.onAuthStateChange(event=>{
   if(event==="PASSWORD_RECOVERY"){show("recovery-view");message("Stel een nieuw wachtwoord in.");}
-  else if(event==="SIGNED_OUT")show("login-view");
+  else if(event==="SIGNED_OUT"){
+    clearProblemReportSensitiveState();
+    show("login-view");
+  }
 });
 const recoveryRequested=new URLSearchParams(location.hash.slice(1)).get("type")==="recovery";
 if(recoveryRequested){show("recovery-view");message("Stel een nieuw wachtwoord in.");}
