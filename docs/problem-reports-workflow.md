@@ -16,7 +16,7 @@ De tabel `public.bioscope_problem_reports` is de centrale inbox voor inhoudelijk
 
 - Bezoekers kunnen alleen via de publieke Edge Function een melding indienen nadat de Turnstile-token server-side is goedgekeurd. De browser heeft geen rechtstreeks INSERT-recht op de meldingentabel.
 - Alleen een permanente BioScope-admin met server-beheerde `app_metadata.role=admin` mag meldingen lezen en bijwerken.
-- De meldingstabel slaat geen leerlingnaam, e-mailadres, account-ID, onversleuteld IP-adres, apparaat-ID, browser-user-agent, leerlingantwoord, chatbericht of URL-query/hash op. Voor de tijdelijke snelheidslimiet wordt apart een HMAC-hash van het door Cloudflare aangeleverde publieke IP-adres bewaard. Bij een gedeeld schoolnetwerk identificeert dit in eerste instantie het uitgaande netwerkadres, niet een individuele leerling; of koppeling naar een persoon mogelijk is, hangt af van aanvullende netwerkregistraties en de concrete toegang daartoe. De conceptmigratie plant onafhankelijke verwijdering van hashes ouder dan 24 uur elke vijf minuten; de bestaande limiter ruimt ze ook op bij een volgende geverifieerde inzending. De geplande taak is pas actief nadat de migratie is toegepast.
+- De meldingstabel slaat geen leerlingnaam, e-mailadres, account-ID, onversleuteld IP-adres, apparaat-ID, browser-user-agent, leerlingantwoord, chatbericht of URL-query/hash op. Voor de tijdelijke snelheidslimiet wordt apart een HMAC-hash van het door Cloudflare aangeleverde publieke IP-adres bewaard. De limiter reserveert vóór Siteverify een plaats voor iedere goed gevormde inzendpoging; ook een ongeldige of verlopen Turnstile-token telt dus mee, zodat ongeldige verzoeken de externe Siteverify-dienst niet onbegrensd kunnen aanroepen. Bij een gedeeld schoolnetwerk identificeert de hash in eerste instantie het uitgaande netwerkadres, niet een individuele leerling; of koppeling naar een persoon mogelijk is, hangt af van aanvullende netwerkregistraties en de concrete toegang daartoe. Een cronjob verwijdert IP-HMAC-records na 24 uur en een aparte tokenclaim-cronjob verwijdert tokenhashes na tien minuten (uiterlijk circa vijftien minuten); beide draaien elke vijf minuten nadat de migratie bewust op een omgeving is toegepast.
 - Dit zegt niet dat de totale verwerking anoniem is: Supabase documenteert dat API Gateway-logs onder meer `cf-connecting-ip` en `user-agent` kunnen bevatten en dat Edge Function-invocationlogs onder meer `user-agent` kunnen bevatten. Controleer welke logbronnen de Functions-route vastleggen en welke bewaartermijn daarop geldt; de actuele Free-retentie voor API-/databaselogs is één dag. Zie het privacyreviewdocument voor de exacte afbakening.
 - Bij oefensets wordt alleen het pad van de pagina opgeslagen; toegangscodes en andere queryparameters worden uitgesloten.
 - De meldfunctie ondersteunt geen bestanden of screenshots. Vraag melders geen persoonsgegevens in het vrije tekstveld op te nemen.
@@ -34,11 +34,12 @@ Het aantal meldingen bij een vraag telt inzendingen, niet unieke leerlingen. Omd
 Meldingen lopen niet rechtstreeks via de browser naar de databasetabel. De browser roept de publieke Edge Function `bioscope-submit-problem-report` aan. Die function:
 
 - weigert Origins buiten de expliciete BioScope-hostnamen;
-- eist een geldige Cloudflare Turnstile-token en controleert server-side de Siteverify-uitkomst, hostname en action `problem_report`;
 - gebruikt het door de Cloudflare-edge aangeleverde `CF-Connecting-IP` voor de limiter; caller-supplied `X-Forwarded-For` wordt niet vertrouwd;
 - bewaart alleen een HMAC-SHA-256-hash van dat adres, nooit het ruwe IP-adres;
-- staat maximaal 40 door Turnstile geverifieerde inzendpogingen per 15 minuten en 200 per 24 uur per verbinding toe;
-- slaat het Turnstile-token niet op. De conceptmigratie plant verwijdering van HMAC-hashes ouder dan 24 uur elke vijf minuten; de bestaande limiter ruimt ze ook op bij een volgende geverifieerde inzending.
+- reserveert vóór Siteverify een netwerkbrede rate-limitplaats; ook ongeldige of verlopen Turnstile-tokens tellen mee, zodat ongeldige verzoeken de externe Siteverify-dienst niet onbegrensd kunnen aanroepen;
+- staat maximaal 40 goed gevormde inzendpogingen per 15 minuten en 200 per 24 uur per verbinding toe;
+- eist daarna een geldige Cloudflare Turnstile-token en controleert server-side de Siteverify-uitkomst, hostname en action `problem_report`;
+- claimt na een geslaagde Siteverify de SHA-256-hash van het token atomisch in een aparte private tabel. Ruwe tokens worden niet opgeslagen; tokenhashes worden na tien minuten verwijderd (uiterlijk circa vijftien minuten door de vijfminuten-cron).
 
 De aparte limiettabel staat in het niet-blootgestelde schema `bioscope_private`. Alleen de service role mag de limiter gebruiken. Anonieme en aangemelde browserrollen hebben geen INSERT-recht op de meldingentabel en kunnen de limiter niet aanroepen.
 
@@ -50,8 +51,8 @@ Zolang de geheime sleutel in de omgeving waar de functie draait ontbreekt, weige
 
 ## Aanvullende vrijgavevoorwaarden
 
-- Laat vóór publieke activering de voorsteltermijn van 180 dagen voor meldinginhoud goedkeuren of aanpassen. De automatische verwijdertaak staat in de conceptmigratie, maar draait pas nadat die migratie bewust op een omgeving is toegepast. De HMAC-hashes worden onafhankelijk elke vijf minuten na 24 uur verwijderd.
-- Werk vóór activering de algemene privacyverklaring bij en laat deze goedkeuren. Er staat nu een conceptpagina privacyverklaring.html met placeholders en noindex; beschrijf daarin de gegevens in de melding, het doel, de beperkte beheerderstoegang, de goedgekeurde bewaartermijn en de tijdelijke HMAC-hash voor misbruikbeperking. De invoer waarschuwt gebruikers om geen persoonsgegevens te vermelden, maar kan dat niet technisch afdwingen.
+- Laat vóór publieke activering de voorsteltermijn van 180 dagen voor meldinginhoud goedkeuren of aanpassen. De automatische verwijdertaak staat in de conceptmigratie, maar draait pas nadat die migratie bewust op een omgeving is toegepast. IP-HMAC-attemptrecords worden elke vijf minuten na 24 uur verwijderd en tokenclaimhashes elke vijf minuten na tien minuten.
+- Werk vóór activering de algemene privacyverklaring bij en laat deze goedkeuren. Er staat nu een conceptpagina privacyverklaring.html met placeholders en noindex; beschrijf daarin de gegevens in de melding, het doel, de beperkte beheerderstoegang, de goedgekeurde bewaartermijn, de tijdelijke HMAC-hash en de korte tokenclaimhash. De invoer waarschuwt gebruikers om geen persoonsgegevens te vermelden, maar kan dat niet technisch afdwingen.
 - Controleer bij de eerste gehoste test dat `CF-Connecting-IP` niet door een aanroeper kan worden vervalst. De lokale CI draait zonder de publieke Supabase/Cloudflare-ingangslaag en bewijst die netwerk-eigenschap dus niet.
 - Voer na het veilig configureren van de Supabase Function Secret een echte gehoste Turnstile-test uit: één verse token moet slagen en hergebruik van dezelfde token moet worden geweigerd. Die test is nog niet uitgevoerd.
 
