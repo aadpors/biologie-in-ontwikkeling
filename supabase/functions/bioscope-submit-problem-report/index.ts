@@ -81,6 +81,12 @@ function validateReport(body) {
   const categories = new Set(["content_error", "unclear_content", "technical_issue", "image_or_source", "other"]);
   const pageKeys = new Set(["home", "practice", "teacher", "shared_practice", "teacher_report", "conversation", "other"]);
   if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+  const allowedFields = new Set([
+    "category", "description", "page_key", "page_path", "page_title",
+    "report_origin", "question_id", "question_number", "exam_level",
+    "exam_year", "exam_period", "context_label", "turnstileToken"
+  ]);
+  if (Object.keys(body).some(field => !allowedFields.has(field))) return null;
   if (!categories.has(body.category) || !pageKeys.has(body.page_key)) return null;
   if (!isText(body.description, 10, 3000)) return null;
   if (!isText(body.page_path, 1, 240) || !body.page_path.startsWith("/") ||
