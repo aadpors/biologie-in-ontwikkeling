@@ -101,10 +101,10 @@ body{font-family:'DM Sans',Arial,sans-serif}
 </div>
   </section>
 </main>
-<footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Kijk verder dan het boek.</span><span>Verdiepen · Contexten · Verbinden · Oefenen</span></div></footer>
+<footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Kijk verder dan het boek.</span><span>Verdiepen · Contexten · Verbinden · Oefenen</span><span><a href="./privacyverklaring.html">Privacyverklaring (concept)</a></span></div></footer>
 <script type="module">
 import { mountContextenbibliotheek } from "./assets/js/contextenbibliotheek.mjs";
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm";
 
 const supabase = createClient(
   "https://xhlkjruauimxrjyvqiac.supabase.co",
@@ -159,5 +159,6 @@ init().catch(error=>{
 });
 </script>
 <script type="module" src="./assets/js/bioscope-tooltips.js"></script>
+<script type="module" src="./assets/problem-reports.js"></script>
 </body>
 </html>

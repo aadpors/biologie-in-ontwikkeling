@@ -88,6 +88,12 @@ try {
   });
   assert.equal(wrongContentType.response.status, 415, "Signup must reject non-JSON requests");
 
+  const oversizedSignup = await callFunction("bioscope-learner-accounts", {
+    body: { pin: "1".repeat(9000) },
+    extraHeaders: { "cf-connecting-ip": "203.0.113.10" }
+  });
+  assert.equal(oversizedSignup.response.status, 413, "Signup must reject request bodies above 8 KiB");
+
   // No Authorization header is sent here: verify_jwt=false must let first-time
   // account creation reach the function before a learner JWT exists.
   const created = checkOk(await callFunction("bioscope-learner-accounts", {
@@ -103,6 +109,12 @@ try {
     extraHeaders: { "cf-connecting-ip": "203.0.113.19" }
   });
   assert.equal(blockedLoginOrigin.response.status, 403, "Login must reject an unapproved website origin");
+
+  const oversizedLogin = await callFunction("bioscope-learner-login", {
+    body: { code: created.learner_code, pin: "1".repeat(9000) },
+    extraHeaders: { "cf-connecting-ip": "203.0.113.19" }
+  });
+  assert.equal(oversizedLogin.response.status, 413, "Login must reject request bodies above 8 KiB");
 
   for (let attempt = 1; attempt <= 5; attempt++) {
     const wrongPin = await callFunction("bioscope-learner-login", {

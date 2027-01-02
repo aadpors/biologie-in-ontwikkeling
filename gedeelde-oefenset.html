@@ -57,7 +57,7 @@
  </section>
  <section id="student-view" class="shared-set-panel hidden"><div id="student-content">Oefenset laden…</div></section>
 </main>
-<footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Gedeelde oefensets · formatief oefenen</span><span>Er worden geen antwoorden ingeleverd of becijferd.</span></div></footer>
+<footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Gedeelde oefensets · formatief oefenen</span><span>Er worden geen antwoorden ingeleverd of becijferd.</span><span><a href="./privacyverklaring.html">Privacyverklaring (concept)</a></span></div></footer>
 <script>
 "use strict";
 const shareCode=(new URLSearchParams(location.search).get("oefenen")||"").trim().toUpperCase();
@@ -91,5 +91,6 @@ $("student-code").addEventListener("input",()=>{
 });
 </script>
 <script type="module" src="./assets/js/bioscope-tooltips.js"></script>
+<script type="module" src="./assets/problem-reports.js"></script>
 </body>
 </html>

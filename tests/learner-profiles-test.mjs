@@ -232,9 +232,13 @@ assert.doesNotMatch(loginEdge,/console\.(log|error).*pin/i,"Login server logs mu
 
 assert.match(edge,/req\.headers\.get\("cf-connecting-ip"\)/);
 assert.doesNotMatch(edge,/req\.headers\.get\("x-forwarded-for"\)/);
-assert.match(edge,/^\s*if \(!ALLOWED_ORIGINS\.has\(origin\)\)/m);
-assert.match(edge,/includes\("application\/json"\)/,"Learner signup endpoint must reject requests without a JSON content type");
-assert.match(edge,/415, origin/,"Non-JSON signup requests must fail before parsing/provisioning");
+assert.match(edge,/const PRODUCTION_ORIGINS = new Set\(\[/,"Learner signup must have a dedicated production Origin allowlist");
+assert.match(edge,/!HOSTED_EDGE_RUNTIME && LOCAL_DEVELOPMENT_ORIGINS\.has\(origin\)/,"Learner signup must allow localhost only outside the hosted runtime");
+assert.match(edge,/if \(!isAllowedOrigin\(origin\)\)/,"Learner signup must reject unapproved origins before provisioning");
+assert.match(edge,/async function readJsonBody\(req: Request\)/,"Learner signup must parse a bounded JSON stream");
+assert.match(edge,/MAX_REQUEST_BODY_BYTES = 8 \* 1024/,"Learner signup JSON must be capped at 8 KiB");
+assert.match(edge,/RequestBodyError\(415,/,"Learner signup must reject non-JSON content types");
+assert.match(edge,/error\.status, origin/,"Request parsing errors must retain their safe HTTP status");
 assert.match(edge,/function isWeakPin\(pin: string\)/);
 assert.match(edge,/isWeakPin\(pin\)/);
 const weakPinSource=edge.match(/function isWeakPin\(pin: string\) \{[\s\S]*?\n\}/)?.[0];
@@ -338,8 +342,9 @@ assert.match(html,/if\(learnerAuthFlowBusy\)throw new Error/,"Concurrent passwor
 assert.match(html,/const activationBefore=learnerActivationToken/,"Login must snapshot activation generation before validating the profile");
 assert.match(html,/if\(learnerActivationToken===activationBefore\+1\)await supabase\.auth\.signOut\(\{scope:"local"\}\)/,"A stale activation must not locally sign out a newer account/session");
 
-assert.match(deleteEdge,/const ALLOWED_ORIGINS = new Set\(\[/,"Delete endpoint must use an explicit origin allowlist");
-assert.match(deleteEdge,/if \(!ALLOWED_ORIGINS\.has\(origin\)\) return json\(\{ error:/,"Delete endpoint must reject unapproved browser origins before privileged processing");
+assert.match(deleteEdge,/const PRODUCTION_ORIGINS = new Set\(\[/,"Delete endpoint must use an explicit production Origin allowlist");
+assert.match(deleteEdge,/!HOSTED_EDGE_RUNTIME && LOCAL_DEVELOPMENT_ORIGINS\.has\(origin\)/,"Delete endpoint must allow localhost only outside the hosted runtime");
+assert.match(deleteEdge,/if \(!isAllowedOrigin\(origin\)\) return json\(\{ error:/,"Delete endpoint must reject unapproved browser origins before privileged processing");
 assert.match(deleteEdge,/if \(req\.method !== "POST"\) return json\(\{ error: "Gebruik POST\." \}, 405, origin\)/,"Delete endpoint must reject non-POST requests");
 assert.ok(deleteEdge.includes("if (!/^Bearer") && deleteEdge.includes("test(authorization))"),"Delete endpoint must require a syntactically valid Bearer token");
 assert.match(deleteEdge,/"access-control-allow-methods": "POST, OPTIONS"/,"Delete endpoint CORS must expose only POST and preflight");

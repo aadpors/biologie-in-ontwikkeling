@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioScope | Privacyverklaring — concept</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:light;--green:#123b32;--moss:#537b5b;--ink:#182820;--muted:#66736b;--line:#e2e8e0;--paper:#f7f8f4;--white:#fff;--warning:#8b4b10;--warning-bg:#fff5e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 'DM Sans',Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.head{max-width:980px;margin:auto;padding:17px 24px;display:flex;justify-content:space-between;gap:15px;align-items:center}
+.brand{font:800 18px Arial,sans-serif;color:var(--green);text-decoration:none}
+.back{color:var(--green);font-size:13px;font-weight:700}
+main{max-width:900px;margin:34px auto 70px;padding:0 24px}
+h1,h2,h3{color:var(--green);line-height:1.25}
+h1{font-size:clamp(30px,5vw,42px);margin:7px 0 8px}
+h2{font-size:22px;margin:30px 0 10px}
+h3{font-size:16px;margin:19px 0 6px}
+.lead{font-size:17px;color:var(--muted);max-width:760px;margin:0 0 22px}
+.notice{padding:18px 20px;border:1px solid #e8c89f;border-left:5px solid var(--warning);border-radius:11px;background:var(--warning-bg);color:#58340f;margin:20px 0 26px}
+.notice strong{display:block;font-size:15px;margin-bottom:4px}
+.notice p{margin:0}
+.panel{padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:14px 0}
+p{margin:8px 0}
+ul{padding-left:22px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th,td{padding:10px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{color:var(--green);background:#f4f7f2}
+.placeholder{padding:1px 5px;border-radius:4px;background:#fff0d9;color:#7a3d08;font-weight:700}
+.small{font-size:12px;color:var(--muted)}
+footer{max-width:900px;margin:0 auto;padding:0 24px 35px;color:var(--muted);font-size:12px}
+a{color:var(--green)}
+@media(max-width:620px){main{margin-top:22px;padding:0 16px}.head{padding:14px 16px}.panel{padding:16px}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<header><div class="head"><a class="brand" href="./index.html">BioScope</a><a class="back" href="./index.html">Terug naar BioScope</a></div></header>
+<main>
+<p class="small">Privacy en gegevensbescherming · Conceptversie 1 januari 2027</p>
+<h1>Privacyverklaring BioScope</h1>
+<p class="lead">In deze verklaring staat welke gegevens BioScope verwerkt, waarom dat gebeurt en welke keuzes en rechten je hebt.</p>
+
+<div class="notice" role="status" aria-live="polite">
+<strong>CONCEPT — nog niet publiceren</strong>
+<p>Deze tekst is opgesteld op basis van de huidige code en technische configuratie. De verwerkingsverantwoordelijke, wettelijke grondslagen, bewaartermijnen, leveranciersafspraken en contactgegevens zijn nog niet formeel bevestigd. De tekst is daarom nog geen goedgekeurde privacyverklaring. De onderdelen tussen blokhaken moeten door de school of andere verantwoordelijke worden ingevuld en gecontroleerd.</p>
+</div>
+
+<section class="panel">
+<h2>1. Wie is verantwoordelijk?</h2>
+<p>De verwerkingsverantwoordelijke voor BioScope is <span class="placeholder">[volledige juridische naam van de verantwoordelijke organisatie]</span>, gevestigd te <span class="placeholder">[adres]</span>.</p>
+<p>De privacycontactpersoon is bereikbaar via <span class="placeholder">[bevestigd privacy-e-mailadres of contactformulier]</span>. De actuele contactgegevens van de functionaris voor gegevensbescherming of privacy officer moeten hier worden vermeld.</p>
+<p>BioScope is een digitaal platform voor het verdiepen, verbinden en oefenen van biologie. De technische beheerder van het platform is niet automatisch de juridische verwerkingsverantwoordelijke. Die rol moet door de bevoegde organisatie worden vastgesteld.</p>
+</section>
+
+<h2>2. Welke gegevens verwerkt BioScope?</h2>
+<p>Welke gegevens worden verwerkt, hangt af van de functies die je gebruikt.</p>
+
+<section class="panel">
+<h3>Leerlingprofiel en voortgang</h3>
+<ul>
+<li>Een leerlingprofiel gebruikt een willekeurige leerlingcode en een pincode. Er is voor dit profiel geen persoonlijk e-mailadres of leerlingnaam nodig.</li>
+<li>Supabase Auth beheert de accountidentificatie en de inloggegevens. De pincode wordt niet als leesbare tekst in de BioScope-profieltabel opgeslagen; Supabase Auth beheert de wachtwoordhash.</li>
+<li>Bij een gekoppelde oefenset kan BioScope de gekozen antwoorden, zelfbeoordeling, vraag-ID's, voortgang, eerste poging en tijdstippen opslaan.</li>
+<li>De docent die de betreffende oefenset heeft gemaakt, kan de voortgang en eerste pogingen van deelnemers aan die oefenset bekijken. Andere docenten krijgen hierdoor niet automatisch toegang.</li>
+</ul>
+</section>
+
+<section class="panel">
+<h3>Docent- en beheeraccounts</h3>
+<ul>
+<li>Voor een docent- of beheeraccount verwerkt BioScope het e-mailadres en de account- en sessiegegevens die nodig zijn om veilig in te loggen.</li>
+<li>Bij een docent worden oefensets, titels, instructies, geselecteerde examenopgaven, publicatiestatus en deelcodes aan het account gekoppeld.</li>
+<li>Beheerdersrechten worden aan de serverzijde vastgelegd. Een bezoeker kan zichzelf niet via de website een beheerdersrol geven.</li>
+</ul>
+</section>
+
+<section class="panel">
+<h3>Gebruiksstatistieken</h3>
+<p>BioScope bevat een beperkte gebruiksmeting voor gebeurtenissen zoals paginaweergaven en het openen van onderdelen. De openbare browserrol heeft momenteel echter geen schrijfrecht op de statistiektabel. Nieuwe gebeurtenissen worden daardoor niet via de publieke website opgeslagen. In de ontwikkelversie zijn de publieke schrijfverzoeken uitgeschakeld totdat doel, wettelijke grondslag, bewaartermijn en bescherming tegen misbruik formeel zijn vastgesteld.</p>
+<p>De database bevat nog historische gebruiksrecords. De tabel bevat uitsluitend een numerieke rij-ID, gebeurtenistype, pagina-indeling en tijdstip; geen naam, account-ID, cookie-ID, apparaat-ID of IP-adres. De bewaartermijn en het opruimproces voor deze historische records moeten nog worden vastgesteld.</p>
+<p>Dit betekent niet dat hosting- en beveiligingsleveranciers geen technische verzoekgegevens verwerken. Hun platformlogs zijn een afzonderlijke gegevensstroom.</p>
+</section>
+
+<section class="panel">
+<h3>Meldingen over een probleem</h3>
+<p>De meldfunctie is op dit moment alleen als concept in de ontwikkelbranch opgenomen en is niet beschikbaar in de productieomgeving. Bij een toekomstige activering kan een melding bestaan uit de categorie, vrije tekst, pagina- en vraaggegevens, status, interne notitie en tijdstippen.</p>
+<p>De meldfunctie vraagt niet om een naam, e-mailadres, leerlingantwoord of bijlage. Vul zelf ook geen namen of andere persoonsgegevens in de vrije tekst in. De technische spambeperking kan tijdelijk een HMAC-gebaseerde, gepseudonimiseerde verbindingsidentifier van het publieke IP-adres gebruiken. Deze identifier is niet hetzelfde als anonieme gegevens en kan, afhankelijk van de context en de mogelijkheid om iemand indirect te onderscheiden, als persoonsgegeven gelden. De ruwe IP-waarde wordt niet in de BioScope-rate-limittabel opgeslagen. Het voorstel is de HMAC-identifier na 24 uur automatisch te verwijderen; deze termijn moet vóór ingebruikname worden goedgekeurd.</p>
+<p>Voor de botcontrole is Cloudflare Turnstile voorzien, maar de productiewidget is nog niet ingericht. De widget kan technische signalen zoals IP-adres, browserinformatie, TLS-fingerprint, sitekey en origin verwerken. De functie wordt pas geactiveerd na een afzonderlijke privacy- en beveiligingsbeoordeling.</p>
+</section>
+
+<section class="panel">
+<h3>Gesprekken en e-mailnotificaties</h3>
+<p>Vraaggebonden gesprekken en e-mailnotificaties zijn in de ontwikkelcode voorbereid, maar waren op de peildatum niet als Supabase Edge Function in de productieomgeving aanwezig. Als deze functie later wordt geactiveerd, worden berichtinhoud, tijdstippen, de gekoppelde oefenset en vraag en de betrokken accounts verwerkt. Een notificatie kan daarnaast via Mailjet naar het e-mailadres van de docent worden verstuurd. De exacte bewaartermijn, contractuele afspraken en doorgiften moeten vóór activering worden vastgesteld.</p>
+</section>
+
+<section class="panel">
+<h3>AI-ondersteuning</h3>
+<p>De leerlinggerichte BioScope AI-coach staat in de huidige configuratie uit. De huidige database kan bij een toekomstig gebruik wel beperkte metadata vastleggen, zoals dat voor een bepaalde leerling en examenvraag succesvol AI-antwoord is geleverd en hoe vaak dat is gebeurd. De metadata bevat geen prompt of leerlingantwoord. Voordat de AI-coach wordt ingeschakeld, moet afzonderlijk worden vastgelegd welke inhoud naar welke AI-dienst gaat, waar die wordt verwerkt en onder welke voorwaarden.</p>
+</section>
+
+<section class="panel">
+<h3>Examenbronnen en bestandsinventarisatie</h3>
+<p>Een permanente BioScope-beheerder kan officiële examenbronbestanden (PDF's) uploaden om deze te inventariseren. Het bestand, de bestandsnaam, bestandsgrootte, opslaglocatie, verwerkingsstatus en de uit de PDF afgeleide tekst- en paginametadata kunnen daarvoor in de private Supabase-opslag en database worden verwerkt. Dit proces is bedoeld voor examenbronmateriaal en niet voor leerlingantwoorden, leerlingwerk of documenten met persoonsgegevens. Upload geen bestanden met namen, leerlinggegevens of andere persoonlijke informatie.</p>
+<p>De bestandsverwerking verloopt via een beveiligde Supabase Edge Function. De concrete bewaartermijn voor bronbestanden en inventarisgegevens moet vóór publicatie worden vastgesteld. De mogelijkheid om ZIP-bestanden te inventariseren is in de ontwikkelversie tijdelijk uitgeschakeld; deze functie wordt pas na een afzonderlijke beveiligingscontrole opnieuw beschikbaar.</p>
+</section>
+
+<h2>3. Waarom worden gegevens verwerkt?</h2>
+<p>De beoogde doelen zijn:</p>
+<ul>
+<li>leerlingen toegang geven tot hun profiel en hun eigen oefenvoortgang;</li>
+<li>docenten hun eigen oefensets laten maken, delen en begeleiden;</li>
+<li>de beveiliging, beschikbaarheid en betrouwbaarheid van BioScope bewaken;</li>
+<li>de werking en bruikbaarheid van het platform verbeteren; beperkte gebruiksmeting is in de huidige ontwikkelversie uitgeschakeld totdat doel, grondslag en bewaartermijn zijn vastgesteld;</li>
+<li>na activering meldingen onderzoeken en fouten verbeteren.</li>
+</ul>
+<p>De juridische grondslag voor elk doel moet door de verwerkingsverantwoordelijke worden vastgesteld en in deze verklaring worden ingevuld: <span class="placeholder">[per doel de bevestigde AVG-grondslag invullen]</span>. Deze grondslag wordt niet afgeleid uit de technische inrichting.</p>
+
+<h2>4. Met wie worden gegevens gedeeld?</h2>
+<table>
+<thead><tr><th>Partij</th><th>Rol in het platform</th><th>Wat moet worden bevestigd?</th></tr></thead>
+<tbody>
+<tr><td>Supabase</td><td>Database, accountbeheer, authenticatie, Edge Functions en private opslag van examenbronbestanden.</td><td>De primaire projectregio is Stockholm (EU-noord). Ook platformlogs, accountmetadata, telemetrie en support kunnen andere verwerkingslocaties hebben. Controleer de actuele verwerkersovereenkomst, subverwerkers en internationale doorgiften.</td></tr>
+<tr><td>GitHub Pages / GitHub</td><td>Publicatie van de statische website en hosting van de broncode. De docent-/beheeromgeving vraagt daarnaast via de browser openbare repository- en workflowmetadata op bij de GitHub API.</td><td>Controleer de actuele hosting- en API-voorwaarden, technische logverwerking en toepasselijke afspraken.</td></tr>
+<tr><td>Google Fonts</td><td>Levert de lettertypen DM Sans, Manrope en DM Mono aan de browser via de stylesheet.</td><td>De browser maakt daarvoor verzoeken naar Google. Het IP-adres en technische requestinformatie zijn nodig om de lettertypen af te leveren. Google stelt dat de Fonts API niet wordt gebruikt om bezoekersprofielen te maken of advertenties te personaliseren. De verantwoordelijke moet de leveranciers- en doorgiftebeoordeling bevestigen.</td></tr>
+<tr><td>jsDelivr CDN</td><td>Levert de JavaScriptbibliotheek `@supabase/supabase-js` aan verschillende BioScope-pagina's.</td><td>Bij CDN-verzoeken kunnen onder meer IP-adres, browsertype/-versie, verwijzende domeinnaam, aangevraagde URL en tijdstip worden verwerkt. jsDelivr gebruikt ook externe CDN-aanbieders die toegang hebben tot IP-adres en browserinformatie. Controleer de actuele privacyverklaring, subverwerkers en internationale doorgiften.</td></tr>
+<tr><td>Cloudflare</td><td>Turnstile is voorzien als toekomstige botcontrole; de leerlinggerichte AI-coach staat uit.</td><td>Turnstile is nog niet geactiveerd. Controleer vóór activering de signalen, verwerkersafspraken, subverwerkers en mogelijke verwerking buiten de EER.</td></tr>
+<tr><td>Mailjet</td><td>Voorbereide e-mailnotificaties bij gesprekken met een docent.</td><td>De notificatiefunctie is nog niet in productie geactiveerd. Controleer vóór activering de inhoud van notificaties, bewaartermijnen en doorgiften.</td></tr>
+</tbody>
+</table>
+<p>Google Fonts en jsDelivr worden gebruikt om lettertypen en de Supabase JavaScript-client aan de browser te leveren. Deze verzoeken kunnen IP-adres en technische browsergegevens aan de betreffende leverancier tonen. De <a href="https://fonts.googleblog.com/2022/11/your-privacy-and-google-fonts.html" target="_blank" rel="noopener noreferrer">Google Fonts-privacyuitleg</a> vermeldt dat de Fonts API niet wordt gebruikt voor bezoekersprofilering of advertenties. De <a href="https://github.com/jsdelivr/jsdelivr/blob/master/Privacy%20Policy.md" target="_blank" rel="noopener noreferrer">jsDelivr-privacyverklaring</a> noemt onder meer IP-adres, browsertype, browserversie, verwijzend domein, aangevraagde CDN-URL en tijdstip; ook CDN-subproviders kunnen toegang hebben tot IP- en browserinformatie.</p>
+<p>Supabase kan in zijn API Gateway-logs technische gegevens verwerken zoals het IP-adres, User-Agent, Referer, URL en querystring, Cloudflare-netwerksignalen en bij aangemelde verzoeken ook account- en sessie-identifiers. In een beperkte veldcontrole van de projectlogs zijn deze soorten velden aangetroffen. Er zijn geen individuele logwaarden gebruikt voor deze controle. Op het Free-plan noemt Supabase één dag retentie voor API- en databaselogs; voor afzonderlijke Edge Function-logs moet de retentie nog worden bevestigd. Vermeld geen wachtwoorden, toegangscodes, leerlingantwoorden of tokens in URL-queryparameters.</p>
+<p>De keuze voor een EU-regio van de database betekent niet automatisch dat alle verwerking door een leverancier uitsluitend binnen de EER plaatsvindt. De bevoegde organisatie moet dit per leverancier en dienst beoordelen.</p>
+
+<h2>5. Cookies en opslag op je apparaat</h2>
+<p>BioScope gebruikt geen advertentiecookies. De publieke gebruiksmeting is in de huidige ontwikkelversie uitgeschakeld; er is geen cross-site advertentietracking ingericht. Voor functies zoals inloggen en het tijdelijk bewaren of herstellen van een docentbewerking kan functionele browseropslag (zoals local storage of session storage) worden gebruikt. Deze opslag is bedoeld voor de werking van de dienst, niet voor advertentietracking.</p>
+<p>De definitieve inventaris van cookies, local storage en session storage moet vóór publicatie met een browsercontrole worden bevestigd.</p>
+
+<h2>6. Hoe lang bewaren we gegevens?</h2>
+<p>Gegevens worden niet langer bewaard dan nodig is voor het doel. De concrete termijnen moeten door de verwerkingsverantwoordelijke worden vastgesteld en technisch worden uitgevoerd.</p>
+<table>
+<thead><tr><th>Gegevens</th><th>Huidige technische situatie / voorstel</th><th>Vastgestelde termijn</th></tr></thead>
+<tbody>
+<tr><td>Leerlingprofiel en voortgang</td><td>Gekoppeld aan het account; er bestaat een functie om een leerlingaccount te verwijderen.</td><td><span class="placeholder">[termijn en verwijderproces bevestigen]</span></td></tr>
+<tr><td>Docentaccount en oefensets</td><td>Gekoppeld aan het docentaccount.</td><td><span class="placeholder">[termijn en verwijderproces bevestigen]</span></td></tr>
+<tr><td>Examenbronbestanden en inventarisgegevens</td><td>Private Supabase-opslag en bijbehorende inventaris-/statusmetadata; verwijderen en opruimen moeten als proces worden ingericht.</td><td><span class="placeholder">[termijn en verwijderproces vaststellen]</span></td></tr>
+<tr><td>Gebruiksstatistieken</td><td>De publieke schrijfroute staat uit. Er bestaan historische records met gebeurtenistype, pagina en tijdstip; opruiming moet worden ingericht.</td><td><span class="placeholder">[termijn voor historische gegevens vaststellen]</span></td></tr>
+<tr><td>Probleemmeldingen</td><td>Voorgestelde automatische verwijdering na 180 dagen vanaf ontvangst; nog niet goedgekeurd of geactiveerd.</td><td><span class="placeholder">[privacy officer moet 180 dagen goedkeuren of aanpassen]</span></td></tr>
+<tr><td>HMAC-hash voor meldingen</td><td>Voorgestelde automatische verwijdering na 24 uur; alleen wanneer de meldfunctie wordt geactiveerd.</td><td>24 uur voorgesteld; goedkeuring vereist</td></tr>
+<tr><td>Technische platformlogs</td><td>De bewaartermijn verschilt per leverancier en logsoort.</td><td><span class="placeholder">[per leverancier en logsoort bevestigen]</span></td></tr>
+</tbody>
+</table>
+
+<h2>7. Hoe beveiligen we gegevens?</h2>
+<ul>
+<li>Toegang tot accounts wordt server-side gecontroleerd. De beheerderstoegang tot gebruikersmeldingen vereist daarnaast een actieve, geverifieerde tweede factor (authenticator-app) en een Supabase Auth-sessie op AAL2.</li>
+<li>Databasetabellen met leerling- en beheerinformatie zijn afgeschermd met Row Level Security en beperkte databaseprivileges.</li>
+<li>Een leerling kan alleen de eigen gegevens binnen een oefenset benaderen; een docent alleen de bijbehorende eigen oefensets en deelnemersinformatie.</li>
+<li>Publieke invoerfuncties valideren invoer server-side en gebruiken misbruikbeperking. De nieuwe meldfunctie is nog niet geactiveerd.</li>
+<li>Geheimen en API-sleutels worden niet in publieke browsercode geplaatst. De TOTP-authenticatorsleutel voor beheerders wordt tijdens de inrichting aan Supabase Auth verstrekt en daar beheerd; BioScope bewaart deze sleutel niet in eigen applicatietabellen en schrijft hem niet naar eigen logs.</li>
+</ul>
+<p class="small">De exacte technische maatregelen worden om veiligheidsredenen niet volledig gepubliceerd. De beveiliging wordt periodiek getest en beoordeeld.</p>
+
+<h2>8. Jouw rechten</h2>
+<p>Afhankelijk van de toepasselijke AVG-regels kun je onder meer vragen om inzage, correctie, verwijdering of beperking van het gebruik van jouw persoonsgegevens. Je kunt ook bezwaar maken tegen verwerkingen op basis van gerechtvaardigd belang en, waar van toepassing, gegevensoverdraagbaarheid vragen.</p>
+<p>Richt je verzoek aan <span class="placeholder">[bevestigd privacycontact]</span>. De organisatie die als verwerkingsverantwoordelijke is aangewezen, beoordeelt het verzoek en reageert binnen de wettelijke termijn.</p>
+<p>Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
+
+<h2>9. Informatie voor leerlingen</h2>
+<p>Je gebruikt BioScope om biologie te oefenen. Voor een leerlingprofiel gebruik je een leerlingcode en pincode; je hoeft daarvoor geen naam of persoonlijk e-mailadres op te geven. Je antwoorden en voortgang bij een gekoppelde oefenset kunnen wel worden bewaard, zodat jij verder kunt oefenen en je docent kan zien hoe het oefenen verloopt. Deel geen wachtwoorden, namen of andere privégegevens in een antwoord of melding.</p>
+
+<h2>10. Wijzigingen</h2>
+<p>Deze verklaring wordt bijgewerkt wanneer de functies of gegevensverwerking veranderen. De verantwoordelijke organisatie vermeldt hier de datum waarop een goedgekeurde versie ingaat: <span class="placeholder">[ingangsdatum invullen]</span>.</p>
+<p class="small">Peildatum technische inventaris: 1 januari 2027. Dit concept is geen juridische goedkeuring en mag niet als definitieve gebruikersinformatie worden gepubliceerd voordat alle placeholders zijn ingevuld en de bevoegde privacyverantwoordelijke de tekst heeft goedgekeurd.</p>
+</main>
+<footer><a href="./index.html">Terug naar BioScope</a> · Privacyverklaring — concept</footer>
+</body>
+</html>

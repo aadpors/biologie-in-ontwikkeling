@@ -31,7 +31,8 @@ GRANT EXECUTE ON FUNCTION auth.uid(), auth.jwt() TO anon, authenticated;
 
 INSERT INTO auth.users(id,email,raw_app_meta_data) VALUES
  ('11111111-1111-4111-8111-111111111111','teacher@example.test','{"role":"teacher"}'::jsonb),
- ('22222222-2222-4222-8222-222222222222','ABCDEF1234@learners.bioscope.invalid','{"bioscope_account_type":"learner"}'::jsonb);
+ ('22222222-2222-4222-8222-222222222222','ABCDEF1234@learners.bioscope.invalid','{"bioscope_account_type":"learner"}'::jsonb),
+ ('33333333-3333-4333-8333-333333333333','other-teacher@example.test','{"role":"teacher"}'::jsonb);
 
 \echo 'Applying migration to disposable PostgreSQL'
 \i supabase/migrations/20261215183155_teacher_practice_sets.sql
@@ -297,6 +298,31 @@ BEGIN
 END $$;
 RESET ROLE;
 
+\echo 'Signed-in anonymous Supabase account cannot use teacher-only policies'
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','44444444-4444-4444-8444-444444444444',false);
+SELECT set_config('request.jwt.claims','{"sub":"44444444-4444-4444-8444-444444444444","role":"authenticated","is_anonymous":true,"app_metadata":{}}',false);
+DO $signed_in_anon$
+DECLARE
+  v_count integer;
+BEGIN
+  IF (SELECT count(*) FROM public.teacher_practice_sets) <> 0 THEN
+    RAISE EXCEPTION 'A signed-in anonymous account unexpectedly read teacher practice sets';
+  END IF;
+  IF (SELECT count(*) FROM public.teacher_practice_set_items) <> 0 THEN
+    RAISE EXCEPTION 'A signed-in anonymous account unexpectedly read teacher practice items';
+  END IF;
+  BEGIN
+    PERFORM public.create_teacher_practice_set(
+      'Anonymous must not create','','{}','[{"question_id":"x"}]'
+    );
+    RAISE EXCEPTION 'A signed-in anonymous account unexpectedly created a teacher practice set';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM = 'A signed-in anonymous account unexpectedly created a teacher practice set' THEN RAISE; END IF;
+  END;
+END $signed_in_anon$;
+RESET ROLE;
+
 \echo 'Anonymous database role cannot use share-code RPC without an Auth session'
 SET ROLE anon;
 SELECT set_config('request.jwt.claim.sub','',false);
@@ -308,6 +334,69 @@ BEGIN
 EXCEPTION WHEN raise_exception THEN
   IF SQLERRM = 'Unauthenticated anon role unexpectedly retrieved a set' THEN RAISE; END IF;
 END $$;
+RESET ROLE;
+
+-- The three SECURITY DEFINER teacher RPCs are intentional, but their public
+-- EXECUTE grants must be limited to authenticated users and each call must
+-- enforce the caller's teacher role and ownership of the target set.
+DO $security_definer_acl$
+DECLARE
+  v_functions integer;
+BEGIN
+  IF has_function_privilege('anon', 'public.create_teacher_practice_set(text,text,jsonb,jsonb)', 'EXECUTE')
+    OR has_function_privilege('anon', 'public.update_teacher_practice_set(uuid,text,text,jsonb,jsonb)', 'EXECUTE')
+    OR has_function_privilege('anon', 'public.publish_teacher_practice_set(uuid)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Anonymous role must not execute teacher SECURITY DEFINER RPCs';
+  END IF;
+  IF NOT has_function_privilege('authenticated', 'public.create_teacher_practice_set(text,text,jsonb,jsonb)', 'EXECUTE')
+    OR NOT has_function_privilege('authenticated', 'public.update_teacher_practice_set(uuid,text,text,jsonb,jsonb)', 'EXECUTE')
+    OR NOT has_function_privilege('authenticated', 'public.publish_teacher_practice_set(uuid)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Authenticated role must retain the application teacher RPCs';
+  END IF;
+
+  SELECT count(*) INTO v_functions
+  FROM pg_catalog.pg_proc p
+  JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
+  WHERE n.nspname = 'public'
+    AND p.proname IN ('create_teacher_practice_set','update_teacher_practice_set','publish_teacher_practice_set')
+    AND p.prosecdef
+    AND pg_catalog.pg_get_userbyid(p.proowner) = 'postgres'
+    AND coalesce(array_to_string(p.proconfig, ','), '') LIKE '%search_path=""%';
+  IF v_functions <> 3 THEN
+    RAISE EXCEPTION 'All three teacher RPCs must be postgres-owned SECURITY DEFINER functions with an empty search_path';
+  END IF;
+END;
+$security_definer_acl$;
+
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','33333333-3333-4333-8333-333333333333',false);
+SELECT set_config('request.jwt.claims','{"sub":"33333333-3333-4333-8333-333333333333","role":"authenticated","app_metadata":{"role":"teacher"}}',false);
+DO $other_owner$
+DECLARE
+  v_set uuid := current_setting('bioscope_test.set_id')::uuid;
+  v_title text;
+BEGIN
+  BEGIN
+    PERFORM public.update_teacher_practice_set(
+      v_set, 'Niet van deze docent', '', '{}'::jsonb,
+      '[{"question_id":"havo-2026-t1-q01"},{"question_id":"havo-2026-t1-q02"}]'::jsonb
+    );
+    RAISE EXCEPTION 'A different teacher unexpectedly updated another owner''s set';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM = 'A different teacher unexpectedly updated another owner''s set' THEN RAISE; END IF;
+  END;
+  BEGIN
+    PERFORM public.publish_teacher_practice_set(v_set);
+    RAISE EXCEPTION 'A different teacher unexpectedly published another owner''s set';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM = 'A different teacher unexpectedly published another owner''s set' THEN RAISE; END IF;
+  END;
+  SELECT title INTO v_title FROM public.teacher_practice_sets WHERE id=v_set;
+  IF v_title <> 'Gedeelde oefenset hernoemd' THEN
+    RAISE EXCEPTION 'A different teacher changed the owner''s set title';
+  END IF;
+END;
+$other_owner$;
 RESET ROLE;
 
 \echo 'PASS: migration, teacher ownership, student share-code access, RLS and role boundaries'
