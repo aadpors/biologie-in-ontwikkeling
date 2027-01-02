@@ -693,11 +693,12 @@ function clearProblemReportSensitiveState() {
     messageNode.className = "dash-message";
   }
 }
-async function ensureProblemReportMfa() {
+async function ensureProblemReportMfa(generation = problemReportMfaGeneration) {
   const gate = $("problem-report-mfa-gate");
   const content = $("problem-reports-content");
   if (!gate || !content) return false;
   const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (generation !== problemReportMfaGeneration) return false;
   if (assurance.error || !assurance.data) throw assurance.error || new Error("MFA-status ontbreekt.");
   if (assurance.data.currentLevel === "aal2" && assurance.data.nextLevel === "aal2") {
     gate.classList.add("hidden");
@@ -707,6 +708,7 @@ async function ensureProblemReportMfa() {
   }
 
   const listed = await supabase.auth.mfa.listFactors();
+  if (generation !== problemReportMfaGeneration) return false;
   if (listed.error || !listed.data) throw listed.error || new Error("Authenticatorstatus ontbreekt.");
   const verified = (listed.data.totp || []).find(factor => factor.status === "verified");
   if (verified) {
