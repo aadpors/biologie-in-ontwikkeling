@@ -215,7 +215,7 @@ jobs:
         run: |
           node --check assets/problem-reports.js
           node --test tests/problem-reports.test.mjs
-      - name: Verify Supabase gateway overwrites client-supplied CF-Connecting-IP
+      - name: Verify Cloudflare blocks client-supplied CF-Connecting-IP before Supabase gateway
         run: node tests/supabase-cf-connecting-ip-smoke.mjs
       - name: Test teacher library output encoding and external URLs
         run: node --test tests/bibliotheek-output-security.test.mjs
