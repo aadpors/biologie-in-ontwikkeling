@@ -217,6 +217,16 @@ begin
   ) then
     raise exception 'Turnstile token hashes must have a unique database constraint';
   end if;
+  if not exists (
+    select 1
+      from information_schema.columns
+     where table_schema = 'bioscope_private'
+       and table_name = 'problem_report_attempts'
+       and column_name = 'token_hash'
+       and is_nullable = 'YES'
+  ) then
+    raise exception 'Token hashes must be nullable so their short retention can be enforced';
+  end if;
   if not exists (select 1 from pg_catalog.pg_extension where extname = 'pg_cron') then
     raise exception 'pg_cron must be enabled for independent rate-limit cleanup';
   end if;
