@@ -3,7 +3,8 @@
 -- Cloudflare aangeleverde client-IP. Een geldige Siteverify-token wordt daarna
 -- apart als SHA-256-hash geclaimd. Ruwe IP-adressen en ruwe tokens worden nooit
 -- opgeslagen; de verwijderdrempels zijn 24 uur voor IP-attempts en 10 minuten voor tokenclaims.
--- Door de vijfminuten-cron is de feitelijke maximale bewaartijd circa 24u5m en 15m.
+-- Bij tijdige vijfminuten-cronuitvoering is de beoogde bewaartijd circa 24u5m en 15m;
+-- cronuitval of -vertraging kan de feitelijke bewaartijd verlengen.
 
 create table if not exists bioscope_private.problem_report_attempts (
   id bigint generated always as identity primary key,
@@ -158,7 +159,8 @@ select cron.schedule(
 );
 
 -- Voorstel: meldingen komen na 180 dagen vanaf ontvangst in aanmerking voor verwijdering.
--- De dagelijkse cron betekent feitelijk maximaal bijna 181 dagen. Dit is een technische
+-- Bij tijdige dagelijkse cronuitvoering is de beoogde bewaartijd bijna 181 dagen;
+-- cronuitval of -vertraging kan de feitelijke bewaartijd verlengen. Dit is een technische
 -- concepttermijn en moet vóór vrijgave door de
 -- verwerkingsverantwoordelijke/privacy officer worden goedgekeurd.
 select cron.schedule(
