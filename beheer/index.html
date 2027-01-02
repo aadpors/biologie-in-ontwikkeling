@@ -635,6 +635,7 @@ let problemReportsLoadGeneration=0;
 let problemReportMfaFactorId = "";
 let problemReportMfaMode = "";
 let problemReportMfaBusy = false;
+let problemReportMfaGeneration = 0;
 
 function setProblemReportMfaMessage(text, kind = "") {
   const node = $("problem-report-mfa-status");
@@ -660,6 +661,8 @@ function clearProblemReportMfaSetup() {
 }
 function clearProblemReportSensitiveState() {
   problemReportsLoadGeneration++;
+  problemReportMfaGeneration++;
+  problemReportMfaBusy = false;
   problemReportsCache = [];
   $("problem-reports-list")?.replaceChildren();
   for (const id of ["problem-report-total", "problem-report-new", "problem-report-progress", "problem-report-resolved"]) {
@@ -673,6 +676,17 @@ function clearProblemReportSensitiveState() {
   const gate = $("problem-report-mfa-gate");
   if (gate) gate.classList.add("hidden");
   clearProblemReportMfaSetup();
+  for (const [id, label] of [
+    ["problem-report-mfa-enroll-start", null],
+    ["problem-report-mfa-enroll-verify", "Tweede factor bevestigen"],
+    ["problem-report-mfa-challenge-verify", "Verifieer en open meldingen"],
+    ["problem-report-mfa-incomplete-reset", null]
+  ]) {
+    const button = $(id);
+    if (!button) continue;
+    button.disabled = false;
+    if (label) button.textContent = label;
+  }
   const messageNode = $("problem-reports-message");
   if (messageNode) {
     messageNode.textContent = "";
@@ -715,6 +729,7 @@ async function ensureProblemReportMfa() {
 }
 async function startProblemReportMfaEnrollment() {
   if (problemReportMfaBusy) return;
+  const generation = ++problemReportMfaGeneration;
   problemReportMfaBusy = true;
   $("problem-report-mfa-enroll-start").disabled = true;
   try {
@@ -722,6 +737,7 @@ async function startProblemReportMfaEnrollment() {
       factorType: "totp",
       friendlyName: "BioScope beheer"
     });
+    if (generation !== problemReportMfaGeneration) return;
     if (error || !data?.id || !data?.totp?.qr_code || !data?.totp?.secret) {
       throw error || new Error("De authenticator kon niet worden ingesteld.");
     }
@@ -736,10 +752,13 @@ async function startProblemReportMfaEnrollment() {
     $("problem-report-mfa-enroll-code").focus();
     setProblemReportMfaMessage("Scan de QR-code en bevestig de eerste code. De geheime sleutel wordt niet naar BioScope-servers of logs gestuurd.");
   } catch {
+    if (generation !== problemReportMfaGeneration) return;
     setProblemReportMfaMessage("De authenticator kon niet worden ingesteld. Controleer of MFA in Supabase Auth is ingeschakeld en probeer opnieuw.", "error");
   } finally {
-    problemReportMfaBusy = false;
-    $("problem-report-mfa-enroll-start").disabled = false;
+    if (generation === problemReportMfaGeneration) {
+      problemReportMfaBusy = false;
+      $("problem-report-mfa-enroll-start").disabled = false;
+    }
   }
 }
 async function verifyProblemReportMfa() {
@@ -752,20 +771,24 @@ async function verifyProblemReportMfa() {
     codeInput.focus();
     return;
   }
+  const generation = problemReportMfaGeneration;
   const button = $(isEnrollment ? "problem-report-mfa-enroll-verify" : "problem-report-mfa-challenge-verify");
   problemReportMfaBusy = true;
   button.disabled = true;
   button.textContent = "Controleren…";
   try {
     const challenge = await supabase.auth.mfa.challenge({ factorId: problemReportMfaFactorId });
+    if (generation !== problemReportMfaGeneration) return;
     if (challenge.error || !challenge.data?.id) throw challenge.error || new Error("MFA-challenge ontbreekt.");
     const verified = await supabase.auth.mfa.verify({
       factorId: problemReportMfaFactorId,
       challengeId: challenge.data.id,
       code
     });
+    if (generation !== problemReportMfaGeneration) return;
     if (verified.error) throw verified.error;
     const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (generation !== problemReportMfaGeneration) return;
     if (assurance.error || assurance.data?.currentLevel !== "aal2" || assurance.data?.nextLevel !== "aal2") {
       throw assurance.error || new Error("De sessie heeft nog geen AAL2-bevestiging.");
     }
@@ -773,31 +796,40 @@ async function verifyProblemReportMfa() {
     setProblemReportMfaMessage("Tweede factor bevestigd. De meldingen worden nu opgehaald.");
     await loadProblemReports();
   } catch {
+    if (generation !== problemReportMfaGeneration) return;
     setProblemReportMfaMessage("De code is niet geaccepteerd of de verificatie is niet beschikbaar. Probeer de actuele code opnieuw.", "error");
     codeInput.value = "";
     codeInput.focus();
   } finally {
-    problemReportMfaBusy = false;
-    button.disabled = false;
-    button.textContent = isEnrollment ? "Tweede factor bevestigen" : "Verifieer en open meldingen";
+    if (generation === problemReportMfaGeneration) {
+      problemReportMfaBusy = false;
+      button.disabled = false;
+      button.textContent = isEnrollment ? "Tweede factor bevestigen" : "Verifieer en open meldingen";
+    }
   }
 }
 async function clearProblemReportIncompleteMfa() {
   if (problemReportMfaBusy || !problemReportMfaFactorId) return;
+  const generation = problemReportMfaGeneration;
   const button = $("problem-report-mfa-incomplete-reset");
   problemReportMfaBusy = true;
   button.disabled = true;
   try {
     const { error } = await supabase.auth.mfa.unenroll({ factorId: problemReportMfaFactorId });
+    if (generation !== problemReportMfaGeneration) return;
     if (error) throw error;
     clearProblemReportMfaSetup();
     await ensureProblemReportMfa();
+    if (generation !== problemReportMfaGeneration) return;
     setProblemReportMfaMessage("Onvoltooide instelling opgeruimd. Je kunt nu opnieuw beginnen.");
   } catch {
+    if (generation !== problemReportMfaGeneration) return;
     setProblemReportMfaMessage("De onvoltooide factor kon niet worden opgeruimd. Neem contact op met de platformbeheerder; de meldingen blijven afgeschermd.", "error");
   } finally {
-    problemReportMfaBusy = false;
-    button.disabled = false;
+    if (generation === problemReportMfaGeneration) {
+      problemReportMfaBusy = false;
+      button.disabled = false;
+    }
   }
 }
 $("problem-report-mfa-enroll-start").addEventListener("click",startProblemReportMfaEnrollment);
