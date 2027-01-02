@@ -234,6 +234,8 @@ begin
     select 1 from cron.job
      where jobname = 'bioscope-problem-report-attempt-cleanup'
        and schedule = '*/5 * * * *'
+       and command ilike '%update bioscope_private.problem_report_attempts%'
+       and command ilike '%interval ''10 minutes''%'
        and command ilike '%delete from bioscope_private.problem_report_attempts%'
        and command ilike '%interval ''24 hours''%'
   ) then
