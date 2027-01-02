@@ -26,7 +26,7 @@ Deze technische review behandelt de meldfunctie, relevante Supabase-toegangsbeve
 
 ### 2. Meldings- en hashretentie
 
-- HMAC-records worden voorgesteld voor verwijdering na 24 uur; een cronjob voert dat iedere vijf minuten uit.
+- De HMAC-IP-hash blijft maximaal 24 uur in de private attempt-tabel. Een apart SHA-256-digest van een door Siteverify geaccepteerd Turnstile-token wordt atomisch geclaimd met een transactionele advisory lock en unieke index. Daarmee kan hetzelfde token ook bij gelijktijdige verzoeken of vanaf een ander IP niet tweemaal een melding opslaan. De digest wordt na tien minuten op NULL gezet (de vijfminuten-cron geeft een maximale feitelijke bewaartijd van circa vijftien minuten); het record met de IP-hash wordt na 24 uur verwijderd. Ruwe IP-adressen en ruwe Turnstile-tokens worden niet opgeslagen.
 - Voor de meldinginhoud is een technische voorsteltermijn van 180 dagen opgenomen, met dagelijkse verwijdering. De termijn geldt vanaf ontvangst en verwijdert ook meldingen die dan nog openstaan. Dit voorkomt dat open meldingen onbeperkt blijven bestaan.
 - De 180-dagentermijn is een voorstel, geen door de school goedgekeurde juridische bewaartermijn. De migratie is niet op productie toegepast.
 - De historie-opruiming raakt uitsluitend de drie eigen meldingsbeheerjobs en houdt die historie op zeven dagen.
