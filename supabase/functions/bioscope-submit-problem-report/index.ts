@@ -268,6 +268,25 @@ Deno.serve(async req => {
       return json({ error: "De meldservice kan de verbinding niet veilig controleren." }, 503, origin);
     }
 
+    const ipHash = await hashIp(ip);
+    // Reserve a network-wide attempt before calling Cloudflare. This prevents
+    // invalid-token floods from turning Siteverify into an unthrottled outbound
+    // dependency. Failed Turnstile checks count as attempts by design.
+    const { data: rateLimitResult, error: rateLimitError } = await ADMIN.rpc("reserve_bioscope_problem_report_slot", {
+      p_ip_hash: ipHash
+    });
+    if (rateLimitError) {
+      console.error("BioScope problem-report rate limiter unavailable");
+      return json({ error: "De meldservice is tijdelijk niet beschikbaar." }, 503, origin);
+    }
+    if (rateLimitResult === "rate_limited") {
+      return json({ error: "Er zijn vanaf deze verbinding te veel meldingen verstuurd. Probeer het later opnieuw." }, 429, origin);
+    }
+    if (rateLimitResult !== "accepted") {
+      console.error("BioScope problem-report rate limiter returned an unexpected result");
+      return json({ error: "De meldservice is tijdelijk niet beschikbaar." }, 503, origin);
+    }
+
     const expectedHostname = new URL(origin).hostname.toLowerCase();
     const verification = await verifyTurnstile(body.turnstileToken, expectedHostname);
     if (!verification.ok) {
@@ -278,26 +297,19 @@ Deno.serve(async req => {
       }, verification.unavailable ? 503 : 403, origin);
     }
 
-    const [ipHash, tokenHash] = await Promise.all([
-      hashIp(ip),
-      hashToken(body.turnstileToken)
-    ]);
-    const { data: slotResult, error: limitError } = await ADMIN.rpc("consume_bioscope_problem_report_slot", {
-      p_ip_hash: ipHash,
+    const tokenHash = await hashToken(body.turnstileToken);
+    const { data: claimResult, error: claimError } = await ADMIN.rpc("claim_bioscope_problem_report_token", {
       p_token_hash: tokenHash
     });
-    if (limitError) {
-      console.error("BioScope problem-report rate limiter unavailable");
+    if (claimError) {
+      console.error("BioScope problem-report token claim unavailable");
       return json({ error: "De meldservice is tijdelijk niet beschikbaar." }, 503, origin);
     }
-    if (slotResult === "duplicate_token") {
+    if (claimResult === "duplicate_token") {
       return json({ error: "Deze botcontrole is al gebruikt. Voer de controle opnieuw uit." }, 409, origin);
     }
-    if (slotResult === "rate_limited") {
-      return json({ error: "Er zijn vanaf deze verbinding te veel meldingen verstuurd. Probeer het later opnieuw." }, 429, origin);
-    }
-    if (slotResult !== "accepted") {
-      console.error("BioScope problem-report rate limiter returned an unexpected result");
+    if (claimResult !== "claimed") {
+      console.error("BioScope problem-report token claim returned an unexpected result");
       return json({ error: "De meldservice is tijdelijk niet beschikbaar." }, 503, origin);
     }
 
