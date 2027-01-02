@@ -198,12 +198,24 @@ begin
   if has_table_privilege('anon', v_attempts, 'SELECT') or has_table_privilege('authenticated', v_attempts, 'SELECT') then
     raise exception 'Browser roles must not read rate-limit data';
   end if;
-  if has_function_privilege('anon', 'public.consume_bioscope_problem_report_slot(text)', 'EXECUTE')
-    or has_function_privilege('authenticated', 'public.consume_bioscope_problem_report_slot(text)', 'EXECUTE') then
+  if has_function_privilege('anon', 'public.consume_bioscope_problem_report_slot(text, text)', 'EXECUTE')
+    or has_function_privilege('authenticated', 'public.consume_bioscope_problem_report_slot(text, text)', 'EXECUTE') then
     raise exception 'Browser roles must not execute the rate-limit function';
   end if;
-  if not has_function_privilege('service_role', 'public.consume_bioscope_problem_report_slot(text)', 'EXECUTE') then
+  if not has_function_privilege('service_role', 'public.consume_bioscope_problem_report_slot(text, text)', 'EXECUTE') then
     raise exception 'Service role must execute the rate-limit function';
+  end if;
+  if to_regprocedure('public.consume_bioscope_problem_report_slot(text)') is not null then
+    raise exception 'The obsolete one-argument rate-limit function must not remain';
+  end if;
+  if not exists (
+    select 1 from pg_catalog.pg_indexes
+     where schemaname = 'bioscope_private'
+       and indexname = 'problem_report_attempts_token_hash_uidx'
+       and indexdef ilike '%unique%'
+       and indexdef ilike '%token_hash%'
+  ) then
+    raise exception 'Turnstile token hashes must have a unique database constraint';
   end if;
   if not exists (select 1 from pg_catalog.pg_extension where extname = 'pg_cron') then
     raise exception 'pg_cron must be enabled for independent rate-limit cleanup';
