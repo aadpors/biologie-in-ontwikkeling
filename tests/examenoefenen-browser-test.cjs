@@ -281,7 +281,45 @@ function progress(message) { console.log(`[browser-test +${Math.round((Date.now(
     assert.equal(await q30B.evaluate(option => option.classList.contains("is-correct")), true);
     assert.equal(await q30D.evaluate(option => option.classList.contains("is-correct")), true);
     await page.locator("#resetFilters").click();
-    progress("Dataset geladen; begin context- en afbeeldingscontroles.");
+
+    // The publication workflow builds the search index from approved PDF selections.
+    // The separate website workflow uses the checked-in bundle, which may predate
+    // that generated index; full-text assertions are run there after index generation.
+    if (sourceDataset.searchIndexVersion === "1") {
+      const groupsById = new Map(sourceDataset.contextGroups.map(group => [group.id, group]));
+      const allSearchRecords = [
+        ...sourceDataset.contextGroups.map(group => String(group.searchText || "")),
+        ...sourceDataset.questions.map(question => String(question.searchText || ""))
+      ];
+      const uniqueSearchTerm = sourceText => {
+        const tokens = [...new Set((String(sourceText || "").match(/[A-Za-zÀ-ÿ0-9]{5,}/g) || []).map(token => token.toLocaleLowerCase("nl")))];
+        return tokens.find(token => allSearchRecords.filter(record => record.includes(token)).length === 1) || tokens[0] || "";
+      };
+      const expectedSearchCount = term => sourceDataset.questions.filter(question => {
+        const group = groupsById.get(question.contextGroupId);
+        return String(group?.searchText || "").includes(term) || String(question.searchText || "").includes(term);
+      }).length;
+      const amendmentText = sourceDataset.questions.find(question => question.cvSupplementText)?.cvSupplementText || "";
+      const searchCases = [
+        ["context", uniqueSearchTerm(sourceDataset.contextGroups.find(group => group.contextText)?.contextText)],
+        ["vraag", uniqueSearchTerm(sourceDataset.questions.find(question => question.questionText)?.questionText)],
+        ["correctievoorschrift", uniqueSearchTerm(sourceDataset.questions.find(question => question.cvText)?.cvText || sourceDataset.questions.find(question => question.answerText)?.answerText)],
+        ...(amendmentText ? [["CV-aanvulling", uniqueSearchTerm(amendmentText)]] : [])
+      ];
+      for (const [kind, term] of searchCases) {
+        assert.ok(term, "De gepubliceerde dataset moet een zoekterm uit de tekst van " + kind + " bevatten");
+        const expected = expectedSearchCount(term);
+        assert.ok(expected > 0, "Een term uit " + kind + " moet ten minste één examenvraag vinden");
+        await page.locator("#search").fill(term);
+        await page.waitForFunction(count => window.BioScopeExam.snapshot().filteredQuestions === count, expected);
+        assert.equal((await page.locator("#filterCount").innerText()).split(" · ")[1], expected + " vragen",
+          "Zoeken in " + kind + " moet alle bijbehorende examenvragen vinden");
+        await page.locator("#resetFilters").click();
+      }
+      progress("Volledige tekstzoekproeven geslaagd; begin context- en afbeeldingscontroles.");
+    } else {
+      progress("Volledige tekstzoekproeven worden in de publicatieworkflow uitgevoerd na indexbouw; begin overige context- en afbeeldingscontroles.");
+    }
     const datasetRequestUrl = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => entry.name).find(url => url.includes("exam-data/bioscope-examenoefenen.json")));
     assert.ok(datasetRequestUrl, "De nieuwe examendatabase moet als resource worden geladen");
     assert.match(new URL(datasetRequestUrl).searchParams.get("v") || "", /^\d+$/, "De cachekey moet een dynamische versie bevatten");

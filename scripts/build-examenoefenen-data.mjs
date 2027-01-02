@@ -890,6 +890,22 @@ for (const exam of sourceExams) {
 }
 
 assert.ok(questions.length > 0, "De gepubliceerde dataset bevat geen vragen");
+// Do not silently remove an exam that is already part of the checked-in
+// learner question bank. Some older exam folders can remain in the public
+// dataset after their original Examenverwerker workflow evidence is no longer
+// present in a later learning export. A deliberate removal requires an
+// explicit, separately reviewed migration rather than an incidental rebuild.
+if (fs.existsSync(outputPath)) {
+  const previousBundle = JSON.parse(fs.readFileSync(outputPath, "utf8"));
+  const previousKeys = Array.isArray(previousBundle.source?.publishedExamKeys)
+    ? previousBundle.source.publishedExamKeys.map(String)
+    : (previousBundle.exams || []).map(exam => String(exam.examKey || ""));
+  const nextKeys = new Set(publishedExamKeys);
+  const missingPreviousKeys = previousKeys.filter(key => key && !nextKeys.has(key));
+  assert.deepEqual(missingPreviousKeys, [],
+    "The source export no longer marks existing BioScope exams as published. Refusing to remove exams during an automatic rebuild: " +
+    missingPreviousKeys.join(", "));
+}
 const classifiedQuestionCount = questions.filter(question => question.classification.status === "classified").length;
 const noDirectMatchQuestionCount = questions.filter(question => question.classification.status === "no_direct_match").length;
 const unclassifiedQuestionCount = questions.filter(question => !["classified", "no_direct_match"].includes(question.classification.status)).length;

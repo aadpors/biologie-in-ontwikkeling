@@ -8,6 +8,12 @@ const base = {
   steps: {
     opgaven_analyse: {status: "complete", evidence: {questions: [{question_number: 5}]}},
     antwoorden: {status: "complete", evidence: {questions: [{question_number: 5, cv_max_points: 2}]}},
+    cv_fragments: {status: "complete", evidence: {
+      stitched_selections: [{id: "cv-q5", question_numbers: [5], type: "vraag", top: 100, bottom: 200}]
+    }},
+    supplement_fragments: {status: "complete", evidence: {
+      stitched_selections: [{id: "supp-q5", question_numbers: [5], type: "vraag", top: 50, bottom: 90}]
+    }},
     cv_aanvulling: {status: "complete", evidence: {
       document_sha256: "abc123",
       fragments: [{selection_id: "frag-5", action: "score_override", reviewed: true}]
@@ -17,7 +23,9 @@ const base = {
 };
 
 const projection = publishedExamContentFor(base);
-assert.equal(projection.publication_logic_revision, 3, "Publication logic changes must invalidate the scheduled rebuild fingerprint.");
+assert.equal(projection.publication_logic_revision, 4, "Publication logic changes must invalidate the scheduled rebuild fingerprint.");
+assert.equal(projection.steps.cv_fragments?.stitched_selections[0]?.id, "cv-q5");
+assert.equal(projection.steps.supplement_fragments?.stitched_selections[0]?.id, "supp-q5");
 assert.equal(projection.steps.cv_aanvulling?.document_sha256, "abc123");
 assert.equal(projection.steps.erratum?.excluded_question_numbers.length, 0);
 
@@ -40,6 +48,8 @@ assert.deepEqual(
     rubricering: null,
     opgaven_fragments: null,
     snippets: null,
+    cv_fragments: null,
+    supplement_fragments: null,
     cv_aanvulling: null,
     erratum: null
   },

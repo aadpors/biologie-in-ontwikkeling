@@ -289,6 +289,43 @@ async function installMock(page) {
       assert.ok(await filter.locator(".multi-filter-option input").count() > 0, `Filter ${filterId} moet opties uit de dataset bevatten`);
       assert.equal(await filter.locator(".multi-filter-all input").isChecked(), true, `Alle opties van ${filterId} moeten standaard geselecteerd zijn`);
     }
+    if (currentDataset.searchIndexVersion === "1") {
+      const searchableGroups = new Map(currentDataset.contextGroups.map(group => [group.id, group]));
+      const indexedRecords = [
+        ...currentDataset.contextGroups.map(group => String(group.searchText || "")),
+        ...currentDataset.questions.map(question => String(question.searchText || ""))
+      ];
+      const findUniqueTerm = sourceText => {
+        const tokens = [...new Set((String(sourceText || "").match(/[A-Za-zÀ-ÿ0-9]{5,}/g) || []).map(token => token.toLocaleLowerCase("nl")))];
+        return tokens.find(token => indexedRecords.filter(record => record.includes(token)).length === 1) || tokens[0] || "";
+      };
+      const teacherExpectedCount = term => currentDataset.questions.filter(question => {
+        const group = searchableGroups.get(question.contextGroupId);
+        return String(group?.searchText || "").includes(term) || String(question.searchText || "").includes(term);
+      }).length;
+      const amendmentText = currentDataset.questions.find(question => question.cvSupplementText)?.cvSupplementText || "";
+      const teacherSearchCases = [
+        ["context", findUniqueTerm(currentDataset.contextGroups.find(group => group.contextText)?.contextText)],
+        ["vraag", findUniqueTerm(currentDataset.questions.find(question => question.questionText)?.questionText)],
+        ["correctievoorschrift", findUniqueTerm(currentDataset.questions.find(question => question.cvText)?.cvText || currentDataset.questions.find(question => question.answerText)?.answerText)],
+        ...(amendmentText ? [["CV-aanvulling", findUniqueTerm(amendmentText)]] : [])
+      ];
+      for (const [kind, term] of teacherSearchCases) {
+        assert.ok(term, "De docentdataset moet een zoekterm uit " + kind + " bevatten");
+        const expected = teacherExpectedCount(term);
+        await teacher.locator("#filter-search").fill(term);
+        await teacher.waitForFunction(count => {
+          const text = document.querySelector("#visible-count")?.textContent || "";
+          return text === count + " vragen zichtbaar";
+        }, expected);
+        assert.equal(await teacher.locator("#visible-count").innerText(), expected + " vragen zichtbaar",
+          "De docentzoekfunctie moet " + kind + " doorzoeken");
+      }
+    } else {
+      console.log("Full-text teacher search assertions run in the exam publication workflow after the search index has been built.");
+    }
+    await teacher.locator("#filter-search").fill("");
+
     const themeFilter = teacher.locator("#filter-theme");
     const themeInputs = themeFilter.locator(".multi-filter-option input");
     const themeValues = await themeInputs.evaluateAll(inputs => inputs.map(input => input.value));

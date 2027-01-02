@@ -290,7 +290,7 @@ body.practice-set-mode .exam-intro,body.practice-set-mode #examFilters{display:n
    <div class="exam-field"><label for="questionType" data-tip="Filter op open vragen, gesloten vragen of meerkeuzevragen.">Vraagtype</label><select id="questionType"><option value="">Alle vraagtypen</option><option value="open">Open vraag</option><option value="gesloten">Gesloten vraag</option><option value="meerkeuze">Meerkeuzevraag</option></select></div>
    <div class="exam-field"><label for="theme" data-tip="Beperk de resultaten tot vragen met een bepaald biologisch thema.">Thema</label><select id="theme"><option value="">Alle thema's</option></select></div>
    <div class="exam-field"><label for="concept" data-tip="Beperk de resultaten tot vragen die aan een biologisch concept zijn gekoppeld.">Concept</label><select id="concept"><option value="">Alle concepten</option></select></div>
-   <div class="exam-field"><label for="search" data-tip="Zoek op woorden uit contexten, thema’s of vraaggegevens.">Zoek in context, thema of vraagnummer</label><input id="search" type="search" placeholder="Bijv. hartklep of 12" autocomplete="off"></div>
+   <div class="exam-field"><label for="search" data-tip="Doorzoek de volledige tekst van contexten, examenvragen, antwoordopties en correctievoorschriften.">Zoek in context, vraag en correctievoorschrift</label><input id="search" type="search" placeholder="Bijv. hartklep, mutatie of glucose" autocomplete="off"></div>
   </div>
   <div class="exam-filter-footer">
    <button id="resetFilters" type="button" data-tip="Zet alle examenfilters en de zoekterm terug.">Wis filters</button>
@@ -552,15 +552,18 @@ function applyFilters(){
  if(activePracticeSet){activatePracticeSetForLearner();return;}
  const filters={level:$("level").value,year:$("year").value,period:$("period").value,
   questionType:$("questionType").value,theme:$("theme").value,concept:$("concept").value,
-  search:$("search").value.trim().toLocaleLowerCase("nl")};
+  search:$("search").value.trim().normalize("NFKC").toLocaleLowerCase("nl")};
  state.filteredGroups=state.allGroups.map(group=>{
-  const groupText=[group.context.title,group.level,group.year,group.period].join(" ").toLocaleLowerCase("nl");
+  const fallbackGroupText=[group.context?.title,group.context?.description,group.level,group.year,group.period].join(" ");
+  const groupText=String(group.searchText||fallbackGroupText).normalize("NFKC").toLocaleLowerCase("nl");
   const groupSearchMatch=!filters.search||groupText.includes(filters.search);
   const matching=group.questions.filter(q=>{
    if(!matchesQuestion(q,filters))return false;
    if(!filters.search||groupSearchMatch)return true;
    const c=q.classification||{};
-   const questionText=[q.number,q.id,c.theme,c.concept,c.end,q.closedAnswerForm].join(" ").toLocaleLowerCase("nl");
+   const optionsText=(q.options||[]).map(option=>typeof option==="string"?option:option?.text||"").join(" ");
+   const fallbackQuestionText=[q.number,q.id,c.theme,c.concept,c.end,q.closedAnswerForm,q.questionText,q.answerText,optionsText].join(" ");
+   const questionText=String(q.searchText||fallbackQuestionText).normalize("NFKC").toLocaleLowerCase("nl");
    return questionText.includes(filters.search);
   });
   return matching.length?{...group,questions:matching}:null;
