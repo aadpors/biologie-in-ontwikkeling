@@ -214,3 +214,17 @@ test("the privacy statement is clearly marked as a non-public draft and linked f
       page + " must link to the draft privacy notice");
   }
 });
+
+test("admin problem-report content is cleared from memory and the DOM on sign-out", () => {
+  assert.match(admin, /function clearProblemReportSensitiveState\\(\\)\\s*\\{/);
+  assert.match(admin, /problemReportsCache = \\[\\]/);
+  assert.match(admin, /problem-reports-list["']\\)\\?\\.replaceChildren\\(\\)/);
+  assert.match(admin, /problem-report-mfa-secret["']\\)\\.textContent = ["']["']/);
+  const authHandlerStart = admin.indexOf("supabase.auth.onAuthStateChange(event=>");
+  const authHandlerEnd = admin.indexOf("});", authHandlerStart);
+  assert.ok(authHandlerStart >= 0 && authHandlerEnd > authHandlerStart,
+    "The Supabase auth state handler must be present.");
+  const authHandler = admin.slice(authHandlerStart, authHandlerEnd);
+  assert.match(authHandler, /event===["']SIGNED_OUT["']/);
+  assert.match(authHandler, /clearProblemReportSensitiveState\\(\\)/);
+});
