@@ -218,6 +218,11 @@ test("the privacy statement is clearly marked as a non-public draft and linked f
 test("admin problem-report content is cleared from memory and the DOM on sign-out", () => {
   assert.ok(admin.includes("function clearProblemReportSensitiveState() {"));
   assert.ok(admin.includes("problemReportsCache = [];"));
+  assert.ok(admin.includes("let problemReportsLoadGeneration=0;"));
+  assert.ok(admin.includes("problemReportsLoadGeneration++;"));
+  assert.ok(admin.includes("const loadGeneration=++problemReportsLoadGeneration;"));
+  assert.ok((admin.match(/if \\(loadGeneration !== problemReportsLoadGeneration\\) return;/g) || []).length >= 4,
+    "Stale MFA and database requests must not repopulate report data after sign-out.");
   assert.ok(admin.includes('$("problem-reports-list")?.replaceChildren();'));
   assert.ok(admin.includes('$("problem-report-mfa-secret").textContent = "";'));
   const authHandlerStart = admin.indexOf("supabase.auth.onAuthStateChange(event=>");
