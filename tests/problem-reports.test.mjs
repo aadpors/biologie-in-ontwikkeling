@@ -221,7 +221,8 @@ test("admin problem-report content is cleared from memory and the DOM on sign-ou
   assert.ok(admin.includes("let problemReportsLoadGeneration=0;"));
   assert.ok(admin.includes("problemReportsLoadGeneration++;"));
   assert.ok(admin.includes("const loadGeneration=++problemReportsLoadGeneration;"));
-  assert.ok((admin.match(/if \\(loadGeneration !== problemReportsLoadGeneration\\) return;/g) || []).length >= 4,
+  const staleRequestGuard = "if (loadGeneration !== problemReportsLoadGeneration) return;";
+  assert.ok(admin.split(staleRequestGuard).length - 1 >= 4,
     "Stale MFA and database requests must not repopulate report data after sign-out.");
   assert.ok(admin.includes('$("problem-reports-list")?.replaceChildren();'));
   assert.ok(admin.includes('$("problem-report-mfa-secret").textContent = "";'));
