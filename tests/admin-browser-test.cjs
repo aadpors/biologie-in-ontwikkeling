@@ -9,16 +9,18 @@ const fs = require("node:fs");
   const mockModule = [
     "export function createClient() {",
     "  const role = localStorage.getItem('mockRole') || 'admin';",
-    "  const user = role === 'signedout' ? null : { id: 'mock-user', email: role === 'admin' ? 'admin@example.test' : role === 'anonymous' ? null : 'user@example.test', app_metadata: role === 'admin' ? { role: 'admin' } : {}, is_anonymous: role === 'anonymous' };",
+    "  const isAdmin = ['admin', 'adminaal1', 'adminchallenge'].includes(role);",
+    "  const user = role === 'signedout' ? null : { id: 'mock-user', email: isAdmin ? 'admin@example.test' : role === 'anonymous' ? null : 'user@example.test', app_metadata: isAdmin ? { role: 'admin' } : {}, is_anonymous: role === 'anonymous' };",
     "  const events = [",
     "    { event_type: 'page_view', page_key: 'home', created_at: new Date().toISOString() },",
     "    { event_type: 'page_view', page_key: 'practice', created_at: new Date().toISOString() },",
     "    { event_type: 'module_open', page_key: 'home', created_at: new Date().toISOString() }",
     "  ];",
     "  const practiceSets = [{ id: 'set-1', title: 'Biologie toets', status: 'published', updated_at: new Date().toISOString() }];",
+    "  const problemReports = [{ id: 'report-1', category: 'content_error', description: 'De antwoordindicatie lijkt niet aan te sluiten bij de bron.', page_key: 'practice', page_path: '/examenoefenen.html', page_title: 'BioScope | Examenoefenen', report_origin: 'question', question_id: 'havo-2025-t1-q04', question_number: 4, exam_level: 'havo', exam_year: 2025, exam_period: 1, context_label: 'Celbiologie', status: 'new', admin_note: '', created_at: new Date().toISOString(), updated_at: new Date().toISOString(), resolved_at: null }];",
     "  return {",
-    "    auth: { getUser: async () => ({ data: { user }, error: null }), signOut: async () => { window.__signedOut = true; return { error: null }; }, signInWithPassword: async () => ({ error: null }), resetPasswordForEmail: async (email, options) => { window.__resetEmail = { email, ...options }; return { error: null }; }, updateUser: async ({ password }) => { window.__updatedPassword = password; return { data: { user }, error: null }; }, onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },",
-    "    from(table) { const rows = table === 'teacher_practice_sets' ? practiceSets : events; const query = { select() { return query; }, gte() { return query; }, order() { return query; }, limit() { return query; }, then(resolve) { return Promise.resolve({ data: rows, error: null }).then(resolve); } }; return query; },",
+    "    auth: { getUser: async () => ({ data: { user }, error: null }), signOut: async () => { window.__signedOut = true; return { error: null }; }, signInWithPassword: async () => ({ error: null }), resetPasswordForEmail: async (email, options) => { window.__resetEmail = { email, ...options }; return { error: null }; }, updateUser: async ({ password }) => { window.__updatedPassword = password; return { data: { user }, error: null }; }, onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }), mfa: { getAuthenticatorAssuranceLevel: async () => { const current = localStorage.getItem('mockAal') || (role === 'admin' ? 'aal2' : 'aal1'); const hasFactor = localStorage.getItem('mockVerifiedFactor') === '1' || role === 'adminchallenge' || role === 'admin'; const next = hasFactor ? 'aal2' : current; return { data: { currentLevel: current, nextLevel: next }, error: null }; }, listFactors: async () => ({ data: { totp: localStorage.getItem('mockVerifiedFactor') === '1' || role === 'adminchallenge' || role === 'admin' ? [{ id: 'mock-factor', status: 'verified' }] : [], phone: [] }, error: null }), enroll: async () => ({ data: { id: 'mock-new-factor', totp: { qr_code: 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%201%201%22/%3E', secret: 'MOCK-TOTP-SECRET' } }, error: null }), challenge: async ({ factorId }) => ({ data: { id: 'mock-challenge-' + factorId }, error: null }), verify: async () => { localStorage.setItem('mockAal', 'aal2'); localStorage.setItem('mockVerifiedFactor', '1'); return { data: {}, error: null }; }, unenroll: async () => { localStorage.removeItem('mockVerifiedFactor'); return { data: {}, error: null }; } } },",
+    "    from(table) { const rows = table === 'teacher_practice_sets' ? practiceSets : table === 'bioscope_problem_reports' ? problemReports : events; const query = { select() { return query; }, gte() { return query; }, order() { return query; }, limit() { return query; }, update(payload) { query.updatePayload = payload; return query; }, eq(column, value) { if (table === 'bioscope_problem_reports') { const forceNoMatch = window.__problemReportUpdateNoMatch === true; window.__problemReportUpdateNoMatch = false; const row = forceNoMatch ? null : problemReports.find(item => item.id === value); if (row) Object.assign(row, query.updatePayload); window.__problemReportUpdate = { column, value, payload: query.updatePayload, matchedRows: row ? 1 : 0 }; return Promise.resolve({ data: row ? [{ id: value }] : [], error: null }); } return Promise.resolve({ error: null }); }, then(resolve) { return Promise.resolve({ data: rows, error: null }).then(resolve); } }; return query; },",
     "    rpc(name) { if (name === 'get_teacher_practice_set_report') return Promise.resolve({ data: { set: { question_count: 12 }, participants: [{ answered_count: 4, scored_count: 3, ai_response_count: 2 }] }, error: null }); if (name === 'get_teacher_practice_set_conversation_report') return Promise.resolve({ data: [{ message_count: 2, unread_for_teacher_count: 1 }], error: null }); return Promise.resolve({ data: null, error: { message: 'Unexpected RPC ' + name } }); }",
     "  };",
     "}"
@@ -30,7 +32,7 @@ const fs = require("node:fs");
     const page = await context.newPage();
     const githubUrls = [];
     page.on("pageerror", error => errors.push(role + ": " + error.message));
-    await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm", route => route.fulfill({
+    await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm", route => route.fulfill({
       status: 200, contentType: "application/javascript",
       headers: { "Access-Control-Allow-Origin": "*" }, body: mockModule
     }));
@@ -159,6 +161,31 @@ const fs = require("node:fs");
     ]);
     assert.equal(traceDownload.suggestedFilename(), "bioscope-syllabus-2028-selectievergelijkingen.json");
     await admin.page.waitForFunction(() => document.querySelector("#practice-set-count").textContent === "1");
+    // Reports are separately gated by a verified second factor, even for an admin.
+    const aal1Admin = await openRole("adminaal1");
+    await aal1Admin.page.locator("#admin-view").waitFor({ state: "visible" });
+    await aal1Admin.page.locator("#problem-report-mfa-gate").waitFor({ state: "visible" });
+    assert.equal(await aal1Admin.page.locator("#problem-reports-content").isVisible(), false);
+    await aal1Admin.page.locator("#problem-report-mfa-enroll-start").click();
+    await aal1Admin.page.locator("#problem-report-mfa-enroll-setup").waitFor({ state: "visible" });
+    assert.match(await aal1Admin.page.locator("#problem-report-mfa-secret").innerText(), /MOCK-TOTP-SECRET/);
+    await aal1Admin.page.locator("#problem-report-mfa-enroll-code").fill("123456");
+    await aal1Admin.page.locator("#problem-report-mfa-enroll-verify").click();
+    await aal1Admin.page.locator("#problem-reports-list .problem-report-card").waitFor({ state: "visible" });
+    assert.equal(await aal1Admin.page.locator("#problem-report-mfa-gate").isVisible(), false);
+    await aal1Admin.context.close();
+
+    const existingMfaAdmin = await openRole("adminchallenge");
+    await existingMfaAdmin.page.locator("#admin-view").waitFor({ state: "visible" });
+    await existingMfaAdmin.page.locator("#problem-report-mfa-challenge").waitFor({ state: "visible" });
+    assert.equal(await existingMfaAdmin.page.locator("#problem-reports-content").isVisible(), false);
+    await existingMfaAdmin.page.locator("#problem-report-mfa-challenge-code").fill("123456");
+    await existingMfaAdmin.page.locator("#problem-report-mfa-challenge-verify").click();
+    await existingMfaAdmin.page.locator("#problem-reports-list .problem-report-card").waitFor({ state: "visible" });
+    assert.equal(await existingMfaAdmin.page.locator("#problem-report-mfa-gate").isVisible(), false);
+    await existingMfaAdmin.context.close();
+
+
     assert.equal(await admin.page.locator("#practice-learner-count").innerText(), "1");
     assert.equal(await admin.page.locator("#practice-first-attempt-count").innerText(), "3");
     assert.equal(await admin.page.locator("#practice-ai-count").innerText(), "2");
@@ -166,6 +193,30 @@ const fs = require("node:fs");
     assert.equal(await admin.page.locator("#practice-unread-count").innerText(), "1");
     assert.equal(await admin.page.locator(".practice-card h4").innerText(), "Biologie toets");
     assert.match(await admin.page.locator("#practice-dashboard-message").innerText(), /alleen aantallen/i);
+
+    await admin.page.locator("#problem-reports-list .problem-report-card").waitFor({ state: "visible" });
+    assert.equal(await admin.page.locator("#problem-report-total").innerText(), "1");
+    assert.match(await admin.page.locator("#problem-reports-list").innerText(), /De antwoordindicatie lijkt niet aan te sluiten/);
+    assert.match(await admin.page.locator("#problem-reports-list").innerText(), /havo-2025-t1-q04/);
+    await admin.page.locator("#problem-reports-list select").selectOption("in_progress");
+    await admin.page.locator("#problem-reports-list textarea").fill("Antwoordindicatie wordt nagekeken.");
+    await admin.page.locator("#problem-reports-list button").click();
+    assert.equal(await admin.page.evaluate(() => window.__problemReportUpdate?.payload?.status), "in_progress");
+    assert.equal(await admin.page.evaluate(() => window.__problemReportUpdate?.payload?.admin_note), "Antwoordindicatie wordt nagekeken.");
+    assert.equal(await admin.page.evaluate(() => window.__problemReportUpdate?.matchedRows), 1,
+      "Beheer moet een door de database bevestigde update ontvangen.");
+    assert.match(await admin.page.locator("#problem-reports-message").innerText(), /Melding bijgewerkt/i,
+      "Een door de database bevestigde update moet als succes worden weergegeven.");
+    await admin.page.screenshot({ path: "artifacts/admin-dashboard-desktop.png", fullPage: true });
+
+    await admin.page.evaluate(() => { window.__problemReportUpdateNoMatch = true; });
+    await admin.page.locator("#problem-reports-list textarea").fill("Controle op een verouderde sessie.");
+    await admin.page.locator("#problem-reports-list button").click();
+    assert.equal(await admin.page.evaluate(() => window.__problemReportUpdate?.matchedRows), 0);
+    assert.match(await admin.page.locator("#problem-reports-message").innerText(),
+      /niet door de database bevestigd/i,
+      "Een update van nul rijen mag niet als succes worden getoond.");
+
     assert.equal(await admin.page.locator("#ingest-panel").count(), 0, "De tweede exameninvoerroute moet verwijderd zijn");
     assert.equal(await admin.page.locator('input[type="file"]').count(), 0, "De beheerpagina mag geen examenbestanden uploaden");
     assert.equal(await admin.page.getByText(/ChatGPT-verwerkingspakket/i).count(), 0, "Het dubbele ChatGPT-verwerkingspakket mag niet aanwezig zijn");
@@ -175,8 +226,6 @@ const fs = require("node:fs");
       "Beheerpagina moet de actuele main-branchhead controleren, niet de oude 0.21-branch.");
     assert.ok(admin.githubUrls.some(url => url.includes("/actions/workflows/examenverwerker-019.yml/runs") && url.includes("branch=main")),
       "Beheerpagina moet uitsluitend workflowruns van main beoordelen.");
-    await admin.page.screenshot({ path: "artifacts/admin-dashboard-desktop.png", fullPage: true });
-
     // Password reset must return to this page and expose a working password-update form.
     const resetUser = await openRole("signedout");
     await resetUser.page.locator("#email").fill("admin@example.test");
@@ -225,6 +274,7 @@ const fs = require("node:fs");
         "30-day pageview chart",
         "AI source, BiNaS hint and model review status dashboard",
         "teacher practice-set, AI-response and unread conversation dashboard",
+        "report inbox TOTP enrollment and existing-factor challenge",
         "no upload, inventory or ChatGPT processing route",
         "legacy route redirects",
         "regular user denied",

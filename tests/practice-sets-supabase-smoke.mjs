@@ -262,6 +262,48 @@ const firstMessage = await expectOk("/rest/v1/rpc/send_teacher_practice_set_mess
   body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_conversation_id: null, p_body: "Ik begrijp de eerste stap niet." }
 }, "Learner starts a question conversation");
 assert(firstMessage.conversation_id && firstMessage.message_id, "The first learner message did not create a conversation.");
+
+// Teacher email notifications are claimed server-side, at most once per learner message.
+// The service-role-only RPC must reject replay, including after delivery is marked.
+const notificationClaim = await expectOk("/rest/v1/rpc/get_practice_set_message_notification", {
+  key: serviceKey, token: serviceKey, method: "POST",
+  body: {
+    p_conversation_id: firstMessage.conversation_id,
+    p_message_id: firstMessage.message_id,
+    p_learner_id: learner.id
+  }
+}, "Claim a learner-message email notification");
+assert(notificationClaim?.message_body === "Ik begrijp de eerste stap niet.",
+  "The notification claim must return only the verified learner-authored message.");
+const duplicateNotificationClaim = await expectOk("/rest/v1/rpc/get_practice_set_message_notification", {
+  key: serviceKey, token: serviceKey, method: "POST",
+  body: {
+    p_conversation_id: firstMessage.conversation_id,
+    p_message_id: firstMessage.message_id,
+    p_learner_id: learner.id
+  }
+}, "Reject a replayed notification claim");
+assert(duplicateNotificationClaim === null,
+  "The same learner message must not be claimed twice within the retry window.");
+const notificationMarkedSent = await expectOk("/rest/v1/rpc/mark_practice_set_message_notification_sent", {
+  key: serviceKey, token: serviceKey, method: "POST",
+  body: {
+    p_conversation_id: firstMessage.conversation_id,
+    p_message_id: firstMessage.message_id,
+    p_learner_id: learner.id
+  }
+}, "Mark the email notification as sent");
+assert(notificationMarkedSent === true, "The notification delivery marker must be persisted.");
+const replayAfterDelivery = await expectOk("/rest/v1/rpc/get_practice_set_message_notification", {
+  key: serviceKey, token: serviceKey, method: "POST",
+  body: {
+    p_conversation_id: firstMessage.conversation_id,
+    p_message_id: firstMessage.message_id,
+    p_learner_id: learner.id
+  }
+}, "Reject a notification replay after delivery");
+assert(replayAfterDelivery === null,
+  "A delivered email notification must not be sent again.");
 const secondMessage = await expectOk("/rest/v1/rpc/send_teacher_practice_set_message", {
   token: learnerLogin.access_token, method: "POST",
   body: { p_practice_set_id: createdSet.id, p_question_id: "havo-2026-t1-q01", p_conversation_id: firstMessage.conversation_id, p_body: "Kun je nog een aanwijzing geven?" }

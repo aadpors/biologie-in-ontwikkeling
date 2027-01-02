@@ -1,7 +1,7 @@
 name: Validate website
 
 concurrency:
-  group: validate-site-${{ github.ref }}
+  group: validate-site-${{ github.event.pull_request.number || github.ref_name }}
   cancel-in-progress: true
 
 on:
@@ -10,6 +10,14 @@ on:
     paths:
       - 'index.html'
       - 'bibliotheek.html'
+      - 'tests/bibliotheek-output-security.test.mjs'
+      - 'tests/inventory-exam-upload-security.test.mjs'
+      - 'tests/exam-renderer-output-security.test.mjs'
+      - 'tests/learner-request-security.test.mjs'
+      - 'tests/site-analytics-privacy.test.mjs'
+      - 'supabase/functions/bioscope-learner-accounts/index.ts'
+      - 'supabase/functions/bioscope-learner-login/index.ts'
+      - 'supabase/functions/bioscope-delete-learner-account/index.ts'
       - 'contextenbibliotheek.html'
       - 'assets/css/bioscope-shell.css'
       - 'assets/site-analytics.js'
@@ -203,6 +211,20 @@ jobs:
           node-version: 22
       - name: Validate publication data and frontend
         run: node scripts/validate-site.mjs
+      - name: Test BioScope problem-report privacy and integration
+        run: |
+          node --check assets/problem-reports.js
+          node --test tests/problem-reports.test.mjs
+      - name: Test teacher library output encoding and external URLs
+        run: node --test tests/bibliotheek-output-security.test.mjs
+      - name: Test exam upload Edge Function security boundaries
+        run: node --test tests/inventory-exam-upload-security.test.mjs
+      - name: Test exam renderer URL validation and output encoding
+        run: node --test tests/exam-renderer-output-security.test.mjs
+      - name: Test learner endpoint request limits and access controls
+        run: node --test tests/learner-request-security.test.mjs
+      - name: Test privacy-first telemetry default
+        run: node --test tests/site-analytics-privacy.test.mjs
       - name: Test contextenbibliotheek indexing and curriculum links
         run: |
           node --check assets/js/contextenbibliotheek.mjs
@@ -282,7 +304,7 @@ jobs:
           const end = html.indexOf(closeTag, bodyStart);
           if (end === -1) throw new Error('Niet-afgesloten module-script');
           const source = html.slice(bodyStart, end)
-            .replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";', '');
+            .replace('import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm";', '');
           new Function(source);
           for (const required of ['WORKFLOW_API', 'site_usage_events', 'signInWithPassword', 'app_metadata', 'function isAdmin(user)']) {
             if (!html.includes(required)) throw new Error('Ontbrekende beheerfunctie: ' + required);
@@ -548,6 +570,44 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+
+  problem-report-browser:
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out problem-report preview
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up Node.js
+        with:
+          node-version: 22
+        uses: actions/setup-node@v4
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Serve the local problem-report preview
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/problem-report-site.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8000/tests/fixtures/problem-reports.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/problem-report-site.log
+          exit 1
+      - name: Test page-level and question-level report flows in Chromium
+        run: node tests/problem-reports-browser-test.cjs
+      - name: Upload problem-report form preview
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bioscope-problem-report-browser-review
+          path: artifacts/problem-report-*.png
+          if-no-files-found: warn
+          retention-days: 7
+
   admin-browser:
     if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -657,9 +717,18 @@ jobs:
             echo "ANON_KEY=$ANON_KEY"
             echo "PUBLISHABLE_KEY=$PUBLISHABLE_KEY"
             echo "SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+            echo "SECRET_KEY=$SECRET_KEY"
           } >> "$GITHUB_ENV"
       - name: Verify private learner rate-limit RLS against the local database
         run: supabase db query --file tests/learner-rate-limit-rls-check.sql --output json
+      - name: Verify report table and rate-limit function permissions
+        run: |
+          # This multi-statement authorization fixture cannot run through supabase db query,
+          # which submits the file as one prepared statement. Use psql in the isolated DB container.
+          docker exec -i supabase_db_bioscope-practice-sets-test \
+            psql --username postgres --dbname postgres \
+              --set ON_ERROR_STOP=1 --no-psqlrc \
+              < tests/problem-report-rate-limit-rls-check.sql
       - name: Test Auth, RLS ownership, role exclusions, data constraints and signup limits
         run: node tests/learner-profiles-supabase-e2e.mjs
       - name: Test provisioning, forwarded-IP login and account deletion Edge Functions locally
@@ -679,6 +748,7 @@ jobs:
           umask 077
           printf 'SUPABASE_SECRET_KEYS={"default":"%s"}\nSUPABASE_PUBLISHABLE_KEYS={"default":"%s"}\n' \
             "$SECRET_KEY" "$PUBLISHABLE_KEY" > "$RUNNER_TEMP/bioscope-functions.env"
+          printf 'CLOUDFLARE_TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA\nBIOSCOPE_TURNSTILE_TEST_MODE=true\n' >> "$RUNNER_TEMP/bioscope-functions.env"
           supabase functions serve --env-file "$RUNNER_TEMP/bioscope-functions.env" > "$RUNNER_TEMP/bioscope-edge-runtime.log" 2>&1 &
           edge_pid=$!
           cleanup_edge() {
@@ -705,6 +775,7 @@ jobs:
             exit 1
           fi
           node tests/learner-profiles-edge-functions-e2e.mjs
+          node tests/problem-reports-edge-function-e2e.mjs
       - name: Stop and remove the isolated local Supabase stack
         if: always()
         run: supabase stop --no-backup

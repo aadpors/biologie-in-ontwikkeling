@@ -352,12 +352,12 @@ body.practice-set-mode .exam-intro,body.practice-set-mode #examFilters{display:n
  <aside id="practiceSetChatToasts" class="practice-set-chat-toasts" aria-label="Nieuwe berichten van je docent" hidden>
   <div id="practiceSetChatToastList" class="practice-set-chat-toast-list" role="status" aria-live="polite" aria-relevant="additions text"></div>
  </aside>
-<footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Vwo 2021-II en havo/vwo 2023–2026</span><span>Gebruiksstatistieken zonder cookies of bezoekersidentificatie.</span></div></footer>
+<footer class="bs-footer"><div class="bs-footer-inner"><span><strong>BioScope</strong> · Biologie in ontwikkeling</span><span>Examenoefenen · Vwo 2021-II en havo/vwo 2023–2026</span><span>Gebruiksstatistieken zonder cookies of bezoekersidentificatie.</span><span><a href="./privacyverklaring.html">Privacyverklaring (concept)</a></span></div></footer>
 <script src="./assets/bioscope-ai-coach-config.js"></script>
 <script src="./scripts/exam-content-sequence-utils.js"></script>
 <script type="module">
 const localPreview = (() => { try { return localStorage.getItem("bioscope-local-preview") === "1"; } catch { return false; } })();
-const { createClient } = await (localPreview ? import("./preview/practice-set-conversations/supabase-preview-mock.js") : import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm"));
+const { createClient } = await (localPreview ? import("./preview/practice-set-conversations/supabase-preview-mock.js") : import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm"));
 
 "use strict";
 const { buildExamContentSequence } = window.BioScopeExamContentSequence;
@@ -429,6 +429,14 @@ function readStore(key){
 function writeStore(key,value){try{const setScopedKeys=["bioScopeExamAnswersV3","bioScopeExamScoresV3","bioScopeExamRevealedV3"];if(activePracticeSet&&practiceSetProgressReady&&learnerUserId&&setScopedKeys.includes(key)){localStorage.setItem("bioScopePracticeSet:"+activePracticeSet.id+":"+learnerUserId+":"+key,JSON.stringify(value));return;}localStorage.setItem(key,JSON.stringify(value));}catch{}}
 function esc(value){
  return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function safeResourceUrl(value){
+ try{
+  const url=new URL(String(value??""),window.location.href);
+  const localHttp=url.protocol==="http:"&&["localhost","127.0.0.1"].includes(url.hostname);
+  if(url.username||url.password||!(url.protocol==="https:"||localHttp))return "";
+  return url.href;
+ }catch{return "";}
 }
 function unique(values){return [...new Set(values.filter(value=>value!==null&&value!==undefined&&value!==""))];}
 function sortNl(a,b){return String(a).localeCompare(String(b),"nl",{sensitivity:"base"});}
@@ -591,9 +599,10 @@ function sourceDocumentAnchor(doc,page,label){
   sourceDocumentRegistry.set(id,doc);
   return '<a href="#" data-bioscope-source-document-id="'+esc(id)+'" data-bioscope-source-page="'+(validPage||"")+'">'+esc(label)+'</a>';
  }
- if(!doc.url)return "";
- const url=doc.url+(validPage?"#page="+validPage:"");
- return '<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>';
+ const safeUrl=safeResourceUrl(doc.url);
+ if(!safeUrl)return "";
+ const url=safeUrl+(validPage?"#page="+validPage:"");
+ return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
 }
 async function openChunkedSourcePdf(doc,page,popup){
  try{
@@ -707,9 +716,11 @@ function snippetZoomControlMarkup(){
  return '<div class="snippet-zoom-control"><span class="snippet-zoom-label" data-tip="Pas de weergavegrootte van alle examenfragmenten in deze sessie aan.">Zoom</span><input type="range" min="0" max="200" step="1" value="'+snippetZoomValue+'" data-snippet-zoom aria-label="Zoomniveau voor alle examenfragmenten" title="Deze instelling geldt voor alle examenfragmenten in deze sessie" data-tip="Vergroot of verklein alle examenfragmenten. Dit verandert alleen de weergave."><output data-snippet-zoom-value>'+snippetZoomLabel(snippetZoomValue)+'</output><button type="button" class="snippet-zoom-reset" data-snippet-zoom-reset title="Zet alle examenfragmenten terug op het oorspronkelijke formaat" data-tip="Zet de zoom van alle examenfragmenten terug op de standaardgrootte.">Zoom resetten</button></div>';
 }
 function snippetImageMarkup(url,alt,ariaLabel,linked=true,imageClass="",controlsInCaption=false){
- const image='<img class="snippet-zoom-image'+(imageClass?' '+imageClass:'')+'" data-snippet-image data-snippet-retry-source="'+esc(url)+'" data-snippet-retry-attempt="0" src="'+esc(url)+'" alt="'+esc(alt)+'" loading="lazy">';
+ const safeUrl=safeResourceUrl(url);
+ if(!safeUrl)return "";
+ const image='<img class="snippet-zoom-image'+(imageClass?' '+imageClass:'')+'" data-snippet-image data-snippet-retry-source="'+esc(safeUrl)+'" data-snippet-retry-attempt="0" src="'+esc(safeUrl)+'" alt="'+esc(alt)+'" loading="lazy">';
  const content=linked
-  ?'<a class="fragment-image-link" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="'+esc(ariaLabel||"Open fragment op ware grootte")+'">'+image+'</a>'
+  ?'<a class="fragment-image-link" href="'+esc(safeUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(ariaLabel||"Open fragment op ware grootte")+'">'+image+'</a>'
   :image;
  return '<div class="snippet-image-frame" data-snippet-frame><div class="snippet-image-viewport" data-snippet-viewport>'+content+'</div></div>'+(controlsInCaption?"":'<div class="snippet-zoom-standalone">'+snippetZoomControlMarkup()+'</div>');
 }
@@ -947,7 +958,7 @@ function renderQuestion(q,index){
    ? '<p class="answer-hint">Officiële correctie: altijd '+Number(q.scoreOverride.scorePoints)+' scorepunten, ongeacht of en welk antwoord wordt gegeven.</p>'
    : "";
  const images=(q.questionImages||[]).map((item,i)=>snippetImageMarkup(item.url,"Origineel examenfragment bij "+q.level.toUpperCase()+" "+q.year+" tijdvak "+q.period+", vraag "+q.number+(q.questionImages.length>1?", deel "+(i+1):""),"Open vraagfragment op ware grootte",true,"",true)).join("");
- const imageLinks=(q.questionImages||[]).map(item=>'<a href="'+esc(item.url)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a>').join(" · ");
+ const imageLinks=(q.questionImages||[]).map(item=>{const url=safeResourceUrl(item.url);return url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open afbeelding op ware grootte ↗</a>':"";}).filter(Boolean).join(" · ");
  const pageText=q.sourcePages?.length?"Bronpagina"+(q.sourcePages.length===1?" ":"'s ")+q.sourcePages.join(", "):"Oorspronkelijk vraagfragment";
  return '<article class="question-item" data-sequence-kind="question" data-question-id="'+esc(q.id)+'" data-type="'+esc(q.interactionType)+'" data-level="'+esc(q.level)+'" data-year="'+q.year+'" data-period="'+q.period+'" data-theme="'+esc(c.theme||"")+'" data-concept="'+esc(c.concept||"")+'">'+
   '<div class="question-heading"><h3>Vraag '+Number(q.number)+'</h3><span class="question-points">'+Number(q.maxPoints||0)+' punt'+(Number(q.maxPoints||0)===1?"":"en")+'</span></div>'+
@@ -985,7 +996,9 @@ function render(){
    }
    const fragment=contextFragments[item.fragmentIndex];
    if(!fragment)return "";
-   return '<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||item.fragmentIndex)+'">'+snippetImageMarkup(fragment.imageUrl,"Context bij "+group.context.title,"Open contextafbeelding op ware grootte",true,"",true)+'<figcaption class="snippet-caption"><span class="snippet-caption-info">'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(fragment.imageUrl)+'" target="_blank" rel="noopener">Open afbeelding op ware grootte ↗</a></span>'+snippetZoomControlMarkup()+'</figcaption></figure>';
+   const imageUrl=safeResourceUrl(fragment.imageUrl);
+   if(!imageUrl)return "";
+   return '<figure class="context-fragment" data-sequence-kind="context" data-fragment-id="'+esc(fragment.id||item.fragmentIndex)+'">'+snippetImageMarkup(imageUrl,"Context bij "+group.context.title,"Open contextafbeelding op ware grootte",true,"",true)+'<figcaption class="snippet-caption"><span class="snippet-caption-info">'+(fragment.pageNumber?"Examenpagina "+fragment.pageNumber+" · ":"")+'<a href="'+esc(imageUrl)+'" target="_blank" rel="noopener noreferrer">Open afbeelding op ware grootte ↗</a></span>'+snippetZoomControlMarkup()+'</figcaption></figure>';
   }).join("");
  const opgavenDocument=(group.sourceDocuments||[]).find(document=>document.type==="opgaven");
  const contextPageLinks=opgavenDocument?(pages.length?pages.map(page=>sourceDocumentAnchor(opgavenDocument,page,"Volledige examenpagina "+page+" ↗")).join('<span aria-hidden="true">·</span>'):sourceDocumentAnchor(opgavenDocument,null,"Volledig opgavenboekje (PDF) ↗")):"";
