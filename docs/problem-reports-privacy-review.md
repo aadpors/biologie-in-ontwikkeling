@@ -45,7 +45,7 @@ De HMAC-limiter is in elk geval een **netwerkbrede spamrem**, geen leerlingident
 Technische configuratie op het moment van schrijven:
 - Supabase-project: `biologie-in-ontwikkeling`, primaire projectregio `eu-north-1` (Stockholm). Supabase documenteert dat de primaire database en backups in de gekozen regio staan; dit betekent niet dat alle accountmetadata, telemetrie, logs en supportverwerking uitsluitend daar plaatsvinden.
 - Het gekoppelde Supabase-account staat op het Free-plan. De meldtabellen en Edge Function zijn nog niet op productie uitgerold.
-- Cloudflare Turnstile wordt voorzien als botcontrole; de productie-sitekey en geheime sleutel ontbreken nog bewust.
+- De Cloudflare Turnstile-widget `BioScope meldingen` is aangemaakt in modus `managed` voor `bioscope.edu.eu.org`, `aadpors.github.io`, `localhost` en `127.0.0.1`. De publieke sitekey staat op de previewbranch in `assets/problem-reports-config.js`. De gebruiker bevestigt dat de bijbehorende geheime sleutel rechtstreeks in Supabase Edge Function Secrets is opgeslagen als `CLOUDFLARE_TURNSTILE_SECRET_KEY`; de beschikbare Supabase-verbinding kan de aanwezigheid van de secret niet onafhankelijk uitlezen. De widget is nog niet door de live BioScope-site aangeroepen.
 - De eerste gehoste test moet nog aantonen dat de Cloudflare-edge de header `CF-Connecting-IP` betrouwbaar aanlevert en dat een aanroeper deze niet kan vervalsen.
 
 ### Extra aandachtspunt: logging door Supabase zelf
@@ -76,7 +76,7 @@ De openbare [privacyverklaring van Calvijn College](https://www.calvijncollege.n
 
 **Supabase:** het project heeft als primaire regio Stockholm (`eu-north-1`). Supabase' [Data Residency and Transfers FAQ](https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq), versie van 6 oktober 2026, maakt onderscheid tussen de primaire database/backups in de gekozen regio en andere gegevensstromen: accountinformatie, systeemlogs, telemetrie en supportgegevens kunnen elders worden verwerkt; supportmedewerkers werken wereldwijd. Het [Supabase Data Processing Addendum](https://supabase.com/legal/customer-resources/data-processing-addendum) laat bovendien verwerking door Supabase en subverwerkers toe op locaties waar zij faciliteiten hebben, onder de daarin beschreven overdrachtswaarborgen. De regiokeuze Stockholm is daarom geen bewijs dat álle verwerking uitsluitend binnen de EER plaatsvindt.
 
-**Vrijgaveblokkade:** laat de privacy officer expliciet beoordelen of zowel Supabase als Cloudflare Turnstile, inclusief hun signalen, subverwerkers en mogelijke doorgifte/verwerking buiten de EER, verenigbaar zijn met het privacybeleid van de school en de toepasselijke afspraken. Vraag waar nodig beide leveranciers om product- en regio-specifieke bevestiging. Totdat dit oordeel er is, mag de echte Turnstile-widget niet worden geactiveerd en mag de nieuwe meldverwerking niet op productie worden uitgerold. Als de school geen verwerking buiten de EER toestaat, moet de architectuur of een betrokken dienst worden vervangen door een oplossing die aantoonbaar binnen die randvoorwaarde past.
+**Vrijgaveblokkade:** laat de privacy officer expliciet beoordelen of zowel Supabase als Cloudflare Turnstile, inclusief hun signalen, subverwerkers en mogelijke doorgifte/verwerking buiten de EER, verenigbaar zijn met het privacybeleid van de school en de toepasselijke afspraken. Vraag waar nodig beide leveranciers om product- en regio-specifieke bevestiging. De widget is alvast aangemaakt en de previewsitekey is ingesteld, maar de live BioScope-site gebruikt Turnstile nog niet. Totdat dit oordeel er is, mag de widget niet op de live site worden geactiveerd en mag de nieuwe meldverwerking niet op productie worden uitgerold. Als de school geen verwerking buiten de EER toestaat, moet de architectuur of een betrokken dienst worden vervangen door een oplossing die aantoonbaar binnen die randvoorwaarde past.
 
 Deze inventaris is geen verwerkersovereenkomst of juridische beoordeling van internationale doorgifte. Controleer de actuele contracten, subverwerkers, regio-instellingen, bewaartermijnen en eventuele doorgifte buiten de EER voor zowel Supabase als Cloudflare.
 
@@ -142,13 +142,13 @@ Onderstaande tekst is uitsluitend een invulconcept. Publiceer hem pas nadat de v
 - [ ] De voorsteltermijn van 180 dagen voor meldinginhoud is door de privacy officer goedgekeurd of aangepast. De automatische opschoning staat in de conceptmigratie en moet in lokale CI worden geverifieerd; de migratie is niet op productie uitgerold.
 - [ ] De conceptpagina privacyverklaring.html is volledig ingevuld, gecontroleerd op juistheid en door de verantwoordelijke goedgekeurd.
 - [ ] Contactpunt en procedure voor privacyverzoeken aangewezen.
-- [ ] Privacy officer heeft de betrokken Supabase- en Cloudflare-verwerkingen, waaronder Turnstile en mogelijke verwerking buiten de EER, expliciet goedgekeurd; pas daarna een echte widget aanmaken voor de definitieve hostnaam en de secret uitsluitend als Supabase Function Secret instellen.
+- [ ] Privacy officer heeft de betrokken Supabase- en Cloudflare-verwerkingen, waaronder Turnstile en mogelijke verwerking buiten de EER, expliciet goedgekeurd. De widget is al aangemaakt en de geheime sleutel is volgens de gebruiker in Supabase Edge Function Secrets opgeslagen; pas na akkoord mag de widget op de live site worden gebruikt.
 - [ ] Supabase bevestigt de hosted gateway-/proxyroute voor `CF-Connecting-IP`; een gehoste spoof-test toont aan dat een caller de header niet kan vervalsen. Ook Origin en Turnstile-hostname/action zijn getest.
 - [ ] Beheerdersrechten en database-RLS in de gehoste omgeving gecontroleerd.
 - [ ] De aparte platformbeveiligingsreview (docs/security/bioscope-platform-security-review.md) en de Supabase Security Advisor-bevindingen zijn inhoudelijk afgetekend.
 - [ ] Gebruikerspreview opnieuw beoordeeld vóór samenvoegen of publiceren.
 
-**Huidige vrijgavestatus: niet vrijgeven.** De PR is uitsluitend een concept ter beoordeling. De database-migraties, Edge Function en Turnstile-configuratie zijn niet op productie toegepast.
+**Huidige vrijgavestatus: niet vrijgeven.** De PR is uitsluitend een concept ter beoordeling. De Turnstile-widget is ingericht en de publieke sitekey staat op de previewbranch; de gebruiker bevestigt dat de secret in Supabase is opgeslagen. De meldingsmigraties en Edge Function zijn niet op productie toegepast of gedeployed. De live BioScope-site gebruikt de widget nog niet.
 
 
 ## 9. Relatie met de algemene BioScope-privacyinformatie
